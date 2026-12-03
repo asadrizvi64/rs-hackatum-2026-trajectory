@@ -1,0 +1,11 @@
+# R&S data and run outputs (company restricted / large)
+data/
+work/
+submit*/
+*.mp4
+*.h264
+*.zip
+*.db
+*.pdf
+__pycache__/
+*.pyc
