@@ -1,159 +1,171 @@
-# Handheld stereo trajectory estimation (Rohde & Schwarz challenge, HackaTUM 2026, Task 1)
+# Millimetre-accurate handheld stereo trajectories
 
-Estimates the 6DOF pose of a handheld ZED X Mini stereo camera for every video frame, to millimetre accuracy.
-The use case is a handheld microwave scanner: image patches can only be stitched if the pose is known to about
-a quarter wavelength (about 1 mm at 70–80 GHz).
+**Rohde & Schwarz challenge, HackaTUM 2026 — Task 1: estimate the motion.**
 
-**Method:** offline stereo structure-from-motion with the calibrated stereo pair held as a fixed rig
-(COLMAP/GLOMAP via pycolmap), so metric scale comes from the 49.96 mm baseline. No IMU in the estimate;
-the gyro is used only as an independent consistency check. Post-processing (v3): single-frame outlier repair
-and a global scale correction (×0.99329) estimated on development recordings.
+Given 20-second recordings from a handheld ZED X Mini stereo camera (30 fps stereo video, IMU, calibration),
+estimate the full 6DOF camera pose for every frame. On five ground-truth recordings this pipeline reaches
+**1.39 mm mean position RMSE** and **0.47° orientation error**, with **100% of frames registered**, using vision only.
 
-## Results on ground-truth recordings
+## Why millimetres
 
-Official rule: carry missing poses forward, one rigid SE(3) alignment on positions (no scale), same rotation
-applied to orientations. 100% of frames registered in every recording.
+R&S is building a handheld microwave scanner. A small device images one patch at a time, so a full image is
+stitched from many patches, and stitching needs each patch's pose. **Patch + pose = image.**
+For coherent stitching the pose must be known to about a quarter wavelength. At the 70–80 GHz band of R&S's
+security scanners that is **λ/4 ≈ 1 mm**. Organisers said stock no-IMU methods reach 1–2 mm on this data.
 
-| recording | v1 position RMSE | v3 position RMSE | orientation |
-|---|---|---|---|
-| seq01 | 1.85 mm | 1.90 mm | 0.47° |
-| seq02 | 1.84 mm | 1.26 mm | 0.38° |
-| seq03 | 1.43 mm | 1.07 mm | 0.49° |
-| seq04 | 1.55 mm | 1.41 mm | 0.71° |
-| seq06 | 1.73 mm | 1.31 mm | 0.28° |
-| **mean** | **1.68 mm** | **1.39 mm** | **0.47°** |
+## Results
 
-- v3 numbers are held out. For seq01/03/06 the scale correction was estimated on the other two only.
-  seq02 and seq04 were run after the correction was frozen.
-- With only 5 recordings, the v3 mean has a bootstrap 95% interval of about 1.19–1.67 mm.
-  v3 improved 4 of 5 recordings (mean −0.29 mm).
-- Most of the orientation error comes from the official alignment: it is fitted on positions, so
-  millimetre position errors tilt the frame. Fitting the rotation on orientations instead gives 0.10–0.49°.
-- Per-recording details: `results/test_recordings.csv`. Method write-up: `docs/PITCH_NOTES.md`.
+Scored with the official rule: missing poses carried forward, one rigid SE(3) alignment fitted on positions
+over all frames (**no scale correction**), the same rotation applied to orientations.
 
-## Quick start
+| recording | v1 (raw SfM) | v3 (repair + scale) | orientation | p95 position (v1) |
+|---|---|---|---|---|
+| seq01 | 1.85 mm | 1.90 mm | 0.47° | 2.82 mm |
+| seq02 | 1.84 mm | **1.26 mm** | 0.38° | 3.31 mm |
+| seq03 | 1.43 mm | **1.07 mm** | 0.49° | 2.20 mm |
+| seq04 | 1.55 mm | **1.41 mm** | 0.71° | 2.47 mm |
+| seq06 | 1.73 mm | **1.31 mm** | 0.28° | 2.62 mm |
+| **mean** | **1.68 mm** | **1.39 mm** | **0.47°** | |
 
+All v3 numbers are held out:
+- For seq01, seq03 and seq06, the scale correction was estimated on the other two recordings only.
+- seq02 and seq04 were processed after the correction was frozen. They had no influence on any design choice.
+
+How much to trust these numbers:
+- Five recordings is a small sample. The v3 mean has a bootstrap 95% interval of roughly **1.19–1.67 mm**.
+- v3 improved 4 of 5 recordings, by 0.29 mm on average (95% interval 0.08–0.47 mm).
+- If the score were mean error instead of RMSE, v3 would be **1.24 mm**.
+- **Most of the orientation error comes from the alignment, not the estimate.** The official alignment fits its
+  rotation on positions, so millimetre position errors tilt it by 0.07–0.65°. Fitting the rotation on
+  orientations instead gives 0.10–0.49°.
+
+Per-recording numbers: [`results/test_recordings.csv`](results/test_recordings.csv).
+
+## Method
+
+```mermaid
+flowchart LR
+    A[left.mp4 + right.mp4] --> B[Decode by frame index<br/>lossless frames]
+    B --> C[SIFT features<br/>4096 / image]
+    C --> D[Sequential matching<br/>8-frame window, rig-aware]
+    D --> E[Global SfM, GLOMAP<br/>rotation averaging, positioning, BA]
+    K[calibration.json] --> F
+    F[Fixed stereo rig<br/>baseline 49.96 mm, fixed intrinsics] --> D
+    E --> G[Export left-camera pose<br/>per timestamp]
+    G --> H[v3: repair single-frame outliers<br/>+ global scale x0.99329]
+    H --> I[trajectory.txt<br/>t tx ty tz qx qy qz qw]
+    J[imu.csv gyro] -. check only .-> G
 ```
-pip install pycolmap opencv-python scipy numpy matplotlib
-python tests/test_scorer.py                 # scorer sanity checks, must print ALL PASS
-python tests/test_eval_properties.py        # 11 property tests vs an independent scorer (+ evo if installed)
-python colmap_pipeline.py data/seq01 work/seq01 --out work/submit/seq01/trajectory.txt \
-       --max-features 4096 --overlap 8 --mapper global --skip-retri
-python evaluate.py --gt data/seq01/trajectory.txt --est work/submit/seq01/trajectory.txt
-```
+
+1. **Offline, not causal.** Scoring happens after recording, so every pose can use past *and* future frames.
+   A global bundle adjustment over the whole sequence beats a causal VIO filter at this accuracy level.
+2. **Fixed stereo rig.** The images are already rectified and the baseline is calibrated. Holding the rig and
+   intrinsics fixed in COLMAP gives metric scale directly. In every recording the reconstructed baseline equals
+   the calibrated one (49.958 mm).
+3. **Global SfM (GLOMAP via pycolmap).** Robust: no lost tracking and no gaps in any of the 15 recordings
+   processed. Incremental mapping was too slow on 2 CPUs.
+4. **The IMU is used only as a referee.** Integrated gyro rotation is compared with the estimated rotation.
+   This flags bad recordings without ground truth, and it proved the ground truth is camera-to-world rather than its
+   inverse (residual 1.65 vs 15.3 °/s).
+5. **Post-processing (v3).**
+   - Single-frame outliers are replaced by a cubic prediction from their neighbours. This touched 0–4 frames per recording.
+   - Positions are scaled by 0.99329. Every ground-truth recording showed the same 0.4–1.1% scale bias, and 0.99329
+     is the mean Sim3 scale of the development recordings.
+
+### What did not help (measured)
+
+- **ORB-SLAM3 stereo-inertial with IMU gap filling.** This was the first plan. IMU dead-reckoning drifted by 30–50 mm.
+- **8192 features or a 12-frame matching window.** Worse on all three development recordings (+0.1–0.2 mm).
+- **Ensembling two runs.** No better than the single best run.
+- **Global trajectory smoothing.** At most 1.5% gain. The error is low-frequency, not jitter.
+- **Camera-IMU time offset.** The best shift was 0 ms.
 
 ## How the evaluation was tested
 
-`evaluate.py` is checked three ways:
-1. `tests/ref_scorer.py` is a second scorer with no shared code (Horn's quaternion alignment instead of SVD,
-   own file parsing and carry-forward). On all 10 real trajectory files it agrees with `evaluate.py`
-   to 0.0000 mm and 1e-11°.
-2. evo (third-party) gives the same numbers to 4 decimals.
-3. `tests/test_eval_properties.py` injects known errors and checks both scorers catch them:
-   rigid world change (0), 1% scale, 1 mm noise, 1° camera rotation, quaternion sign flips, dropped frames,
-   wxyz/xyzw swap, one-frame offset, inverted poses.
+A scorer bug would make every number above meaningless, so `evaluate.py` is checked three independent ways.
 
-## Data
+1. **Second implementation.** [`tests/ref_scorer.py`](tests/ref_scorer.py) shares no code with `evaluate.py`.
+   It uses Horn's quaternion alignment instead of SVD/Umeyama, and its own parsing and carry-forward. On all 10
+   real trajectory files (5 recordings × v1/v3) the two agree to 0.0000 mm and 1e-11°.
+2. **Third-party tool.** [evo](https://github.com/MichaelGrupp/evo) gives the same numbers to 4 decimals.
+3. **Property tests.** [`tests/test_eval_properties.py`](tests/test_eval_properties.py) injects known errors and
+   checks that both scorers respond as theory says:
 
-The R&S dataset is not included (company restricted). Put recordings in `data/seqNN/` with
-`left.mp4`, `right.mp4`, `imu.csv`, `timestamps.csv`, `calibration.json` and, for development recordings,
-`trajectory.txt`.
+| injected error | expected | measured |
+|---|---|---|
+| rigid change of world frame | 0 | 0.0000 mm, 0.0000° |
+| +1% scale | 1% of RMS radius | 1.2386 mm (expected 1.239) |
+| 1 mm/axis Gaussian noise | ≈ √3 mm | 1.724 ± 0.024 mm over 20 seeds |
+| 1° camera-frame rotation | 0 mm, 1° | 0.0000 mm, 1.0000° |
+| random quaternion sign flips | 0 | 0 |
+| quaternions written wxyz | huge rotation error | 176.6° |
+| poses shifted by one frame | clearly non-zero | 7.0 mm |
+| inverted poses (camera-from-world) | huge | 36.9 mm, 177° |
 
----
+The leakage audit also confirmed three things:
+- The outlier repair never reads ground truth.
+- Each held-out scale excludes its own recording.
+- seq02 and seq04 were run more than 5 hours after the submission was frozen.
 
-# Detailed notes
+## Quick start
 
+```bash
+pip install pycolmap opencv-python scipy numpy matplotlib   # + evo for the third-party check
+python tests/test_scorer.py              # scorer sanity checks
+python tests/test_eval_properties.py     # 11 property tests vs the independent scorer
 
-## NEW main path (mm target): vision-only COLMAP stereo-rig pipeline, runs natively on Windows
+# one recording, end to end
+python colmap_pipeline.py data/seq01 work/seq01 --out work/seq01/v1.txt \
+       --max-features 4096 --overlap 8 --mapper global --skip-retri
+python repair_outliers.py work/seq01/v1.txt work/seq01/v3.txt --scale 0.99329
+python evaluate.py --gt data/seq01/trajectory.txt --est work/seq01/v3.txt
+
+# package a submission (flat zip of seq11.txt ... seq20.txt, validated on re-read)
+python make_submission.py --team <name> --data data --submit-root work/submit
+```
+
+**Runtime:** 9–14 minutes per 20-second recording on 2 CPU cores. Decode takes 0.5 min, SIFT 4–5, matching 4–6 and GLOMAP about 2.
+
+**Data layout** (the dataset is not included; it belongs to Rohde & Schwarz):
 
 ```
-pip install pycolmap opencv-python scipy numpy matplotlib
-python tests/test_scorer.py                       # must print ALL PASS
-python tests/test_scorer.py data\seq01\trajectory.txt   # same checks on a real GT file
-python inspect_recording.py data\seq01 --write-canonical calib.json   # check calib.json by hand
-python colmap_pipeline.py data\seq01 work\seq01 --out work\submit\seq01\trajectory.txt --calib calib.json
-python evaluate.py --gt data\seq01\trajectory.txt --est work\submit\seq01\trajectory.txt
-python run_colmap_all.py --data data --work work --calib calib.json --team <TEAM>   # hidden seqs first
+data/seqNN/
+  left.mp4  right.mp4     # 960x600 rectified, 30 fps
+  imu.csv                 # ms timestamps, accel, gyro in deg/s
+  timestamps.csv          # one timestamp per frame (ms)
+  calibration.json        # intrinsics, stereo baseline, IMU-to-left-camera transform
+  trajectory.txt          # ground truth, development recordings only
 ```
-- **Rig and intrinsics are held fixed.** Metric scale comes from the calibrated baseline. `--refine-intrinsics` and `--refine-rig` exist, but test them on held-out GT sequences only.
-- **Watch these in `work/<seq>/report.json`:** registered %, **longest gap**, number of models, reconstructed vs calibrated baseline, and runtime per stage.
-- **Disk:** frames are deleted after each sequence. `--jpg` roughly halves disk use (lossy).
-- **Validated on a rendered stereo recording** with known GT (`tests/render_stereo.py`: 640x480, radtan distortion, mp4, 15 s).
-  - `--mapper global --skip-retri` scored **0.18 mm RMSE / 0.07°** (official rule), p95 0.32 mm, scale 0.99992, 100% registered.
-  - Rendered data has no rolling shutter, blur or calibration error, so this proves *correctness*, not real-world accuracy.
-- **Runtime on 2 CPUs for 15 s of video:** features 4.6 min, matching 17.4 min, GLOMAP 8.5 min. Incremental mapping was much slower (stopped at 60% after 18 min).
-  - First speed levers to try: `--overlap 5`, `--max-features 4096`, more CPU cores.
-  - **Recommended default:** `--extra "--mapper global --skip-retri"` in `run_colmap_all.py`.
 
----
+**Output format:** one line per frame, `timestamp_ms tx ty tz qx qy qz qw`, in metres, with the left camera's pose in the world.
 
-## Older VIO path (ORB-SLAM3 / IMU), kept for reference and IMU diagnostics
+## Repository layout
 
-Python 3 with `numpy scipy opencv-python matplotlib`. No ROS.
-
-## How we're scored (confirmed by the organisers)
-- Missing poses are filled by carrying the last pose forward, then one rigid SE3 alignment is fitted on positions over all frames.
-- **No scale correction**, so the trajectory must be metric.
-- The alignment rotation is also applied to our quaternions, so **orientation error counts too**.
-- No runtime limits.
-
-What follows from that:
-- The world frame and starting pose don't matter.
-- One bad sequence or one unfixed jump dominates the average. **Robustness beats fine-tuning.**
-- The camera-vs-IMU rotation must be right. A 1.6° extrinsic error doubled the rotation error in the synthetic test.
-- Heavy offline tricks are allowed: run VIO several times and ensemble the runs.
-
-`evaluate.py` reproduces these rules. Its `SCORE` column is the number to optimize.
-
-## Run order
-1. Check one GT recording:
-   `inspect_recording.py data/seq_01 --check-frames --write-canonical calib.json`
-   - Look at the convention row, the time offset, CLIPPING, duplicate frames and L/R sync.
-   - Check `calib.json` by hand.
-2. Get a baseline:
-   `DATA=data ORB=~/ORB_SLAM3 CALIB=calib.json RUNS=1 ./run_all.sh`
-3. Look for systematic errors:
-   `calib_check.py --data data --calib calib.json --est-root work/submit --write calib_refined.json`
-   - Apply only corrections it marks **CONSISTENT**: `CALIB=calib_refined.json`, `IMU_SHIFT=…`, `SCALE=…`.
-   - Delete `work/` and rerun.
-4. Final run:
-   `RUNS=5 ./run_all.sh`
-   - Each sequence gets 5 ORB-SLAM3 runs, postprocessed, with failed runs rejected and the rest averaged.
-5. Package and validate the submission:
-   `make_submission.py --team <name> --data data --submit-root work/submit --calib calib.json`
-   - It writes `submission_task1_<name>.zip`: a flat zip of `seq11.txt … seq20.txt`, one line per frame, `timestamp_ms tx ty tz qx qy qz qw`.
-   - Every file is validated, then re-read from the finished zip. An unreadable or missing file scores 0, so trust only **READY TO SUBMIT**.
-6. Build the pitch material for "which method, what worked, what didn't, results on test recordings":
-   `report.py --data data --out pitch_assets --stage "raw ORB-SLAM3=work/raw/f_{seq}_run0.txt" --stage "+postprocess=work/runs/{seq}/run0/trajectory.txt" --stage "+ensemble=work/submit/{seq}/trajectory.txt"`
-   - It writes `results.md` (table for slides), `results.csv`, `ablation.png` and one trajectory plot per recording.
-   - Add a stage for each thing you try (e.g. `+calib fix`). A stage that didn't help is still a slide.
-
-## What each script does
-| script | job |
+| file | purpose |
 |---|---|
-| `inspect_recording.py` | units, timestamps, GT conventions, time offset, clipping, duplicate/desynced frames, still periods |
-| `to_euroc.py` | EuRoC folders + `orbslam3.yaml` + `basalt_calib.json` (`--undistort` keeps extrinsics valid) |
-| `postprocess.py` | IMU→camera poses, stitches map resets, fills gaps with gyro + IMU dead-reckoning (ZUPT when still), `--scale` |
-| `calib_check.py` | time offset, IMU rotation (hand-eye from gyro) and scale across GT sequences; recommends a fix only if consistent |
-| `ensemble.py` | medoid of runs, rejects outliers, rigid-aligns and averages (positions + rotations) |
-| `evaluate.py` | official-rule SCORE, rotation error, Sim3 scale diagnostic, RPE, worst frame, plots |
-| `make_submission.py` | flat `submission_task1_<team>.zip`, strict format validation, GT-free health check per sequence |
-| `report.py` | ablation table + chart across stages for the pitch |
+| `colmap_pipeline.py` | main pipeline: decode, rig setup, features, matching, GLOMAP, export, report |
+| `evaluate.py` | official-rule scorer (ATE under SE3, plus Sim3/none diagnostics and RPE) |
+| `repair_outliers.py` | single-frame outlier repair and optional scale |
+| `make_submission.py` | validates and zips a submission; GT-free gyro health check |
+| `common.py` | SE(3) helpers, I/O, calibration parser, gyro integration and consistency |
+| `inspect_recording.py`, `calib_check.py` | data and calibration sanity checks |
+| `report.py` | ablation table and chart across runs |
+| `postprocess.py`, `ensemble.py`, `to_euroc.py`, `run_all.sh` | earlier VIO path (ORB-SLAM3), kept for reference |
+| `tests/` | scorer tests, independent reference scorer, synthetic stereo renderer |
+| `docs/PITCH_NOTES.md` | full write-up presented to the jury |
+| `docs/DEVELOPMENT_NOTES.md` | working notes from the hackathon |
 
-The GT-free health check (gyro residual) catches jumps, jitter and wrong rotations. It does **not** catch slow drift. For drift, rely on the ensemble's cross-run disagreement.
+## Limitations
 
-## Mixing methods
-Basalt or DBA-Fusion outputs can go into `ensemble.py` too. Run `postprocess.py` on them first:
-- `--est-frame imu` for Basalt
-- `--est-frame cam` for vision-only methods
+- **Five recordings is a small sample.** The scale correction was estimated on three of them and may not hold for
+  other rigs or calibrations.
+- **The ground truth has glitches.** It repeats its first pose, then jumps 3–5 mm. Part of the remaining error is in the reference.
+- **The pipeline runs offline,** roughly 25–40× slower than real time on 2 cores. A product would need a causal front end,
+  with this pipeline as an offline refinement.
+- **One recording with a truncated right video** (seq20) was partly rebuilt from the raw H.264 stream. Its last
+  14 frames use the left camera only.
 
-Different methods fail differently, so mixing them makes the ensemble more robust.
+## Acknowledgements
 
-## Headless ORB-SLAM3
-Set the last argument of `System(...)` to `false` in `Examples/Stereo-Inertial/stereo_inertial_euroc.cc` and rebuild, or use `xvfb-run`.
-
-## Synthetic test
-`tests/make_synthetic.py /tmp/synth` builds a recording with known GT plus 5 fake VIO runs:
-- one run fails
-- some runs have map resets
-- every run misses its start and has a gap
+Challenge, data and evaluation rules: Rohde & Schwarz, at HackaTUM 2026.
+Built on [COLMAP](https://colmap.github.io/) and [GLOMAP](https://github.com/colmap/glomap) through pycolmap.

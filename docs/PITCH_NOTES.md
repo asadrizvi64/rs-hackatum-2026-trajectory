@@ -52,9 +52,9 @@ Offline stereo structure-from-motion with the ZED X Mini's stereo pair held as a
 - **Re-running seq13 with more features** gave no improvement in gyro agreement.
 
 ## Limits and honest caveats
-- **Only 3 of the 10 test recordings** were evaluated (compute time and file transfers). The scale correction rests on 3 recordings.
+- **Only 5 of the 10 ground-truth recordings** were evaluated (compute time and file transfers). The scale correction was estimated on 3 (seq01/03/06) and confirmed on 2 untouched ones (seq02/04).
 - **The ground truth itself has glitches.** It repeats its first pose and then jumps 3–5 mm. Part of the remaining error is in the reference.
-- **The orientation score is limited by the scorer's alignment.** It fits rotation from positions, and ~1.7 mm of position error over a ~0.4 m sweep tilts that fit by roughly 0.3–0.5°.
+- **The orientation score is limited by the scorer's alignment.** It fits rotation from positions, so mm-level position errors tilt that fit. Measured tilt: 0.07–0.65°; fitting the rotation on orientations instead gives 0.10–0.49°.
 - **seq13 has weaker gyro agreement** than the others (frames 154–159).
 
 ## Runtime
@@ -72,8 +72,8 @@ About 9–14 min per recording on a 2-CPU machine:
 ## Reproduce
 ```
 pip install pycolmap opencv-python scipy numpy matplotlib
-python code/vio_kit/tests/test_scorer.py
-python code/vio_kit/colmap_pipeline.py <seq> <work> --out <seq>.txt --max-features 4096 --overlap 8 --mapper global --skip-retri
-python code/vio_kit/repair_outliers.py <seq>.txt <seq>_repaired.txt        # then positions x 0.99329
-python code/vio_kit/evaluate.py --gt <seq>/trajectory.txt --est <seq>_repaired.txt
+python tests/test_scorer.py
+python colmap_pipeline.py <seq> <work> --out <seq>.txt --max-features 4096 --overlap 8 --mapper global --skip-retri
+python repair_outliers.py <seq>.txt <seq>_v3.txt --scale 0.99329
+python evaluate.py --gt <seq>/trajectory.txt --est <seq>_v3.txt
 ```

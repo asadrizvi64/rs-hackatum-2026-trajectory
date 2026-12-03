@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Repair isolated single-frame registration outliers (smoothness prior applied robustly).
 
-    python repair_outliers.py in_traj.txt out_traj.txt [--thresh-mm 1.5 --k 6]
+    python repair_outliers.py in_traj.txt out_traj.txt [--thresh-mm 1.5 --k 6] [--scale 0.99329]
 
 A hand-held camera cannot jump several mm for one frame and come back. For every frame we
 measure how far it sits from the cubic prediction of its neighbours (k-2, k-1, k+1, k+2).
 Frames above max(thresh_mm, k x median deviation) are replaced by that prediction
 (position) and by SLERP between neighbours (rotation, if its rotation also deviates).
 Only flagged frames change - unlike global smoothing, which blurs real motion.
+
+--scale multiplies all positions afterwards (v3 used 0.99329, the mean Sim3 scale of the
+development recordings). Under a rigid alignment, scaling about the origin or the centroid
+gives the same score.
 """
 import argparse
 from pathlib import Path
@@ -53,9 +57,11 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--thresh-mm", type=float, default=1.5)
     ap.add_argument("--k", type=float, default=6.0)
+    ap.add_argument("--scale", type=float, default=1.0, help="multiply positions after repair")
     a = ap.parse_args()
     _, T, ts = C.load_trajectory(a.inp)
     T2, fixed = repair(T, a.thresh_mm, a.k)
+    T2[:, :3, 3] *= a.scale
     a.out.parent.mkdir(parents=True, exist_ok=True)
     C.write_trajectory(a.out, ts, T2)
     print(f"repaired {len(fixed)} frames: {fixed[:30]}")
