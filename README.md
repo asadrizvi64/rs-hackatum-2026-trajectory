@@ -41,6 +41,35 @@ How much to trust these numbers:
 
 Per-recording numbers: [`results/test_recordings.csv`](results/test_recordings.csv).
 
+## What the error means for the radar (simulation)
+
+`sims/radar_stitching_sim.py` puts a simulated 72–80 GHz radar on the **real** seq02 handheld path
+and images hidden test objects 40 cm away: a coin-sized ring, a wire, a dot grid and a pair of dots 4 mm apart.
+The echoes are generated with the true path, then focused with different pose estimates.
+
+![Radar stitching simulation](docs/img/radar_stitching.png)
+
+- **The radar only feels error along its line of sight.** A range error dr shifts the echo phase by 4π·dr/λ.
+  Our v3 error is 1.26 mm in 3D but only **0.65 mm along the line of sight**, under λ/4 = 0.99 mm.
+- **Focus falls steadily as pose error grows.** With v3 poses the image keeps 74% of perfect focus, and the
+  objects are visible but smeared. With 5 mm of smooth (VIO-like) error the focus is 57%, and the objects are gone.
+- **λ/4 is where the image falls apart, not where it becomes perfect** (about 58% focus on this curve).
+  Getting the line-of-sight error well under 0.5 mm is the next target.
+- Simplified model: point targets, the antenna at the camera centre, no radar noise. Ground truth has small
+  glitches of its own, so the result is pessimistic for our poses.
+
+`sims/replay_animation.py` replays our estimate against ground truth, with the error magnified ×50:
+
+![Trajectory replay](docs/img/replay_seq02.gif)
+
+The error stays under 1 mm for the first 9 s, then jumps to about 2.7 mm at 9.3 s. That one event drives most of the RMSE.
+
+```bash
+python sims/radar_stitching_sim.py --gt data/seq02/trajectory.txt --v1 work/seq02/v1.txt --v3 work/seq02/v3.txt --out sims/out
+python sims/plot_radar.py sims/out docs/img/radar_stitching.png
+python sims/replay_animation.py --gt data/seq02/trajectory.txt --est work/seq02/v3.txt --out docs/img/replay_seq02.gif
+```
+
 ## Method
 
 ```mermaid
@@ -152,6 +181,7 @@ data/seqNN/
 | `report.py` | ablation table and chart across runs |
 | `postprocess.py`, `ensemble.py`, `to_euroc.py`, `run_all.sh` | earlier VIO path (ORB-SLAM3), kept for reference |
 | `tests/` | scorer tests, independent reference scorer, synthetic stereo renderer |
+| `sims/` | radar stitching simulation and trajectory replay animation |
 | `docs/PITCH_NOTES.md` | full write-up presented to the jury |
 | `docs/DEVELOPMENT_NOTES.md` | working notes from the hackathon |
 

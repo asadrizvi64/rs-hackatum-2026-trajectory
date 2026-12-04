@@ -9,3 +9,4 @@ submit*/
 *.pdf
 __pycache__/
 *.pyc
+sims/out/
