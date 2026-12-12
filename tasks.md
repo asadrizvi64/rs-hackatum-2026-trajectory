@@ -4,7 +4,7 @@ Decision of the review on 2026-12-13: **PIVOT**, see `docs/RESEARCH_STATE.md`. F
 
 ## T4. MAP-LOC: who owns the slow error? (diagnostic, uses the reference)
 
-- **Problem:** 60 to 70% of the remaining error after frame 45 is slower than 0.5 Hz, and the inertial sensors cannot judge it.
+- **Problem:** with scale removed, 75 to 83% of the squared error after frame 45 is slower than 0.5 Hz, and the inertial sensors cannot judge it.
 - **Hypothesis:** the slow error belongs mostly to the reference.
 - **For:** revisits inside a recording; a fitted calibration does not remove it. **Against:** the recording-dependent scale turned out to be ours.
 - **Test:** all recordings show the same rigid scene. Locate each recording in a map made only from another recording. This gives a trajectory that does not use the recording's own 3D points. Two maps per recording, each built once from image poses and once from reference poses. Scale removed, frames 45 and later.
