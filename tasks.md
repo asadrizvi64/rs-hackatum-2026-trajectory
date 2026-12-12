@@ -23,7 +23,7 @@ Spread of the B backend between starts: about 0.01 mm in the score, 0.08 mm betw
 - **Test:** hold the poses at the reference and fit the calibration, the camera mounting and the time offset to the images. Then run the B backend with that calibration. This is an upper limit, never a result.
 - **Decision limit:** if seq01 stays above 1.4 mm even then, calibration is not the main cause and work on it stops after T1. If it falls below 1.2 mm, a calibration from the images alone is tested next.
 - **Cost:** 5 min fit and 12 min backend per recording.
-- **Status:** running. On seq01 any static calibration with mounting and delay closes 16% of the gap in image cost between the reference and the images. Score limit on seq01: 1.562 mm, above the decision limit of 1.4 mm. Still to come: seq03 and seq06, conditioning, correlations, stability over time, transfer between recordings.
+- **Status:** running. On seq01 any static calibration with mounting and delay closes 16% of the gap in image cost between the reference and the images. Score limit on seq01: 1.562 mm, above the decision limit of 1.4 mm. seq06: 1.040 mm. Still to come: seq03, conditioning, correlations, stability over time, transfer between recordings.
 
 ## T3. C2: subpixel refinement of the keypoints
 
@@ -35,7 +35,7 @@ Spread of the B backend between starts: about 0.01 mm in the score, 0.08 mm betw
 - **Accept:** mean gain above 0.05 mm on the three recordings and none worse by more than 0.02 mm. **Reject:** otherwise.
 - **Synthetic check:** passed, 0.25 px becomes 0.03 to 0.08 px with known shifts, mean error below 0.015 px.
 - **Cost:** about 10 min alignment and 12 min backend per recording.
-- **Status:** seq01 1.767 to 1.747 mm. Only 12% of the observations were changed. The trajectory moved by 0.077 mm, as much as from another start (0.066 mm), and agrees no better with the accelerometer. seq03 running.
+- **Status:** seq01 1.767 to 1.747 mm. Only 12% of the observations were changed. The trajectory moved by 0.077 mm, as much as from another start (0.066 mm), and agrees no better with the accelerometer. seq03 1.126 to 1.127 mm, moved by 0.050 mm (another start: 0.048 mm). **Done, rejected by its rule:** a mean gain above 0.05 mm would now need 0.13 mm on seq06, so seq06 was not run. The test covers this implementation only, which changes 12 to 13% of the observations.
 
 ## Finishing in the background
 
