@@ -101,6 +101,11 @@ def mad_sigma(x):
     return max(1.4826 * np.median(np.abs(x - np.median(x))), 1e-9)
 
 
+def huber_cost(r, k=HUBER_K):
+    a = np.abs(r)
+    return 0.5 * np.where(a <= k, a ** 2, 2 * k * a - k ** 2).sum()
+
+
 def overlap_residuals(windows, pairs):
     """Position (m) and rotation (rad) differences in all overlaps, left and right cameras."""
     p, q = [], []
@@ -139,6 +144,12 @@ def joint(windows, baseline):
     sol = least_squares(residuals, np.zeros(n + 6 * (n - 1)), loss="huber", f_scale=HUBER_K, x_scale="jac", max_nfev=200)
     info = {"sigma_position_mm": 1000 * sp, "sigma_rotation_deg": float(np.degrees(sq)), "sigma_baseline_mm": 1000 * sb,
             "overlap_pairs": len(pairs), "converged": bool(sol.success), "evaluations": int(sol.nfev),
+            # reporting only, no influence on the result
+            "graph_edges": [[int(windows[i].start), int(windows[j].start)] for i, j in pairs],
+            "independent_cycles": len(pairs) - n + 1,  # the overlap graph is always connected
+            "huber_cost_before": float(huber_cost(residuals(np.zeros(n + 6 * (n - 1))))), "huber_cost_after": float(sol.cost),
+            "rotation_change_deg": [0.0] + np.round(np.degrees(np.linalg.norm(sol.x[n:].reshape(n - 1, 6)[:, :3], axis=1)), 3).tolist(),
+            "shift_mm": [0.0] + np.round(1000 * np.linalg.norm(sol.x[n:].reshape(n - 1, 6)[:, 3:], axis=1), 3).tolist(),
             "scale_change_percent": np.round(100 * (np.exp(sol.x[:n]) - 1), 3).tolist()}
     return apply(sol.x), info
 
