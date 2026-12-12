@@ -1,0 +1,29 @@
+{
+  "recording": "C:\\Users\\HP\\code\\rs-hackatum-2026-trajectory\\data\\seq06",
+  "frames": 601,
+  "decode_note": null,
+  "db": {
+    "images": 1202,
+    "frames": 601,
+    "rigs": 1,
+    "cameras": 2
+  },
+  "mapper": "global",
+  "models": {
+    "0": 1202
+  },
+  "baseline_rec_mm": 49.95817691087722,
+  "baseline_cal_mm": 49.95817691087723,
+  "registered_frames": 601,
+  "registered_pct": 100.0,
+  "gaps": 0,
+  "longest_gap": null,
+  "timing_s": {
+    "decode": 48.2,
+    "features": 687.1,
+    "rig": 13.1,
+    "matching": 5012.6,
+    "mapping": 1204.4
+  },
+  "total_s": 6965.4
+}
