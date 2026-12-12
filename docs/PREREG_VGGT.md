@@ -48,7 +48,8 @@ This plan is not blind. These results exist and shaped it.
 - **Gyroscope clock offset** differs per recording: about 0 ms (seq01), -34 ms (seq03) and -4 ms (seq06).
 - **Exploratory calibration tests on seq01** (final BA repeated from the same finished model; runs 10 to 15). Moving both principal points by 0.5 px or freeing the focal lengths did not reduce the error. Freeing the right principal point reduced it from 1.868 to 1.781 mm. This is one recording and one kind of test. It does not rule out calibration as a cause.
 - **Exploratory reference tests on seq01 and seq03.** A single fixed tracking-point offset or time shift, fitted on one recording, made the other worse. A scale factor fitted on one improved the other.
-- **VGGT on random images only:** output format and memory (runs 3 to 7). No VGGT result on real recordings exists.
+- **VGGT on random images:** output format and memory (runs 3 to 7).
+- **First VGGT result, seq01 only** (runs 16 to 19): A0 19.8 mm, A1 17.0 mm, A2 16.8 mm, against 1.86 mm for v1. Single windows, without any chaining, are 3.4 to 12.0 mm off after metric scaling, so most of the error is in the predictions and not in the alignment. The predicted focal length is about 19% too long. The methods were written before this result and have not been changed because of it.
 - **Fresh recordings.** No method has been run on seq05, 07, 08, 09 or 10. Their reference files were opened once to compute motion statistics (path length, extent, speed, largest step).
 
 ## 3. Data
@@ -134,7 +135,7 @@ One set of correction parameters, shared by all recordings because they come fro
 - Preprocessing: `load_and_preprocess_images(mode="crop")`, which turns 960x600 into 518x322. bfloat16 autocast, `torch.no_grad()`.
 - Poses: `pose_encoding_to_extri_intri` gives world-to-camera matrices. Camera centres come from the inverted matrices. The first camera is read from the output, never assumed to be the identity.
 - Windows: W = 128 stereo pairs (256 images: 128 left, 128 right), stride 64. If the last full window ends before the last frame, one extra window covers the final 128 frames.
-- W = 128 is the largest candidate below 90% of GPU memory (20.34 of 39.5 GB, random images, run 7). Memory is measured again in the first job on real frames. If it exceeds 90%, stop and report.
+- W = 128 is the largest candidate below 90% of GPU memory (20.34 of 39.5 GB, random images, run 7). The first job on real frames used the same 20.34 GB (run 16). If a later job exceeds 90%, it stops.
 - Image order within a window: left and right alternate (L0, R0, L1, R1, ...), so the reference view is a left image.
 - VGGT runs once per window and its raw output is stored (`vggt_bench/vggt_infer.py`). A0, A1 and A2 read the **same** stored predictions (`vggt_bench/vggt_align.py`), so differences come from the alignment only.
 - The alignment is tested on synthetic windows with known truth (`tests/test_vggt_align.py`).
@@ -195,7 +196,7 @@ W in {16, 32, 64, 128} with stride W/2, for A0 and A2 on seq01, 03 and 06. This 
 - New baseline: **five mapping runs of C0 on seq03** from the same feature and matching database (copied, so the original is kept), seeds 1 to 5, each in its own folder.
 - The same on seq01 and seq06.
 - Reported: all five scores, mean, standard deviation, minimum and maximum.
-- **Repeatability of the other methods,** on the three development recordings: five mapping runs each for C2 and C3 (seeds 1 to 5), five inference passes for A0 to A2, and for B0 to B2 five runs from the five A2 or C0 results. C1 uses the C0 runs.
+- **Repeatability of the other methods,** on the three development recordings: five mapping runs each for C2 and C3 (seeds 1 to 5), one repeated inference in a separate job for A0 to A2, and five runs for B0 to B2 (B2 from the five C0 results). Two passes in the same job gave bit-identical predictions (run 16), so five passes would add nothing. C1 uses the C0 runs.
 - **Threshold for a comparison:** for each of the two methods, take the largest of its three standard deviations; the threshold is the larger of the two.
 - Recorded per run: Python, pycolmap, OpenCV, NumPy and SciPy versions, operating system, CPU, thread count, seed, code commit, SHA256 of the database and of the configuration file.
 - The mapper uses several threads, so equal seeds may still give different results. If so, this is reported.
@@ -260,12 +261,12 @@ Measured values come from runs 1 to 9. The laptop is an i7-7500U with 2 cores.
 | C2 | mapping as C0, plus refinement | 2 to 6 h laptop for mapping; refinement unknown |
 | C3 | shared BA, then mapping as C0 | 3 to 7 h laptop, rough |
 | A0, A1, A2 on ten recordings | 9 windows of 34 s each, plus loading | about 1.2 GPU-hours in total |
-| Four extra inference passes on 3 recordings | 5 min each | about 1 GPU-hour |
+| One repeated inference on 3 recordings | 7 min each | about 0.4 GPU-hours |
 | Window sensitivity | 75, 37 and 18 windows on 3 recordings | about 0.6 GPU-hours |
 | B0, B1, B2 on ten recordings | one BA took 20 to 45 s on seq01 from a good start; the rest is not measured | 3 to 8 h laptop, rough |
 | Repeats of C2, C3 and B on 3 recordings | mapping 14 to 37 min each for C2 and C3 | 10 to 20 h laptop, rough |
 
-Total: about **3 GPU-hours** on one A100, split over several jobs, and roughly **30 to 60 laptop hours**, without the C2 refinement step. Writing the code is the larger effort.
+Total: about **2.5 GPU-hours** on one A100, split over several jobs, and roughly **30 to 60 laptop hours**, without the C2 refinement step. Writing the code is the larger effort.
 
 ## 11. Decisions
 
