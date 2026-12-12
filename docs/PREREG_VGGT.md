@@ -63,7 +63,7 @@ Each recording has `left.mp4`, `right.mp4`, `imu.csv`, `calibration.json` and `t
 - If a fresh recording is used to develop anything, it moves to the development set and this is disclosed.
 - Ground truth is used only for scoring and diagnostics. It never corrects an output. **One exception:** C1 applies the constant 0.99329, which came from development ground truth. It is never re-estimated.
 - Recordings are never committed.
-- **Data permission: OPEN-2.** The recordings are marked COMPANY RESTRICTED. The earlier note about a verbal confirmation does not say who at Rohde & Schwarz gave it. **No recording goes to the cluster until this is clear.**
+- **Data permission:** the user confirmed on 2026-12-12 that this use of the recordings is allowed.
 
 ### Two freezes
 
@@ -238,19 +238,18 @@ Measured values come from runs 1 to 9. The laptop is an i7-7500U with 2 cores.
 | Window sensitivity | 75, 37 and 18 windows on 3 recordings | about 0.6 GPU-hours |
 | B0, B1 on ten recordings | one BA took 20 to 45 s on seq01 from a good start; the rest is not measured | 2 to 5 h laptop, rough |
 
-Total: about **2 GPU-hours** on one A100 and roughly **20 to 35 laptop hours**, without the C2 refinement step. Writing the code is the larger effort. The GPU work cannot start before OPEN-2 is settled.
+Total: about **2 GPU-hours** on one A100 and roughly **20 to 35 laptop hours**, without the C2 refinement step. Writing the code is the larger effort.
 
 ## 11. Decisions needed before the protocol freeze
 
 | ID | Decision | Proposal |
 |---|---|---|
 | OPEN-1 | Rule for calling H3 to H6 supported | the rule in section 1 |
-| OPEN-2 | Who at Rohde & Schwarz allows the recordings on the university cluster, and may results be published? | ask in writing |
 | OPEN-3 | Tool for subpixel refinement (C2) | own patch alignment, because PixSfM does not fit the current setup |
 | OPEN-4 | Free parameters in C3 | relative rotation of the right camera, baseline length fixed |
 | OPEN-5 | Five repeated baseline runs on seq01 and seq06 as well as seq03 | yes |
 | OPEN-6 | Real-frame memory check of W = 128 before the freeze, or in the first real job | in the first real job |
-| OPEN-7 | How the reference was measured, and how accurate its scale is | ask Rohde & Schwarz with OPEN-2 |
+| OPEN-7 | How the reference was measured, and how accurate its scale is | ask Rohde & Schwarz |
 
 Without an answer to OPEN-7, an error below the accuracy of the reference itself cannot be claimed.
 
