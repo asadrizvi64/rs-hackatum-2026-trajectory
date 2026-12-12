@@ -39,7 +39,7 @@ Spread of the B backend between starts: about 0.01 mm in the score, 0.08 mm betw
 
 ## Finishing in the background
 
-- C0 repeats on seq06 (uncertainty of the baseline), B3 and static start on seq06 (is the cheap start safe on a third recording).
+- Nothing. C0 repeats (1.856 ± 0.008 mm), B3 (1.409 mm) and two static starts (1.404 and 1.398 mm) on seq06 are done.
 
 ## Next decision
 
