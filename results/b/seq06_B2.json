@@ -1,0 +1,121 @@
+{
+  "method": "stereo_first",
+  "start": "v1.txt",
+  "registered": 601,
+  "frames": 601,
+  "pycolmap": "4.2.1",
+  "stages": [
+    {
+      "stage": "tracks",
+      "t_s": 10.7,
+      "tracks_3plus": 46476,
+      "tracks_consistent": 43521,
+      "observations_consistent": 277556
+    },
+    {
+      "stage": "stereo points",
+      "t_s": 30.2,
+      "placed": 6604,
+      "points": 6604,
+      "points_seen_in_stereo": 6604,
+      "observations": 98795,
+      "mean_track_length": 14.96,
+      "median_point_reproj_px": 1.1267,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 103
+    },
+    {
+      "stage": "BA, Cauchy 16 px",
+      "t_s": 40.6,
+      "termination": "CONVERGENCE",
+      "behind_camera_removed": 267,
+      "points": 6588,
+      "points_seen_in_stereo": 6588,
+      "observations": 98512,
+      "mean_track_length": 14.95,
+      "median_point_reproj_px": 0.9256,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 103
+    },
+    {
+      "stage": "BA, Cauchy 4 px",
+      "t_s": 51.8,
+      "termination": "CONVERGENCE",
+      "behind_camera_removed": 168,
+      "points": 6564,
+      "points_seen_in_stereo": 6564,
+      "observations": 98320,
+      "mean_track_length": 14.98,
+      "median_point_reproj_px": 0.872,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 103
+    },
+    {
+      "stage": "BA, Cauchy 1 px",
+      "t_s": 62.8,
+      "termination": "CONVERGENCE",
+      "behind_camera_removed": 27,
+      "points": 6560,
+      "points_seen_in_stereo": 6560,
+      "observations": 98289,
+      "mean_track_length": 14.98,
+      "median_point_reproj_px": 0.8381,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 103
+    },
+    {
+      "stage": "retriangulated",
+      "t_s": 454.9,
+      "points": 41841,
+      "points_seen_in_stereo": 15003,
+      "observations": 835963,
+      "mean_track_length": 19.98,
+      "median_point_reproj_px": 1.2031,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 1012
+    },
+    {
+      "stage": "final BA 1",
+      "t_s": 576.5,
+      "termination": "CONVERGENCE",
+      "points": 41841,
+      "points_seen_in_stereo": 15003,
+      "observations": 835963,
+      "mean_track_length": 19.98,
+      "median_point_reproj_px": 1.1418,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 1012
+    },
+    {
+      "stage": "outliers removed",
+      "t_s": 589.4,
+      "observations": 809386,
+      "points": 39928,
+      "points_seen_in_stereo": 14243,
+      "mean_track_length": 20.27,
+      "median_point_reproj_px": 0.9726,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 984
+    },
+    {
+      "stage": "final BA 2",
+      "t_s": 684.8,
+      "termination": "CONVERGENCE",
+      "points": 39928,
+      "points_seen_in_stereo": 14243,
+      "observations": 809386,
+      "mean_track_length": 20.27,
+      "median_point_reproj_px": 0.9663,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 984
+    }
+  ]
+}
