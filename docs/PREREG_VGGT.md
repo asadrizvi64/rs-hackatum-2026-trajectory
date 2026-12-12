@@ -49,7 +49,10 @@ This plan is not blind. These results exist and shaped it.
 - **Exploratory calibration tests on seq01** (final BA repeated from the same finished model; runs 10 to 15). Moving both principal points by 0.5 px or freeing the focal lengths did not reduce the error. Freeing the right principal point reduced it from 1.868 to 1.781 mm. This is one recording and one kind of test. It does not rule out calibration as a cause.
 - **Exploratory reference tests on seq01 and seq03.** A single fixed tracking-point offset or time shift, fitted on one recording, made the other worse. A scale factor fitted on one improved the other.
 - **VGGT on random images:** output format and memory (runs 3 to 7).
-- **First VGGT result, seq01 only** (runs 16 to 19): A0 19.8 mm, A1 17.0 mm, A2 16.8 mm, against 1.86 mm for v1. Single windows, without any chaining, are 3.4 to 12.0 mm off after metric scaling, so most of the error is in the predictions and not in the alignment. The predicted focal length is about 19% too long. The methods were written before this result and have not been changed because of it.
+- **First VGGT result, seq01 only** (runs 16 to 19): A0 19.8 mm, A1 17.0 mm, A2 16.8 mm, against 1.86 mm for v1. The predicted focal length is about 19% too long. The methods were written before this result and have not been changed because of it.
+- **Where the A2 error on seq01 comes from** (`vggt_bench/diagnose_a2.py`, uses ground truth, never a result). Single windows are 3.4 to 12.0 mm off on their own. With every window placed on the truth by its own SE(3), the whole trajectory is 5.4 mm off instead of 16.8 mm, so window placement accounts for up to 90% of the squared error. This is an upper limit, because nine free placements also absorb part of the error inside the windows. Correcting only the window positions gives 6.2 mm, only the window rotations 15.5 mm. An earlier version of this draft said that most of the error was in the predictions and not in the alignment. That was wrong.
+- **The limit of any window placement on seq01 is about 5 mm** (5.4 mm with SE(3), 4.9 mm with Sim(3) per window). Better alignment alone cannot reach 1 mm.
+- **The A2 graph on seq01** has 9 windows, 9 overlaps and one independent cycle (the last window overlaps two others), so drift can hardly be corrected. The feature database holds verified matches for 13 more window pairs. B1 uses these matches. A2 does not.
 - **Fresh recordings.** No method has been run on seq05, 07, 08, 09 or 10. Their reference files were opened once to compute motion statistics (path length, extent, speed, largest step).
 
 ## 3. Data
@@ -176,15 +179,25 @@ Starts from A1.
 Same start poses, database and fixed calibration as B0.
 
 1. Triangulate points from the left-right matches of each frame, using the calibrated rig.
-2. BA with a Cauchy loss (1 px).
+2. Three BAs with a Cauchy loss of 16, 4 and 1 px, because the start poses can be centimetres off. After each one, observations behind a camera are dropped. (This draft first said one BA at 1 px. It was changed while writing the code, before any B result existed.)
 3. Triangulate all tracks again with the improved poses and drop observations with a reprojection error above 3.7 px (the C0 mapper's limit, 0.01 in normalised coordinates).
-4. Final BA, as in B0.
+4. Final BA, outlier removal, final BA, as in B0.
+
+B1 and B2 call the same function (`stereo_first` in `vggt_bench/refine_from_poses.py`). It reads only the features and verified matches. No 3D points, tracks or filters of the classical reconstruction are used for either method.
 
 ### B2: control for B1
 
 Start poses from the C0 run of the same recording. Everything after that is the same code, database, settings and steps as B1. **B1 vs B2 shows what the VGGT start contributes. B2 vs C0 shows what the new backend contributes.**
 
 Logged for B0, B1 and B2: number of points, number of left-right tracks, mean track length, reprojection error before and after, share of points in front of the cameras, frames with fewer than 50 observations, and whether the solver converged.
+
+### Convergence test (development only)
+
+How wrong may the start poses be before the shared backend stops finding the same solution? Known errors are added to the C0 poses of seq01, then B1's code runs unchanged (`vggt_bench/convergence_test.py`).
+
+- Levels: 1 mm and 0.1 deg, 5 mm and 0.5 deg, 10 mm and 1 deg, 20 mm and 3 deg, 40 mm and 5 deg (RMS).
+- Two kinds: an independent error per frame, and a smooth drift.
+- "Same solution" means all frames registered and less than 0.1 mm RMS from the undisturbed B2 result. The limit was set before the first run. No ground truth is used.
 
 ### Window sensitivity (development only)
 
