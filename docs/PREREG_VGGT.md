@@ -14,7 +14,7 @@ How close do feed-forward VGGT poses get to millimetre accuracy on the five grou
 - Excluded: `seq05`, `seq07`–`seq10`. Hidden `seq11`–`seq20` are never used.
 - Videos are not committed (`data/` is in `.gitignore`).
 - Ground truth is used only to score. It is never used for scale, window size, Sim(3) chaining, or tuning.
-- **Data permission:** the recordings are marked COMPANY RESTRICTED and no written permission to process them on a university cluster has been received. No recording is copied to Alpha until that permission is confirmed.
+- **Data permission:** the recordings are marked COMPANY RESTRICTED. Permission to process them on the university cluster was confirmed verbally by the user on a team call (2026-12-12). No written record exists yet.
 
 ## 3. Methods
 
@@ -100,7 +100,7 @@ Bootstrap 95% intervals over the five recordings, as in the README.
 - **OPEN, output keys and reference frame of `VGGT.forward`:** not confirmed by the repo text read. The probe test (`vggt_bench/vggt_probe.py`) checks them on random images with a 2-frame input, and records whether the first extrinsic is the identity.
 - **OPEN, memory table:** run `vggt_bench/memory_test.py` on random images for 32, 64, 128 and 256 images (W = 16, 32, 64, 128). Record the table in `results/vggt_runs.csv` before the freeze. The W choice then follows section 3.
 - **OPEN, pycolmap triangulation call with fixed poses:** check the API on the installed version and record the version.
-- **OPEN, data permission:** no recording goes to Alpha until it is confirmed in writing.
+- **Resolved, data permission (verbal):** confirmed by the user on a team call (2026-12-12). A written record is still to be obtained if the team wants one.
 - **Resolved, held-out baseline:** v1 was already scored on seq02 and seq04. Each is run once per method after the freeze, as stated in section 2.
 - **Resolved, licence:** `facebook/VGGT-1B` is acceptable for this non-commercial research. Recorded in section 3 and section 7.
 - **Resolved, memory unit:** W counts stereo pairs, as stated in section 3.
