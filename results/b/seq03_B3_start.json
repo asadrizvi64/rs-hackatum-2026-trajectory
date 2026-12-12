@@ -1,0 +1,12 @@
+{
+  "frames": 601,
+  "median_inliers": 144.0,
+  "min_inliers": 76,
+  "frames_without_pose": 0,
+  "frames_by_step": {
+    "1": 600,
+    "2": 0,
+    "4": 0
+  },
+  "runtime_s": 2.7
+}

@@ -60,6 +60,8 @@ This plan is not blind. These results exist and shaped it.
 - **Missing long-range matches are not the cause** (runs 38, 39). C0 matches only frames up to 128 apart. Adding about 1700 verified distant pairs changed the trajectory by 0.1 mm and did not improve the score. The B2 trajectory, which never used these matches, already agrees with them to 0.31 px (seq01) and 0.33 px (seq03) in the median. The reference, after removing a constant rotation offset, agrees to 0.65 and 0.67 px.
 - **The gyroscope agrees better with B2 than with the reference** from frame 45 on: 0.082 against 0.123 deg over 2 s on seq01, 0.035 against 0.098 deg on seq03. Gyro bias, scale, mounting and time offset were fitted to each side separately. So part of the rotation difference is an error of the reference.
 - **The position error is linked to this rotation difference.** A term "rotation difference times a fixed arm" lowers the error from frame 45 on from 1.74 to 1.23 mm (seq01) and from 0.90 to 0.66 mm (seq03). The same fit with time-shifted rotations reaches only 1.48 and 0.77 mm. The fitted arms are 0.7 to 0.9 m long and differ between the recordings, so this is a link and not yet an explanation. It makes OPEN-7 the most important open question.
+- **The backend hardly depends on the start (seq01).** From ten disturbed starts, up to 40 mm and 5 deg RMS, it returned to the B2 solution within 0.08 mm. From a start without any motion (every frame at the same pose) one run stopped with an error that is not explained yet, and the next one reached 1.764 mm, 0.07 mm from B2. This is being repeated.
+- **A simple stereo odometry start is closer than VGGT** (`vggt_bench/vo_start.py`, 2 to 3 s on the laptop, from the matches of the C0 database): 6.3 mm on seq01 and 2.9 mm on seq03 before any refinement, against 16.8 and 6.4 mm for A2.
 - **Fresh recordings.** No method has been run on seq05, 07, 08, 09 or 10. Their reference files were opened once to compute motion statistics (path length, extent, speed, largest step).
 
 ## 3. Data
@@ -197,6 +199,16 @@ B1 and B2 call the same function (`stereo_first` in `vggt_bench/refine_from_pose
 Start poses from the C0 run of the same recording. Everything after that is the same code, database, settings and steps as B1. **B1 vs B2 shows what the VGGT start contributes. B2 vs C0 shows what the new backend contributes.**
 
 Logged for B0, B1 and B2: number of points, number of left-right tracks, mean track length, reprojection error before and after, share of points in front of the cameras, frames with fewer than 50 observations, and whether the solver converged.
+
+### B3, B4, B5: other starts for the same backend
+
+All three use `stereo_first` unchanged, so only the start differs from B1 and B2.
+
+- **B3:** frame-to-frame stereo odometry (PnP with RANSAC) from the matches that are already in the C0 database. No neural network, no global mapping, no optimisation over several frames.
+- **B4:** A2 computed from VGGT-Omega instead of VGGT-1B. Only if its weights and licence allow it.
+- **B5:** no motion information. Every frame starts at the same pose.
+
+Reported for all starts: accuracy, how many runs converge, peak memory, and the total runtime including the start. Runtimes are measured again with nothing else running. The runtimes in the run log so far are too high, because several jobs shared the laptop.
 
 ### Convergence test (development only)
 

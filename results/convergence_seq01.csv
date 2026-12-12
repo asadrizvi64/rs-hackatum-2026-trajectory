@@ -1,0 +1,12 @@
+kind,level_mm,level_deg,seed,start_mm,start_deg,status,registered,end_mm,end_deg,same_solution,runtime_s
+drift,1,0.1,1,0.958,0.145,ok,601,0.0686,0.0124,True,489.9
+independent,1,0.1,1,0.998,0.101,ok,601,0.0215,0.0037,True,619.3
+drift,5,0.5,1,4.788,0.727,ok,601,0.0651,0.0062,True,465.8
+independent,5,0.5,1,4.991,0.507,ok,601,0.0561,0.0042,True,417.3
+drift,10,1,1,9.575,1.456,ok,601,0.073,0.0093,True,459.9
+independent,10,1,1,9.981,1.015,ok,601,0.0615,0.0083,True,458.6
+drift,20,3,1,19.144,3.681,ok,601,0.0654,0.0054,True,526.7
+independent,20,3,1,19.962,3.022,ok,601,0.0607,0.0073,True,454.6
+drift,40,5,1,38.264,6.61,ok,601,0.0789,0.009,True,459.7
+independent,40,5,1,39.925,5.049,ok,601,0.0689,0.0104,True,677.1
+static,0,0,1,162.318,10.923,failed: ValueError,0,,,False,765.3
