@@ -1,0 +1,42 @@
+{
+  "cutoff_s": "inf",
+  "rotation_change_deg_rms": 0.022953123107202975,
+  "gyro": {
+    "bias_deg_s": [
+      -0.0126,
+      0.0018,
+      -0.0217
+    ],
+    "axis_scales": [
+      0.99871,
+      0.99564,
+      0.98334
+    ],
+    "time_offset_ms": -30.85,
+    "images_vs_gyro_deg_rms": {
+      "0.2s": 0.0139,
+      "0.5s": 0.0213,
+      "1.0s": 0.0268,
+      "2.0s": 0.0322,
+      "4.0s": 0.0369,
+      "8.0s": 0.0331
+    }
+  },
+  "stages": [
+    {
+      "round": 1,
+      "ba": "CONVERGENCE",
+      "dropped": 27063,
+      "ba2": "CONVERGENCE",
+      "points": 37182,
+      "points_seen_in_stereo": 12199,
+      "observations": 1022383,
+      "mean_track_length": 27.5,
+      "median_point_reproj_px": 0.9498,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 1075
+    }
+  ],
+  "runtime_s": 798.5
+}

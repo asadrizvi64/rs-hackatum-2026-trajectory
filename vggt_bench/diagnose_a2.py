@@ -66,7 +66,9 @@ def main():
     d0, d1 = out["D0 A2"]["se3_rmse_mm"], out["D1 every window on truth, SE(3)"]["se3_rmse_mm"]
     out["share of squared A2 error removed by perfect window placement"] = round(1 - d1 ** 2 / d0 ** 2, 3)
 
-    calib_f = 370.36944580078125 * 518 / 960  # calibrated focal length at the network input size
+    meta = json.loads(str(z["meta"])) if "meta" in z else {}
+    width = meta.get("input_shape", [3, 0, 518])[2]  # 518 for VGGT-1B, 640 for VGGT-Omega 512
+    calib_f = 370.36944580078125 * width / 960  # calibrated focal length at the network input size
     table = []
     for k, (w, K) in enumerate(zip(metric, z["intrinsics"][0])):
         f, v = w.frames, w.rl.inv().apply(w.cr - w.cl)
