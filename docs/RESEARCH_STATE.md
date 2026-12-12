@@ -21,6 +21,8 @@ B backend (stereo points, then bundle adjustment with the calibrated rig) plus a
 | B2 + C3, leave one recording out | 1.654 | 1.041 | 1.311 |
 | B2 x fixed scale, leave one recording out (exploratory) | 1.685 | 1.005 | 1.109 |
 | B2 x one frozen scale 0.9947, IN-SAMPLE (exploratory) | 1.665 | 0.996 | 1.056 |
+| B2 x scale carried over through the shared scene, leave one recording out (exploratory) | **1.668** | **0.989** | **1.013** |
+| B2 x its own best scale (limit, uses its reference) | 1.649 | 0.988 | 1.011 |
 
 The scale factors come from reference trajectories. In the leave-one-out rows every recording gets a different factor (0.9940, 0.9942, 0.9959). A frozen method has one factor. The best factors differ by 0.0021 (sd) between recordings, so a new recording is expected to be off by about 0.0024, which adds 0.3 to 0.4 mm in quadrature (D).
 
@@ -52,7 +54,14 @@ On seq01 and seq03 the reference repeats its first pose, moves in uneven steps a
 
 - **These fast errors are a small part of the score:** about 0.14 to 0.25 mm2 of 1.1 to 2.7 mm2. They must not be extended to the whole trajectory.
 - **Slow errors:** only the reviewer's revisit test speaks. It registers stereo frames directly that see the same place at least 100 frames apart: reference share 0.96 to 1.01 (±0.05). It uses the same images and calibration as B2, so it is not independent of a camera error.
-- **Scale is not attributed.** It can be our camera, its baseline or the reference.
+- **Recording-dependent scale: ours (M).** All three recordings show the same rigid scene. Our reconstructions give it sizes that differ by up to 0.42%: seq03/seq01 0.9983, seq06/seq01 1.0023, seq06/seq03 1.0042, uncertainty about 0.1% over several settings (`results/scene/scale.json`). After scaling each recording to its reference (frames 45 and later) the sizes agree within 0.1%. So the reference keeps one scale and we do not.
+- **The common part of the scale** (about 0.6% too large on average) is still not attributed. It can be our baseline or the reference.
+
+**Static calibration (T2, done).** Fitted to the reference itself, 27 calibration values bring the score to 1.562, 1.018 and 1.040 mm, no better on average (1.206 mm) than a perfect scale alone (1.216 mm). The values are not stable over time and do not transfer well. A constant calibration error is not the main cause.
+
+**Subpixel refinement (T3, done).** 1.747 and 1.127 mm on seq01 and seq03: no change beyond the spread between start poses.
+
+**What can still be gained (D, mean of three recordings).** B2 1.434 mm. With the scene scale 1.223 mm. With a perfect scale 1.216 mm. With a start-up as good as the rest 1.03 mm, but that part is a fault of the reference. The rest is the slow error, whose owner is the open question.
 
 **Corrections (2026-12-12)**
 
@@ -62,19 +71,28 @@ On seq01 and seq03 the reference repeats its first pose, moves in uneven steps a
 - The same end point from every start shows one stable solution. It does not show that the solution is right.
 - The gyroscope test fixed rotations hard and ignored the accelerometer. It does not rule out a joint visual-inertial solution.
 
-## Decisions
+## Decision on 2026-12-13: PIVOT
 
-| Direction | Evidence | Decision | What would reverse it |
+From improving single recordings to using the scene that all recordings share.
+
+- **Supporting evidence:** start poses, network starts, long-range matches, subpixel refinement, gyroscope rotations and static calibration all end at the same trajectory shape (within about 0.1 mm). The one large error that is certainly ours, the recording-dependent scale, became visible and correctable only by comparing recordings.
+- **Contradictory evidence:** three recordings only. The mean gain of the scene scale over a plain factor is 0.04 mm. The slow error may belong to the reference, and then better shape will not lower the score.
+- **Cost:** hours on the laptop, no GPU.
+- **Reversed by:** T4 showing that the slow error is the reference's (then stop accuracy work), or a scene that differs in the recordings without a reference.
+- **In parallel for the user:** ask the organisers how the reference was made, its accuracy and scale, and why it jumps in the first 1.5 s.
+
+| Direction | Evidence | Status | What would reopen it |
 |---|---|---|---|
-| Better start poses (B1, B3, B4, static) | all end within 0.08 mm of B2; 8 runs on 2 to 3 recordings | **STOP** for accuracy. Keep B3 as the cheap start | a recording where the cheap start fails |
-| VGGT-1B, VGGT-Omega | 16.8 and 6.0 mm alone on seq01, no effect after refinement | **STOP** | a need for a start where features fail |
-| Gyroscope rotations (C5) | no gain in 4 runs, gyroscope only is worse | **suspended** | evidence of a rotation error in the images |
-| Long-range matches (C4) | no gain on 2 recordings | **STOP** | |
-| Right-camera calibration (C3) | better on all three recordings, but only as a change of scale | passed its test, meaning under review with T2 | T2 shows a stable calibration that transfers |
-| Fixed scale factor (C1) | best scale differs: 0.998 on seq01, 0.993 on seq06 | on hold until calibration is understood | |
+| Better start poses (B1, B3, B4, static) | all end within 0.08 mm of B2 | stopped. B3 stays as the cheap start | a recording where it fails |
+| VGGT-1B, VGGT-Omega | 16.8 and 6.0 mm alone on seq01, no effect after refinement | stopped | features that fail |
+| Subpixel refinement (C2) | no gain on two recordings | stopped | a method that covers most features |
+| Static calibration (C3, D-CAL) | acts as a change of scale | stopped, the scene scale replaces it | |
+| Gyroscope rotations (C5) | no gain in 4 runs | suspended | evidence of a rotation error in the images |
+| Long-range matches (C4) | no gain on two recordings | stopped | |
 
 ## Known limitations
 
+- Whether the recordings without a reference show the same scene has not been checked.
 - The camera software wrote a slightly different `calibration.json` for seq02, seq04 and seq06. seq01 and seq03 share one file. The correction may therefore belong to one session and not to the camera.
 - Runtimes in the log are too high, because several jobs shared the laptop. A clean comparison is still missing.
 - One static start stopped with an unexplained ValueError. It did not return in six runs.
