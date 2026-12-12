@@ -1,1 +1,2 @@
 run_id,date,tag,method,seq,window_images,status,peak_gpu_gb,runtime_s,gpu,notes,commit
+1,2026-12-12,v1-baseline-dev,C,seq01,,ok,,3867.1,"none (CPU, Windows laptop)","reported by user from laptop run; ate_se3 rmse 1.8569 mm, rot 0.4623 deg, registered 601/601; pycolmap 4.2.1, opencv 5.1.0.95 (pip); python/code commit not yet reported; ref_scorer check pending",laptop
