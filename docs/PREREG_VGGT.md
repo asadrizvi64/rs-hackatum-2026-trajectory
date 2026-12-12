@@ -63,7 +63,7 @@ Model and API (from the official repo, read 2026-12-12; to be re-checked against
 Per recording and method:
 
 - **Position RMSE (mm)**, primary. Official rule: carry-forward for missing poses, one SE(3) alignment fitted on positions over all frames, no scale correction. Computed with `evaluate.py`, unchanged.
-- **p95 position error (mm)**, from the same alignment.
+- **p95 position error (mm)**, from the same alignment. `evaluate.py` does not output this, so it is computed by `tests/ref_scorer.py` (`pos_p95_mm`), which must agree with `evaluate.py` on the position RMSE for the same file.
 - **Orientation error (deg)**, from the same alignment.
 - **Frames registered (%)**.
 - **Runtime (s)**, per stage, wall clock.
