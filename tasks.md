@@ -23,7 +23,7 @@ Spread of the B backend between starts: about 0.01 mm in the score, 0.08 mm betw
 - **Test:** hold the poses at the reference and fit the calibration, the camera mounting and the time offset to the images. Then run the B backend with that calibration. This is an upper limit, never a result.
 - **Decision limit:** if seq01 stays above 1.4 mm even then, calibration is not the main cause and work on it stops after T1. If it falls below 1.2 mm, a calibration from the images alone is tested next.
 - **Cost:** 5 min fit and 12 min backend per recording.
-- **Status:** running. On seq01 any static calibration with mounting and delay closes 16% of the gap in image cost between the reference and the images. Still to come: score limit, conditioning, correlations, stability over time, transfer between recordings.
+- **Status:** running. On seq01 any static calibration with mounting and delay closes 16% of the gap in image cost between the reference and the images. Score limit on seq01: 1.562 mm, above the decision limit of 1.4 mm. Still to come: seq03 and seq06, conditioning, correlations, stability over time, transfer between recordings.
 
 ## T3. C2: subpixel refinement of the keypoints
 
