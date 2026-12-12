@@ -1,0 +1,62 @@
+[
+  {
+    "method": "C0 (seed 1)",
+    "recording": "seq01",
+    "scale_from": "seq03",
+    "factor": 0.99154,
+    "own_best_factor": 0.99627,
+    "before_mm": 1.855,
+    "after_mm": 1.913,
+    "perfect_scale_mm": 1.753
+  },
+  {
+    "method": "C0 (seed 1)",
+    "recording": "seq03",
+    "scale_from": "seq01",
+    "factor": 0.99627,
+    "own_best_factor": 0.99154,
+    "before_mm": 1.504,
+    "after_mm": 1.222,
+    "perfect_scale_mm": 1.07
+  },
+  {
+    "method": "B2",
+    "recording": "seq01",
+    "scale_from": "seq03",
+    "factor": 0.99567,
+    "own_best_factor": 0.9961,
+    "before_mm": 1.767,
+    "after_mm": 1.651,
+    "perfect_scale_mm": 1.649
+  },
+  {
+    "method": "B2",
+    "recording": "seq03",
+    "scale_from": "seq01",
+    "factor": 0.9961,
+    "own_best_factor": 0.99567,
+    "before_mm": 1.126,
+    "after_mm": 0.99,
+    "perfect_scale_mm": 0.988
+  },
+  {
+    "method": "C3+B2",
+    "recording": "seq01",
+    "scale_from": "seq03",
+    "factor": 0.99691,
+    "own_best_factor": 0.9966,
+    "before_mm": 1.715,
+    "after_mm": 1.625,
+    "perfect_scale_mm": 1.624
+  },
+  {
+    "method": "C3+B2",
+    "recording": "seq03",
+    "scale_from": "seq01",
+    "factor": 0.9966,
+    "own_best_factor": 0.99691,
+    "before_mm": 1.058,
+    "after_mm": 0.987,
+    "perfect_scale_mm": 0.986
+  }
+]
