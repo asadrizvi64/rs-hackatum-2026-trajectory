@@ -1,6 +1,6 @@
 # Pre-registration: VGGT vs bundle adjustment on the five ground-truth recordings
 
-Status: **draft, not frozen.** Items marked OPEN must be resolved and this file committed as frozen before any run on seq02 or seq04 is treated as confirmatory. Runs on seq01, seq03 and seq06 are development runs and may be used to debug, but not to choose parameters that were not already fixed here.
+Status: **draft, not frozen.** Items marked OPEN must be resolved and this file committed as frozen before any run on seq02 or seq04 is treated as confirmatory. The one open choice, the window size, is made by the memory rule in section 3 on seq01 only; no other parameter may be tuned on any recording.
 
 ## 1. Question
 
@@ -9,11 +9,12 @@ How close do feed-forward VGGT poses get to millimetre accuracy on the five grou
 ## 2. Data and split
 
 - Recordings: `seq01`, `seq02`, `seq03`, `seq04`, `seq06`. Each has `left.mp4`, `right.mp4`, `imu.csv`, `calibration.json`, `trajectory.txt`, `timestamps.csv`. About 600 stereo frames each (20 s at 30 fps).
-- **Development (may be tuned on):** seq01, seq03, seq06.
-- **Held out (scored once, after freeze):** seq02, seq04.
+- **Development:** seq01, seq03, seq06. These may be used for the one open choice in this file (the window size, by the memory rule). They may not be used to choose any other parameter.
+- **Held out:** seq02, seq04. Each is scored once per method, after the freeze. v1 (Method C) was already scored on both before this file was written, so they are held out only for VGGT and not for v1.
 - Excluded: `seq05`, `seq07`–`seq10`. Hidden `seq11`–`seq20` are never used.
 - Videos are not committed (`data/` is in `.gitignore`).
 - Ground truth is used only to score. It is never used for scale, window size, Sim(3) chaining, or tuning.
+- **Data permission:** the recordings are marked COMPANY RESTRICTED and no written permission to process them on a university cluster has been received. No recording is copied to Alpha until that permission is confirmed.
 
 ## 3. Methods
 
@@ -23,13 +24,14 @@ All methods output a trajectory in the format `t tx ty tz qx qy qz qw` (camera-t
 
 Model and API (from the official repo, read 2026-12-12; to be re-checked against the pinned commit on the 1-GPU test):
 
-- Weights: `facebook/VGGT-1B`, loaded with `VGGT.from_pretrained("facebook/VGGT-1B")` from `vggt.models.vggt`. The checkpoint is licensed for **non-commercial use only**. A commercial-use checkpoint, `facebook/VGGT-1B-Commercial`, exists and would be needed for commercial use.
-- Preprocessing: `load_and_preprocess_images` from `vggt.utils.load_fn` with `mode="crop"` (width 518, aspect kept, height a multiple of 14, centre-crop above 518). Output values in [0, 1].
-- Inference: `torch.autocast` with bfloat16 on the GPU, under `torch.no_grad()`. The README gives `model(images)` as the call; the output keys are not stated in the sources and are checked on the 1-GPU test.
+- Weights: `facebook/VGGT-1B`, loaded with `VGGT.from_pretrained("facebook/VGGT-1B")` from `vggt.models.vggt`. The checkpoint is licensed for **non-commercial use only**. This work is non-commercial research. A commercial-use checkpoint, `facebook/VGGT-1B-Commercial`, exists and would be needed for any commercial use.
+- Preprocessing: `load_and_preprocess_images` from `vggt.utils.load_fn` with `mode="crop"` (width 518, aspect kept, height a multiple of 14, centre-crop above 518). Output values in [0, 1]. For the 960x600 recordings this gives 322x518 per image.
+- Inference: `torch.autocast` with bfloat16 on the GPU, under `torch.no_grad()`. The README gives `model(images)` as the call; the output keys are not stated in the sources and are checked by the probe test.
+- Probe and memory tests (`vggt_bench/vggt_probe.py`, `vggt_bench/memory_test.py`) use **random images at the real resolution**, not recordings. This lets the API and memory questions be answered before data permission is confirmed.
 - Pose conversion: `pose_encoding_to_extri_intri` from `vggt.utils.pose_enc`, giving OpenCV **world-to-camera** extrinsics. Invert to camera-to-world before any other step.
 - Metric scale without ground truth: feed left and right frames of the same window. For each stereo pair, take the predicted left-right baseline length in VGGT units, from the left and right extrinsics. Let `b_pair` be the median over all pairs in the sequence. Scale all positions by `49.958 mm / b_pair`. This is one scale per sequence, computed from left-right predictions only.
-- Windowing: window size W in stereo pairs, so 2W images are fed per call (left and right). Candidate W in {16, 32, 64, 128}, since 256 pairs is 512 images and is not expected to fit.
-  - W is chosen from the peak-memory test on seq01 (dev) only. It is the largest candidate whose peak GPU memory is at most 90% of the device's memory (A100, capacity recorded from `nvidia-smi` on the node). No ground truth is used.
+- Windowing: window size W counts **stereo pairs**, so 2W images are fed per call (left and right). Candidate W in {16, 32, 64, 128}, that is 32 to 256 images. 256 pairs (512 images) is not tested.
+  - W is chosen from the peak-memory test only. It is the largest candidate whose peak GPU memory is at most 90% of the device's memory (A100, capacity recorded from `nvidia-smi` on the node). The memory test does not depend on the content of the images, so it uses random images; no ground truth is used.
   - Stride is W/2, so consecutive windows overlap by 50%. This satisfies the requirement of at least 25%.
   - Window chaining: for each adjacent pair of windows, fit a Sim(3) (Umeyama, positions only) to the camera centres of the overlapping frames, using only VGGT predictions. Chain the windows into one trajectory.
   - Each frame takes its pose from the window whose centre is nearest to it. Every frame gets a pose.
@@ -77,12 +79,13 @@ Bootstrap 95% intervals over the five recordings, as in the README.
 - Every run, including failures, is one row in `results/vggt_runs.csv`, with a tag, the parameters, the status, and the score or the error message.
 - Parameters are frozen on the commit of this file. Any change after that is a new run with a new tag and is labelled a re-run.
 - seq02 and seq04 are run **once each per method** after the freeze. A run that fails for infrastructure reasons (out of memory, a crashed job, wrong input) is logged and repeated, and the repeat is disclosed. Tuning after a held-out result is not allowed.
-- Development runs (seq01, seq03, seq06) may be used to find bugs, not to choose parameters that are not already listed in this file.
+- Development recordings (seq01, seq03, seq06) may be used to find bugs and to make the one open choice in this file (the window size, by the memory rule). They may not be used to choose any other parameter.
 
 ## 6. Compute
 
 - Method A and B GPU work: TU Dresden Alpha cluster (`alpha` partition, account `p_scads_mlhpc`, user `syas272h`). One GPU per job. Job script in `vggt_bench/`. Test every script on one window (one GPU, 10–15 minutes) before submitting full runs.
-- Method C and the CPU parts of B: run on the Windows laptop, where the data is.
+- Probe and memory tests use random images and may run on Alpha before data permission is confirmed.
+- Method C and the CPU parts of B: run on the Windows laptop, where the data is. No recording leaves the laptop until data permission is confirmed.
 - Jobs over 4 GPU-hours, more than one GPU, or any job array need the user's approval first.
 - Record Python, PyTorch, pycolmap, OpenCV, VGGT commit hash, and GPU model in each run's log.
 
@@ -94,9 +97,11 @@ Bootstrap 95% intervals over the five recordings, as in the README.
 
 ## 8. Open items (to resolve before the freeze)
 
-- **OPEN, output keys and reference frame of `VGGT.forward`:** not confirmed by the repo text read. Check on the 1-GPU test with a 2-frame input. Also confirm whether the world frame is the first input frame.
-- **OPEN, memory numbers and W:** the W choice in Method A is made by the rule in section 3, after the seq01 memory test. Record the table of 16/32/64/128 peak memory before the freeze.
-- **OPEN, held-out baseline run:** the brief asks to reproduce the v1 numbers on all five recordings, which includes seq02 and seq04. Those are ground-truth runs. Proposal: reproduce seq01, seq03, seq06 now (dev), and run seq02 and seq04 **once**, after freeze, together with Method A and B. Needs the user's confirmation.
+- **OPEN, output keys and reference frame of `VGGT.forward`:** not confirmed by the repo text read. The probe test (`vggt_bench/vggt_probe.py`) checks them on random images with a 2-frame input, and records whether the first extrinsic is the identity.
+- **OPEN, memory table:** run `vggt_bench/memory_test.py` on random images for 32, 64, 128 and 256 images (W = 16, 32, 64, 128). Record the table in `results/vggt_runs.csv` before the freeze. The W choice then follows section 3.
 - **OPEN, pycolmap triangulation call with fixed poses:** check the API on the installed version and record the version.
-- **OPEN, licence:** confirm whether `facebook/VGGT-1B` (non-commercial) is acceptable for this work.
+- **OPEN, data permission:** no recording goes to Alpha until it is confirmed in writing.
+- **Resolved, held-out baseline:** v1 was already scored on seq02 and seq04. Each is run once per method after the freeze, as stated in section 2.
+- **Resolved, licence:** `facebook/VGGT-1B` is acceptable for this non-commercial research. Recorded in section 3 and section 7.
+- **Resolved, memory unit:** W counts stereo pairs, as stated in section 3.
 - **Platform:** the cluster is Alpha, not Capella (Capella refused connections on 2026-12-12). Record the job's node and GPU model in each run.
