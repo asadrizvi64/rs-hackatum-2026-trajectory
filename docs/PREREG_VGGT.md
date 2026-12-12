@@ -26,13 +26,15 @@ Model and API (from the official repo, read 2026-12-12; to be re-checked against
 
 - Weights: `facebook/VGGT-1B`, loaded with `VGGT.from_pretrained("facebook/VGGT-1B")` from `vggt.models.vggt`. The checkpoint is licensed for **non-commercial use only**. This work is non-commercial research. A commercial-use checkpoint, `facebook/VGGT-1B-Commercial`, exists and would be needed for any commercial use.
 - Preprocessing: `load_and_preprocess_images` from `vggt.utils.load_fn` with `mode="crop"` (width 518, aspect kept, height a multiple of 14, centre-crop above 518). Output values in [0, 1]. For the 960x600 recordings this gives 322x518 per image.
-- Inference: `torch.autocast` with bfloat16 on the GPU, under `torch.no_grad()`. The README gives `model(images)` as the call; the output keys are not stated in the sources and are checked by the probe test.
+- Inference: `torch.autocast` with bfloat16 on the GPU, under `torch.no_grad()`. The call is `model(images)`. Output keys (probe test, run 3): `pose_enc`, `pose_enc_list`, `depth`, `depth_conf`, `world_points`, `world_points_conf`, `images`.
 - Probe and memory tests (`vggt_bench/vggt_probe.py`, `vggt_bench/memory_test.py`) use **random images at the real resolution**, not recordings. This lets the API and memory questions be answered before data permission is confirmed.
-- Pose conversion: `pose_encoding_to_extri_intri` from `vggt.utils.pose_enc`, giving OpenCV **world-to-camera** extrinsics. Invert to camera-to-world before any other step.
+- Pose conversion: `pose_encoding_to_extri_intri` from `vggt.utils.pose_enc`, giving OpenCV **world-to-camera** extrinsics. Invert to camera-to-world before any other step. The first camera is close to the identity but not exactly (probe test, run 3), so its pose is read from the output and never assumed.
 - Metric scale without ground truth: feed left and right frames of the same window. For each stereo pair, take the predicted left-right baseline length in VGGT units, from the left and right extrinsics. Let `b_pair` be the median over all pairs in the sequence. Scale all positions by `49.958 mm / b_pair`. This is one scale per sequence, computed from left-right predictions only.
 - Windowing: window size W counts **stereo pairs**, so 2W images are fed per call (left and right). Candidate W in {16, 32, 64, 128}, that is 32 to 256 images. 256 pairs (512 images) is not tested.
   - W is chosen from the peak-memory test only. It is the largest candidate whose peak GPU memory is at most 90% of the device's memory (A100, capacity recorded from `nvidia-smi` on the node). The memory test does not depend on the content of the images, so it uses random images; no ground truth is used.
+  - Result on random images (runs 4 to 7, A100, 39.5 GB): 8.83, 9.86, 13.35 and 20.34 GB for W = 16, 32, 64, 128. All four are under the limit, so the rule gives **W = 128**, the largest candidate. Approved by the user on condition of one check on real seq01 frames (section 8).
   - Stride is W/2, so consecutive windows overlap by 50%. This satisfies the requirement of at least 25%.
+  - Last window: if the last full window ends before the last frame, one extra window covers the final W frames. With 601 frames, W = 128 and stride 64, the full windows end at frame index 575 and the extra window covers 473 to 600, an overlap of 103 frames with the window before it. No ground truth is used.
   - Window chaining: for each adjacent pair of windows, fit a Sim(3) (Umeyama, positions only) to the camera centres of the overlapping frames, using only VGGT predictions. Chain the windows into one trajectory.
   - Each frame takes its pose from the window whose centre is nearest to it. Every frame gets a pose.
   - Frames that a window cannot predict are carried forward by the scorer, as the official rule says. No other filling.
@@ -43,7 +45,7 @@ Model and API (from the official repo, read 2026-12-12; to be re-checked against
 - Inputs: the VGGT poses from Method A (chained, scaled), one per frame, for left and right cameras.
 - Features and matching: identical to `colmap_pipeline.py`. SIFT with `max_num_features = 4096`, sequential rig-aware matching with `overlap = 8` and `quadratic_overlap = True`.
 - Rig and intrinsics: from `calibration.json` (the same OPENCV model and rig configuration as the v1 pipeline). Left is the reference sensor.
-- Triangulation: poses of all registered images are set from VGGT and held fixed. Points are triangulated from the matches (pycolmap triangulation with fixed poses; exact call to be checked on the 1-GPU test).
+- Triangulation: poses of all registered images are set from VGGT and held fixed. Points are triangulated from the matches with `pycolmap.triangulate_points(..., clear_points=True, options=opts, refine_intrinsics=False)`, where `opts` is `IncrementalPipelineOptions` with `ba_refine_sensor_from_rig = False`. With the default options the rig extrinsic moves. Checked on synthetic rig data with pycolmap 4.2.1 (`vggt_bench/check_fixed_pose_triangulation.py`).
 - Full BA: the rig extrinsic and the intrinsics are held fixed, as in v1. The camera poses and points are refined.
 - Export: left-camera poses, same format and same carry-forward rule as v1.
 
@@ -97,9 +99,11 @@ Bootstrap 95% intervals over the five recordings, as in the README.
 
 ## 8. Open items (to resolve before the freeze)
 
-- **OPEN, output keys and reference frame of `VGGT.forward`:** not confirmed by the repo text read. The probe test (`vggt_bench/vggt_probe.py`) checks them on random images with a 2-frame input, and records whether the first extrinsic is the identity.
-- **OPEN, memory table:** run `vggt_bench/memory_test.py` on random images for 32, 64, 128 and 256 images (W = 16, 32, 64, 128). Record the table in `results/vggt_runs.csv` before the freeze. The W choice then follows section 3.
-- **OPEN, pycolmap triangulation call with fixed poses:** check the API on the installed version and record the version.
+- **OPEN, W on real frames:** run the W = 128 memory test once on real seq01 frames before the freeze. This needs recordings on the cluster, so it waits for the data permission to be clear. Checked on the laptop so far: 128 real seq01 stereo pairs preprocess to 256 x 3 x 322 x 518, float32, the same input as in run 7.
+- **OPEN, v1 baseline on seq03:** the laptop run misses the README value by more than the 0.05 mm allowed in section 3 (Method C). The user decides how this is handled; the decision is written here before the freeze.
+- **Resolved, output keys and reference frame of `VGGT.forward`:** see section 3 and `results/vggt_probe.json`.
+- **Resolved, memory table:** runs 4 to 7 in `results/vggt_runs.csv`.
+- **Resolved, pycolmap triangulation call with fixed poses:** see section 3, Method B.
 - **Resolved, data permission (verbal):** confirmed by the user on a team call (2026-12-12). A written record is still to be obtained if the team wants one.
 - **Resolved, held-out baseline:** v1 was already scored on seq02 and seq04. Each is run once per method after the freeze, as stated in section 2.
 - **Resolved, licence:** `facebook/VGGT-1B` is acceptable for this non-commercial research. Recorded in section 3 and section 7.
