@@ -1,6 +1,6 @@
 # Pre-registration: what limits sub-millimetre trajectories from handheld stereo video?
 
-Status: **DRAFT — NOT FROZEN.** Rewritten 2026-12-12. Earlier versions are in the git history. Items marked OPEN are collected in section 11 and need a decision before the freeze. Nothing in this plan has been run unless section 2 says so.
+Status: **DRAFT — NOT FROZEN.** Rewritten 2026-12-12. Earlier versions are in the git history. Decisions and open items are in section 11. Nothing in this plan has been run unless section 2 says so.
 
 ## 1. Question
 
@@ -14,16 +14,18 @@ Target: position RMSE below 1 mm after one rigid SE(3) alignment, without scale 
 | H2 | Jumps in the reference affect the orientation score more than the position score | C0 alone | in recordings with a flagged jump, leaving out the flagged frames lowers orientation RMSE by a larger percentage than position RMSE |
 | H3 | Subpixel feature refinement improves on plain SIFT | C2 vs C0 | rule below |
 | H4 | Stereo-constrained VGGT alignment improves on plain window chaining | A2 vs A0 | rule below |
-| H5 | VGGT initialisation improves on classical initialisation | B1 vs C0 | rule below; runtime and convergence are reported as well |
+| H5 | VGGT initialisation improves on classical initialisation | **B1 vs B2** (same backend, different start) | rule below; runtime and convergence are reported as well |
 | H6 | Corrections derived on development recordings carry over to new ones | C1 vs C0, C3 vs C0 | rule below, separately for each |
 
-**Decision rule for H3 to H6 (proposed, OPEN-1).** Evaluated on the five fresh recordings, on official position RMSE:
+**Decision rule for H3 to H6.** Evaluated on the five fresh recordings, on official position RMSE. It is a practical criterion, not a statistical test:
 
-- *Supported:* the mean paired improvement is larger than the run-to-run standard deviation of C0 (section 5), and at least 4 of 5 recordings improve.
+- *Supported:* at least 4 of 5 recordings improve, and the mean paired improvement is larger than the repeatability of the two methods compared (section 5).
 - *Not supported:* the mean paired improvement is zero or negative, or at most 2 of 5 improve.
 - *Inconclusive:* anything else.
 
-With five paired recordings, a two-sided sign-flip or Wilcoxon test cannot give a p-value below 0.0625. No significance is claimed. All five paired differences are shown.
+The improvement in mm is shown for every recording. No statistical significance is claimed: with five pairs, a two-sided sign-flip or Wilcoxon test cannot give a p-value below 0.0625.
+
+B1 vs C0 is also reported, but only as a comparison of whole pipelines. B1 differs from C0 in the start poses, the triangulation, the robust BA and the retriangulation, so it cannot show which of them helped.
 
 A method **reaches the target** on a recording only if its official RMSE there is below 1 mm. The number of recordings reached is reported with the mean.
 
@@ -78,13 +80,14 @@ Every method writes the left-camera trajectory `t tx ty tz qx qy qz qw` (camera-
 |---|---|---|---|---|---|
 | C0 | v1: fixed-rig global SfM | | reference | no | exists |
 | C1 | C0 + existing repair + frozen scale (v3) | C0 | H6 | no | exists |
-| C2 | C0 with subpixel feature refinement | C0 | H3 | OPEN-3 | to write |
+| C2 | C0 with subpixel feature refinement | C0 | H3 | no | to write |
 | C3 | C0 with constrained shared calibration | C0 | H6 | no | to write |
-| A0 | VGGT, original window chaining | | reference for A | yes | to write |
-| A1 | A0 + metric scale per window | A0 | H4 (step) | same output as A0 | to write |
-| A2 | A1 + rotations, joint window optimisation, blending | A1 | H4 | same output as A0 | to write |
+| A0 | VGGT, original window chaining | | reference for A | yes | exists |
+| A1 | A0 + metric scale per window | A0 | H4 (step) | same output as A0 | exists |
+| A2 | A1 + rotations, joint window optimisation, blending | A1 | H4 | same output as A0 | exists |
 | B0 | A2 poses, fixed-pose triangulation, fixed-rig BA | C0 | H5 (step) | no, starts from A2 | to write |
 | B1 | A2 poses, stereo-first points, robust BA, retriangulation | B0 | H5 | no, starts from A2 | to write |
+| **B2** | **C0 poses, then exactly the backend of B1** | B1 (start only) | H5 control | no | to write, shared with B1 |
 
 Optional learned competitors (MapAnything, stereo DROID-SLAM, VGGT-Long++) are not part of this plan. If they are run, they are reported separately as exploratory.
 
@@ -102,15 +105,28 @@ The code defaults (8192 features, overlap 10) are not used. Each run gets its ow
 
 Same images, features, matches and mapper as C0. Between matching and mapping, the keypoint positions are refined to subpixel accuracy. The rig and the intrinsics stay fixed.
 
-Tool: **OPEN-3.** PixSfM, the published method for this, needs COLMAP 3.8 built from source, is not tested on Windows, and its last commit is from 2023. COLMAP 3.8 is older than the rig support used here. Proposal: refine each feature track by aligning small image patches to one reference view (affine warp, brightness gain and offset), write the new positions into a copy of the C0 database, and run the C0 mapper unchanged.
+Tool: our own patch alignment. PixSfM, the published method, needs COLMAP 3.8 built from source, is not tested on Windows, and its last commit is from 2023. COLMAP 3.8 is older than the rig support used here.
+
+Each feature track is aligned to one reference view: small patches, affine warp, brightness gain and offset, robust (Huber) photometric loss. The refined positions go into a copy of the C0 database, and the C0 mapper runs unchanged. An observation is refined only if it passes every check. **Otherwise its original position is kept.**
+
+| Check | Rejects | Starting value |
+|---|---|---|
+| Texture | flat patches and patches with texture in one direction only | smaller eigenvalue of the structure tensor, threshold set on development data |
+| Forward-backward | alignments that do not return to the start | 0.1 px |
+| Displacement | jumps to another structure | 1.0 px |
+| Similarity after alignment | occluded or wrong observations | normalised correlation 0.9 |
+| Geometric re-verification | matches that no longer fit the two-view geometry | the matcher's own limit in C0 |
+
+The values are settled on development data and fixed at the configuration freeze. Reported: share of observations refined, share rejected by each check, the distribution of displacements (median, p95, mean per axis to expose a systematic shift), and reprojection error before and after. A lower photometric error alone does not count as an improvement.
 
 ### C3: constrained shared calibration
 
 One set of correction parameters, shared by all recordings because they come from the same camera. It is estimated from image residuals of the three development recordings together, without ground truth, and then frozen.
 
-- Free (proposed, OPEN-4): the rotation of the right camera relative to the left, 3 parameters.
+- Free: the rotation of the right camera relative to the left, 3 parameters.
 - Fixed: baseline length (it sets the metric scale), focal lengths, left principal point, distortion.
 - A free right principal point is reported next to it on development data only, because the two are nearly interchangeable.
+- This is one constrained experiment. If it fails, other calibration errors are still possible.
 
 ### VGGT settings shared by A0, A1 and A2
 
@@ -119,7 +135,10 @@ One set of correction parameters, shared by all recordings because they come fro
 - Poses: `pose_encoding_to_extri_intri` gives world-to-camera matrices. Camera centres come from the inverted matrices. The first camera is read from the output, never assumed to be the identity.
 - Windows: W = 128 stereo pairs (256 images: 128 left, 128 right), stride 64. If the last full window ends before the last frame, one extra window covers the final 128 frames.
 - W = 128 is the largest candidate below 90% of GPU memory (20.34 of 39.5 GB, random images, run 7). Memory is measured again in the first job on real frames. If it exceeds 90%, stop and report.
-- All three variants use the **same** VGGT predictions, so differences come from the alignment only.
+- Image order within a window: left and right alternate (L0, R0, L1, R1, ...), so the reference view is a left image.
+- VGGT runs once per window and its raw output is stored (`vggt_bench/vggt_infer.py`). A0, A1 and A2 read the **same** stored predictions (`vggt_bench/vggt_align.py`), so differences come from the alignment only.
+- The alignment is tested on synthetic windows with known truth (`tests/test_vggt_align.py`).
+- Ground-truth files are not copied to the cluster.
 
 Reported for every window, before any correction: median predicted baseline length and its median absolute deviation, baseline direction error against the calibrated direction, and left-right rotation error.
 
@@ -138,7 +157,7 @@ Each window is scaled by 49.958 mm divided by its own median predicted baseline.
 Starts from A1.
 
 - One SE(3) and one scale per window, optimised together over all overlaps. The scale is tied to the calibrated baseline through the stereo pairs.
-- Residuals in each overlap: camera centres (left and right) and camera rotations, with a Huber loss (k = 1.345).
+- Residuals in each overlap: camera centres (left and right) and camera rotations, with a Huber loss (k = 1.345, per residual component).
 - Weights: each residual type is divided by its robust standard deviation (1.4826 times the median absolute deviation) measured in the overlaps of the same recording after A1. No ground truth is used and there is nothing to tune.
 - Blending: in overlaps, positions are averaged with weights that fall linearly to zero at the window edge, and rotations with the weighted rotation mean.
 - **Ill-conditioned overlap:** flagged if the second singular value of the centred camera positions is below 10% of the first. Flags are logged for A0, A1 and A2. They do not change any method.
@@ -160,7 +179,11 @@ Same start poses, database and fixed calibration as B0.
 3. Triangulate all tracks again with the improved poses and drop observations with a reprojection error above 3.7 px (the C0 mapper's limit, 0.01 in normalised coordinates).
 4. Final BA, as in B0.
 
-Logged for B0 and B1: number of points, number of left-right tracks, mean track length, reprojection error before and after, share of points in front of the cameras, frames with fewer than 50 observations, and whether the solver converged.
+### B2: control for B1
+
+Start poses from the C0 run of the same recording. Everything after that is the same code, database, settings and steps as B1. **B1 vs B2 shows what the VGGT start contributes. B2 vs C0 shows what the new backend contributes.**
+
+Logged for B0, B1 and B2: number of points, number of left-right tracks, mean track length, reprojection error before and after, share of points in front of the cameras, frames with fewer than 50 observations, and whether the solver converged.
 
 ### Window sensitivity (development only)
 
@@ -170,11 +193,13 @@ W in {16, 32, 64, 128} with stride W/2, for A0 and A2 on seq01, 03 and 06. This 
 
 - The failed seq03 reproduction stays on record (section 2).
 - New baseline: **five mapping runs of C0 on seq03** from the same feature and matching database (copied, so the original is kept), seeds 1 to 5, each in its own folder.
-- Reported: all five scores, mean, standard deviation, minimum and maximum. The standard deviation is the one used in section 1.
-- Proposal (OPEN-5): do the same on seq01 and seq06, and use the largest of the three standard deviations.
+- The same on seq01 and seq06.
+- Reported: all five scores, mean, standard deviation, minimum and maximum.
+- **Repeatability of the other methods,** on the three development recordings: five mapping runs each for C2 and C3 (seeds 1 to 5), five inference passes for A0 to A2, and for B0 to B2 five runs from the five A2 or C0 results. C1 uses the C0 runs.
+- **Threshold for a comparison:** for each of the two methods, take the largest of its three standard deviations; the threshold is the larger of the two.
 - Recorded per run: Python, pycolmap, OpenCV, NumPy and SciPy versions, operating system, CPU, thread count, seed, code commit, SHA256 of the database and of the configuration file.
 - The mapper uses several threads, so equal seeds may still give different results. If so, this is reported.
-- `colmap_pipeline.py` has no seed option. A small wrapper sets it. The pipeline itself stays unchanged.
+- `colmap_pipeline.py` has no seed option. `vggt_bench/run_c0_repeats.py` sets it. The pipeline itself stays unchanged.
 
 ## 6. Scoring
 
@@ -230,25 +255,24 @@ Measured values come from runs 1 to 9. The laptop is an i7-7500U with 2 cores.
 |---|---|---|
 | C0, one recording | measured: 45 to 65 min | 8 recordings still to run: 6 to 9 h laptop |
 | Five C0 mappings on seq03 | measured: 14 min each | 1.2 h laptop |
-| The same on seq01 and seq06 (OPEN-5) | seq01 measured: 37 min each; seq06 unknown | 4 to 6 h laptop |
+| The same on seq01 and seq06 | seq01 measured: 37 min each; seq06 unknown | 4 to 6 h laptop |
 | C1 | post-processing | minutes |
 | C2 | mapping as C0, plus refinement | 2 to 6 h laptop for mapping; refinement unknown |
 | C3 | shared BA, then mapping as C0 | 3 to 7 h laptop, rough |
 | A0, A1, A2 on ten recordings | 9 windows of 34 s each, plus loading | about 1.2 GPU-hours in total |
+| Four extra inference passes on 3 recordings | 5 min each | about 1 GPU-hour |
 | Window sensitivity | 75, 37 and 18 windows on 3 recordings | about 0.6 GPU-hours |
-| B0, B1 on ten recordings | one BA took 20 to 45 s on seq01 from a good start; the rest is not measured | 2 to 5 h laptop, rough |
+| B0, B1, B2 on ten recordings | one BA took 20 to 45 s on seq01 from a good start; the rest is not measured | 3 to 8 h laptop, rough |
+| Repeats of C2, C3 and B on 3 recordings | mapping 14 to 37 min each for C2 and C3 | 10 to 20 h laptop, rough |
 
-Total: about **2 GPU-hours** on one A100 and roughly **20 to 35 laptop hours**, without the C2 refinement step. Writing the code is the larger effort.
+Total: about **3 GPU-hours** on one A100, split over several jobs, and roughly **30 to 60 laptop hours**, without the C2 refinement step. Writing the code is the larger effort.
 
-## 11. Decisions needed before the protocol freeze
+## 11. Decisions
 
-| ID | Decision | Proposal |
+Settled by the user on 2026-12-12: the practical 4-of-5 rule with method-specific repeatability, own patch alignment for C2 with the checks above, right-camera rotation for C3, five repeated baselines on seq01, 03 and 06, the real-frame memory check in the first real job, and B2 as a control.
+
+| ID | Still open | Proposal |
 |---|---|---|
-| OPEN-1 | Rule for calling H3 to H6 supported | the rule in section 1 |
-| OPEN-3 | Tool for subpixel refinement (C2) | own patch alignment, because PixSfM does not fit the current setup |
-| OPEN-4 | Free parameters in C3 | relative rotation of the right camera, baseline length fixed |
-| OPEN-5 | Five repeated baseline runs on seq01 and seq06 as well as seq03 | yes |
-| OPEN-6 | Real-frame memory check of W = 128 before the freeze, or in the first real job | in the first real job |
 | OPEN-7 | How the reference was measured, and how accurate its scale is | ask Rohde & Schwarz |
 
 Without an answer to OPEN-7, an error below the accuracy of the reference itself cannot be claimed.
