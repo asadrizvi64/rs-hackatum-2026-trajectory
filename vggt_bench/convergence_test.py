@@ -8,6 +8,7 @@ Needs no ground truth. One row per run in <out>/convergence.csv.
 
   independent  a new random error for every frame
   drift        a smooth random error, correlated over about DRIFT_FRAMES frames
+  static       every frame starts at the pose of the first frame, so the start carries no motion at all
 A level gives the RMS of the position error and the RMS of the rotation angle over the recording.
 """
 import argparse
@@ -31,6 +32,8 @@ SAME_SOLUTION_MM = 0.1  # set before the first run
 
 
 def disturb(T, kind, mm, deg, seed):
+    if kind == "static":
+        return np.repeat(T[:1], len(T), axis=0)
     g = np.random.default_rng(seed)
     e = g.standard_normal((len(T), 6))
     if kind == "drift":
@@ -64,8 +67,11 @@ def main():
     T0, ref = C.load_trajectory(a.start)[1], C.load_trajectory(a.reference)[1]
     a.out.mkdir(parents=True, exist_ok=True)
     table = a.out / "convergence.csv"
-    for mm, deg in LEVELS:
-        for kind in ("drift", "independent"):
+    done = {(r["kind"], float(r["level_mm"]), int(r["seed"])) for r in csv.DictReader(table.open())} if table.exists() else set()
+    for mm, deg in LEVELS + [(0, 0)]:
+        for kind in ("static",) if mm == 0 else ("drift", "independent"):
+            if (kind, float(mm), a.seed) in done:
+                continue
             T = disturb(T0, kind, mm, deg, a.seed)
             before, t0 = distance(T, T0), time.time()
             row = {"kind": kind, "level_mm": mm, "level_deg": deg, "seed": a.seed, "start_mm": round(before[0], 3), "start_deg": round(before[1], 3)}
