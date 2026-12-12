@@ -1,6 +1,6 @@
 # Research state, camera trajectory (Task 1)
 
-Updated 2026-12-12. Read this first in a new session and check the numbers against `results/vggt_runs.csv`.
+Updated 2026-12-13. Read this first in a new session and check the numbers against `results/vggt_runs.csv`.
 Labels: **M** measured, **D** derived, **E** estimate, **H** hypothesis.
 
 ## Objective and protocol
@@ -16,7 +16,7 @@ B backend (stereo points, then bundle adjustment with the calibrated rig) plus a
 
 | Position RMSE, mm (M) | seq01 | seq03 | seq06 |
 |---|---|---|---|
-| C0, five runs, mean ± sd | 1.856 ± 0.009 | 1.535 ± 0.025 | running (three runs: 1.844 to 1.859) |
+| C0, five runs, mean ± sd | 1.856 ± 0.009 | 1.535 ± 0.025 | 1.856 ± 0.008 |
 | B2 | 1.767 | 1.126 | 1.408 |
 | B2 + C3, leave one recording out | 1.654 | 1.041 | 1.311 |
 | B2 x fixed scale, leave one recording out (exploratory) | 1.685 | 1.005 | 1.109 |
