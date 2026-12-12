@@ -1,0 +1,679 @@
+{
+  "seq01": {
+    "condition_number": 7483.084256904751,
+    "strongest_correlations": [
+      [
+        "right k2",
+        "right k1",
+        -0.952
+      ],
+      [
+        "left k2",
+        "left k1",
+        -0.952
+      ],
+      [
+        "right cy",
+        "left cy",
+        0.95
+      ],
+      [
+        "right cx",
+        "left cx",
+        0.925
+      ],
+      [
+        "left cx",
+        "mount ry",
+        0.896
+      ],
+      [
+        "left p2",
+        "mount ry",
+        0.895
+      ],
+      [
+        "left p2",
+        "left cx",
+        0.843
+      ],
+      [
+        "right p2",
+        "right cx",
+        0.841
+      ],
+      [
+        "right p2",
+        "left p2",
+        0.81
+      ],
+      [
+        "right cx",
+        "mount ry",
+        0.798
+      ]
+    ],
+    "values": {
+      "mount rx": {
+        "fitted": 0.993,
+        "formal_sd": 0.08,
+        "disagreement_time_blocks": 8.56,
+        "disagreement_point_groups": 6.35
+      },
+      "mount ry": {
+        "fitted": -1.519,
+        "formal_sd": 0.11,
+        "disagreement_time_blocks": 12.67,
+        "disagreement_point_groups": 2.07
+      },
+      "mount rz": {
+        "fitted": 0.943,
+        "formal_sd": 0.023,
+        "disagreement_time_blocks": 11.99,
+        "disagreement_point_groups": 9.68
+      },
+      "mount x": {
+        "fitted": -2.161,
+        "formal_sd": 0.124,
+        "disagreement_time_blocks": 8.94,
+        "disagreement_point_groups": 2.41
+      },
+      "mount y": {
+        "fitted": -0.812,
+        "formal_sd": 0.122,
+        "disagreement_time_blocks": 10.36,
+        "disagreement_point_groups": 4.09
+      },
+      "mount z": {
+        "fitted": 1.385,
+        "formal_sd": 0.083,
+        "disagreement_time_blocks": 3.18,
+        "disagreement_point_groups": 2.41
+      },
+      "delay": {
+        "fitted": 0.59,
+        "formal_sd": 0.015,
+        "disagreement_time_blocks": 1.61,
+        "disagreement_point_groups": 2.23
+      },
+      "right rx": {
+        "fitted": -3.337,
+        "formal_sd": 0.397,
+        "disagreement_time_blocks": 1.82,
+        "disagreement_point_groups": 1.43
+      },
+      "right ry": {
+        "fitted": -2.645,
+        "formal_sd": 0.619,
+        "disagreement_time_blocks": 1.09,
+        "disagreement_point_groups": 1.73
+      },
+      "right rz": {
+        "fitted": -1.05,
+        "formal_sd": 0.083,
+        "disagreement_time_blocks": 7.56,
+        "disagreement_point_groups": 1.6
+      },
+      "right x": {
+        "fitted": 0.836,
+        "formal_sd": 0.128,
+        "disagreement_time_blocks": 4.52,
+        "disagreement_point_groups": 1.01
+      },
+      "right y": {
+        "fitted": 1.556,
+        "formal_sd": 0.115,
+        "disagreement_time_blocks": 2.13,
+        "disagreement_point_groups": 0.9
+      },
+      "right z": {
+        "fitted": 0.785,
+        "formal_sd": 0.172,
+        "disagreement_time_blocks": 4.11,
+        "disagreement_point_groups": 2.31
+      },
+      "left f": {
+        "fitted": -1.479,
+        "formal_sd": 0.032,
+        "disagreement_time_blocks": 5.51,
+        "disagreement_point_groups": 3.82
+      },
+      "left cx": {
+        "fitted": -0.159,
+        "formal_sd": 0.051,
+        "disagreement_time_blocks": 2.29,
+        "disagreement_point_groups": 2.17
+      },
+      "left cy": {
+        "fitted": 0.784,
+        "formal_sd": 0.036,
+        "disagreement_time_blocks": 7.51,
+        "disagreement_point_groups": 6.17
+      },
+      "left k1": {
+        "fitted": -1.107,
+        "formal_sd": 0.082,
+        "disagreement_time_blocks": 5.87,
+        "disagreement_point_groups": 4.45
+      },
+      "left k2": {
+        "fitted": 0.161,
+        "formal_sd": 0.031,
+        "disagreement_time_blocks": 5.33,
+        "disagreement_point_groups": 3.3
+      },
+      "left p1": {
+        "fitted": -0.358,
+        "formal_sd": 0.022,
+        "disagreement_time_blocks": 9.02,
+        "disagreement_point_groups": 8.04
+      },
+      "left p2": {
+        "fitted": -0.496,
+        "formal_sd": 0.039,
+        "disagreement_time_blocks": 8.15,
+        "disagreement_point_groups": 1.58
+      },
+      "right f": {
+        "fitted": -1.525,
+        "formal_sd": 0.032,
+        "disagreement_time_blocks": 5.98,
+        "disagreement_point_groups": 3.15
+      },
+      "right cx": {
+        "fitted": 0.029,
+        "formal_sd": 0.051,
+        "disagreement_time_blocks": 2.36,
+        "disagreement_point_groups": 1.95
+      },
+      "right cy": {
+        "fitted": 0.637,
+        "formal_sd": 0.036,
+        "disagreement_time_blocks": 7.31,
+        "disagreement_point_groups": 6.27
+      },
+      "right k1": {
+        "fitted": -0.509,
+        "formal_sd": 0.083,
+        "disagreement_time_blocks": 6.75,
+        "disagreement_point_groups": 3.87
+      },
+      "right k2": {
+        "fitted": -0.089,
+        "formal_sd": 0.031,
+        "disagreement_time_blocks": 6.26,
+        "disagreement_point_groups": 2.98
+      },
+      "right p1": {
+        "fitted": -0.322,
+        "formal_sd": 0.022,
+        "disagreement_time_blocks": 9.36,
+        "disagreement_point_groups": 8.19
+      },
+      "right p2": {
+        "fitted": -0.41,
+        "formal_sd": 0.039,
+        "disagreement_time_blocks": 8.07,
+        "disagreement_point_groups": 2.24
+      }
+    }
+  },
+  "seq03": {
+    "condition_number": 9006.294810773878,
+    "strongest_correlations": [
+      [
+        "right cy",
+        "left cy",
+        0.96
+      ],
+      [
+        "left k2",
+        "left k1",
+        -0.959
+      ],
+      [
+        "right k2",
+        "right k1",
+        -0.957
+      ],
+      [
+        "right cx",
+        "left cx",
+        0.91
+      ],
+      [
+        "left p1",
+        "mount rx",
+        -0.814
+      ],
+      [
+        "right f",
+        "left f",
+        0.802
+      ],
+      [
+        "left p2",
+        "mount ry",
+        0.792
+      ],
+      [
+        "right p1",
+        "left p1",
+        0.762
+      ],
+      [
+        "left cx",
+        "mount ry",
+        0.73
+      ],
+      [
+        "right y",
+        "right rx",
+        0.684
+      ]
+    ],
+    "values": {
+      "mount rx": {
+        "fitted": 0.848,
+        "formal_sd": 0.094,
+        "disagreement_time_blocks": 2.62,
+        "disagreement_point_groups": 7.06
+      },
+      "mount ry": {
+        "fitted": 5.203,
+        "formal_sd": 0.117,
+        "disagreement_time_blocks": 3.94,
+        "disagreement_point_groups": 2.38
+      },
+      "mount rz": {
+        "fitted": -0.203,
+        "formal_sd": 0.029,
+        "disagreement_time_blocks": 8.06,
+        "disagreement_point_groups": 3.82
+      },
+      "mount x": {
+        "fitted": 5.025,
+        "formal_sd": 0.131,
+        "disagreement_time_blocks": 8.91,
+        "disagreement_point_groups": 1.37
+      },
+      "mount y": {
+        "fitted": 0.335,
+        "formal_sd": 0.101,
+        "disagreement_time_blocks": 7.1,
+        "disagreement_point_groups": 4.74
+      },
+      "mount z": {
+        "fitted": 1.042,
+        "formal_sd": 0.082,
+        "disagreement_time_blocks": 11.96,
+        "disagreement_point_groups": 5.69
+      },
+      "delay": {
+        "fitted": 1.187,
+        "formal_sd": 0.02,
+        "disagreement_time_blocks": 9.26,
+        "disagreement_point_groups": 4.06
+      },
+      "right rx": {
+        "fitted": -5.517,
+        "formal_sd": 0.581,
+        "disagreement_time_blocks": 2.67,
+        "disagreement_point_groups": 1.55
+      },
+      "right ry": {
+        "fitted": -6.936,
+        "formal_sd": 0.808,
+        "disagreement_time_blocks": 0.66,
+        "disagreement_point_groups": 2.49
+      },
+      "right rz": {
+        "fitted": 0.33,
+        "formal_sd": 0.095,
+        "disagreement_time_blocks": 14.56,
+        "disagreement_point_groups": 2.57
+      },
+      "right x": {
+        "fitted": 4.217,
+        "formal_sd": 0.141,
+        "disagreement_time_blocks": 5.48,
+        "disagreement_point_groups": 3.29
+      },
+      "right y": {
+        "fitted": 0.122,
+        "formal_sd": 0.125,
+        "disagreement_time_blocks": 3.34,
+        "disagreement_point_groups": 2.22
+      },
+      "right z": {
+        "fitted": -0.141,
+        "formal_sd": 0.18,
+        "disagreement_time_blocks": 3.9,
+        "disagreement_point_groups": 2.57
+      },
+      "left f": {
+        "fitted": -2.671,
+        "formal_sd": 0.052,
+        "disagreement_time_blocks": 10.3,
+        "disagreement_point_groups": 3.17
+      },
+      "left cx": {
+        "fitted": 1.863,
+        "formal_sd": 0.055,
+        "disagreement_time_blocks": 7.7,
+        "disagreement_point_groups": 6.05
+      },
+      "left cy": {
+        "fitted": 1.985,
+        "formal_sd": 0.043,
+        "disagreement_time_blocks": 8.65,
+        "disagreement_point_groups": 5.83
+      },
+      "left k1": {
+        "fitted": 1.269,
+        "formal_sd": 0.125,
+        "disagreement_time_blocks": 6.18,
+        "disagreement_point_groups": 1.45
+      },
+      "left k2": {
+        "fitted": -0.091,
+        "formal_sd": 0.046,
+        "disagreement_time_blocks": 7.15,
+        "disagreement_point_groups": 2.91
+      },
+      "left p1": {
+        "fitted": 0.048,
+        "formal_sd": 0.037,
+        "disagreement_time_blocks": 22.52,
+        "disagreement_point_groups": 5.03
+      },
+      "left p2": {
+        "fitted": -0.706,
+        "formal_sd": 0.039,
+        "disagreement_time_blocks": 10.74,
+        "disagreement_point_groups": 2.23
+      },
+      "right f": {
+        "fitted": -2.785,
+        "formal_sd": 0.051,
+        "disagreement_time_blocks": 9.88,
+        "disagreement_point_groups": 4.85
+      },
+      "right cx": {
+        "fitted": 1.92,
+        "formal_sd": 0.054,
+        "disagreement_time_blocks": 8.2,
+        "disagreement_point_groups": 5.96
+      },
+      "right cy": {
+        "fitted": 1.819,
+        "formal_sd": 0.043,
+        "disagreement_time_blocks": 8.31,
+        "disagreement_point_groups": 5.72
+      },
+      "right k1": {
+        "fitted": 2.18,
+        "formal_sd": 0.123,
+        "disagreement_time_blocks": 5.73,
+        "disagreement_point_groups": 3.1
+      },
+      "right k2": {
+        "fitted": -0.443,
+        "formal_sd": 0.045,
+        "disagreement_time_blocks": 6.19,
+        "disagreement_point_groups": 4.32
+      },
+      "right p1": {
+        "fitted": 0.092,
+        "formal_sd": 0.036,
+        "disagreement_time_blocks": 23.02,
+        "disagreement_point_groups": 5.02
+      },
+      "right p2": {
+        "fitted": -0.369,
+        "formal_sd": 0.039,
+        "disagreement_time_blocks": 10.5,
+        "disagreement_point_groups": 2.47
+      }
+    }
+  },
+  "seq06": {
+    "condition_number": 7022.531165336707,
+    "strongest_correlations": [
+      [
+        "right k2",
+        "right k1",
+        -0.963
+      ],
+      [
+        "right cy",
+        "left cy",
+        0.962
+      ],
+      [
+        "left k2",
+        "left k1",
+        -0.961
+      ],
+      [
+        "right cx",
+        "left cx",
+        0.904
+      ],
+      [
+        "left p2",
+        "mount ry",
+        0.886
+      ],
+      [
+        "right f",
+        "left f",
+        0.873
+      ],
+      [
+        "left p2",
+        "left cx",
+        0.867
+      ],
+      [
+        "right p2",
+        "right cx",
+        0.862
+      ],
+      [
+        "left cx",
+        "mount ry",
+        0.837
+      ],
+      [
+        "right p2",
+        "left p2",
+        0.778
+      ]
+    ],
+    "values": {
+      "mount rx": {
+        "fitted": 3.959,
+        "formal_sd": 0.087,
+        "disagreement_time_blocks": 7.27,
+        "disagreement_point_groups": 1.37
+      },
+      "mount ry": {
+        "fitted": 0.077,
+        "formal_sd": 0.148,
+        "disagreement_time_blocks": 7.24,
+        "disagreement_point_groups": 3.31
+      },
+      "mount rz": {
+        "fitted": 1.511,
+        "formal_sd": 0.035,
+        "disagreement_time_blocks": 2.48,
+        "disagreement_point_groups": 3.12
+      },
+      "mount x": {
+        "fitted": 1.161,
+        "formal_sd": 0.12,
+        "disagreement_time_blocks": 5.73,
+        "disagreement_point_groups": 4.76
+      },
+      "mount y": {
+        "fitted": 2.666,
+        "formal_sd": 0.14,
+        "disagreement_time_blocks": 7.28,
+        "disagreement_point_groups": 3.27
+      },
+      "mount z": {
+        "fitted": 1.093,
+        "formal_sd": 0.093,
+        "disagreement_time_blocks": 6.78,
+        "disagreement_point_groups": 3.33
+      },
+      "delay": {
+        "fitted": 1.281,
+        "formal_sd": 0.025,
+        "disagreement_time_blocks": 3.08,
+        "disagreement_point_groups": 2.34
+      },
+      "right rx": {
+        "fitted": -1.298,
+        "formal_sd": 0.543,
+        "disagreement_time_blocks": 1.54,
+        "disagreement_point_groups": 1.79
+      },
+      "right ry": {
+        "fitted": -3.074,
+        "formal_sd": 0.823,
+        "disagreement_time_blocks": 1.61,
+        "disagreement_point_groups": 1.78
+      },
+      "right rz": {
+        "fitted": -1.621,
+        "formal_sd": 0.095,
+        "disagreement_time_blocks": 4.55,
+        "disagreement_point_groups": 1.15
+      },
+      "right x": {
+        "fitted": 2.353,
+        "formal_sd": 0.148,
+        "disagreement_time_blocks": 6.25,
+        "disagreement_point_groups": 1.35
+      },
+      "right y": {
+        "fitted": 0.52,
+        "formal_sd": 0.139,
+        "disagreement_time_blocks": 2.93,
+        "disagreement_point_groups": 1.56
+      },
+      "right z": {
+        "fitted": 0.984,
+        "formal_sd": 0.196,
+        "disagreement_time_blocks": 4.78,
+        "disagreement_point_groups": 1.98
+      },
+      "left f": {
+        "fitted": -0.549,
+        "formal_sd": 0.054,
+        "disagreement_time_blocks": 6.53,
+        "disagreement_point_groups": 2.44
+      },
+      "left cx": {
+        "fitted": 0.765,
+        "formal_sd": 0.061,
+        "disagreement_time_blocks": 4.19,
+        "disagreement_point_groups": 2.66
+      },
+      "left cy": {
+        "fitted": -0.58,
+        "formal_sd": 0.051,
+        "disagreement_time_blocks": 7.45,
+        "disagreement_point_groups": 3.45
+      },
+      "left k1": {
+        "fitted": -1.266,
+        "formal_sd": 0.111,
+        "disagreement_time_blocks": 6.31,
+        "disagreement_point_groups": 3.11
+      },
+      "left k2": {
+        "fitted": 0.228,
+        "formal_sd": 0.046,
+        "disagreement_time_blocks": 5.97,
+        "disagreement_point_groups": 2.56
+      },
+      "left p1": {
+        "fitted": -1.254,
+        "formal_sd": 0.029,
+        "disagreement_time_blocks": 10.45,
+        "disagreement_point_groups": 1.5
+      },
+      "left p2": {
+        "fitted": 0.03,
+        "formal_sd": 0.047,
+        "disagreement_time_blocks": 7.0,
+        "disagreement_point_groups": 2.84
+      },
+      "right f": {
+        "fitted": -0.419,
+        "formal_sd": 0.055,
+        "disagreement_time_blocks": 5.97,
+        "disagreement_point_groups": 2.3
+      },
+      "right cx": {
+        "fitted": 0.857,
+        "formal_sd": 0.061,
+        "disagreement_time_blocks": 4.66,
+        "disagreement_point_groups": 2.2
+      },
+      "right cy": {
+        "fitted": -0.667,
+        "formal_sd": 0.051,
+        "disagreement_time_blocks": 7.38,
+        "disagreement_point_groups": 3.52
+      },
+      "right k1": {
+        "fitted": -1.223,
+        "formal_sd": 0.113,
+        "disagreement_time_blocks": 5.87,
+        "disagreement_point_groups": 2.35
+      },
+      "right k2": {
+        "fitted": 0.188,
+        "formal_sd": 0.047,
+        "disagreement_time_blocks": 5.04,
+        "disagreement_point_groups": 1.72
+      },
+      "right p1": {
+        "fitted": -1.187,
+        "formal_sd": 0.029,
+        "disagreement_time_blocks": 10.67,
+        "disagreement_point_groups": 1.63
+      },
+      "right p2": {
+        "fitted": 0.209,
+        "formal_sd": 0.047,
+        "disagreement_time_blocks": 6.99,
+        "disagreement_point_groups": 2.41
+      }
+    }
+  },
+  "transfer": {
+    "seq01": {
+      "none": 0.81721,
+      "seq01": 0.81068,
+      "seq03": 0.82808,
+      "seq06": 0.81291
+    },
+    "seq03": {
+      "none": 0.83565,
+      "seq01": 0.83033,
+      "seq03": 0.82361,
+      "seq06": 0.83242
+    },
+    "seq06": {
+      "none": 0.81109,
+      "seq01": 0.80594,
+      "seq03": 0.81527,
+      "seq06": 0.80398
+    }
+  }
+}
