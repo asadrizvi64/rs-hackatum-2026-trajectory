@@ -8,7 +8,7 @@ Labels: **M** measured, **D** derived, **E** estimate, **H** hypothesis.
 - One 6-DOF left-camera pose per video frame. Output: timestamp in ms, position in m, quaternion x y z w. Any method is allowed.
 - Official score: position RMSE after one rigid SE(3) alignment per recording, no scale correction, missing poses carried forward. Two scorers agree to 1e-13 mm.
 - Target: below 1 mm. The final task is seq11 to seq20, without reference. The other ten recordings are for testing.
-- Development: seq01, 03, 06. Historical: seq02, 04. Fresh and untouched: seq05, 07, 08, 09, 10. Nothing is frozen yet.
+- Development: seq01, 03, 06. Historical: seq02, 04. Fresh: seq05, 07, 08, 09, 10. The configuration was frozen on 2026-12-13 (`docs/PREREG_VGGT.md` section 12, `results/final_freeze.json`). The final test runs once on the last two groups.
 
 ## Strongest reproducible result (development, not confirmatory)
 
