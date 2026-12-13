@@ -1,17 +1,6 @@
-# Active research tasks (at most three)
+# Active tasks (at most three)
 
-Decision of the review on 2026-12-13: **PIVOT**, see `docs/RESEARCH_STATE.md`. Finished tasks: `docs/TASK_HISTORY.md`.
-
-## T4. MAP-LOC: who owns the slow error? (diagnostic, uses the reference)
-
-- **Problem:** with scale removed, 75 to 83% of the squared error after frame 45 is slower than 0.5 Hz, and the inertial sensors cannot judge it.
-- **Hypothesis:** the slow error belongs mostly to the reference.
-- **For:** revisits inside a recording; a fitted calibration does not remove it. **Against:** the recording-dependent scale turned out to be ours.
-- **Test:** all recordings show the same rigid scene. Locate each recording in a map made only from another recording. This gives a trajectory that does not use the recording's own 3D points. Two maps per recording, each built once from image poses and once from reference poses. Scale removed, frames 45 and later.
-- **Measure:** share of the slow image-reference difference that belongs to the reference, as in `results/diag_attribution_heldout.json`.
-- **Decision limits:** share above 0.8 on all three recordings: our shape is not the limit, accuracy work stops and the reference question goes to the organisers. Below 0.5 on any recording: our slow error can be reduced, and a joint adjustment of several recordings is tested next. In between: not decided.
-- **Weakness:** a camera error that is the same in all recordings counts as a reference error. T2 limits its size.
-- **Cost:** about 30 min on the laptop, no new reconstruction.
+Decision on 2026-12-13 after T4: **STOP** work on the trajectory shape, **ESCALATE** the accuracy of the reference to the organisers. See `docs/RESEARCH_STATE.md`. Finished tasks: `docs/TASK_HISTORY.md`.
 
 ## T5. SCENE-SCALE: one scale for all recordings through the shared scene
 
@@ -30,4 +19,4 @@ Decision of the review on 2026-12-13: **PIVOT**, see `docs/RESEARCH_STATE.md`. F
 
 ## Next decision
 
-T4 decides between stopping accuracy work and a joint adjustment. Then the configuration is frozen before any fresh recording is opened. The freeze needs the user's go-ahead, because the fresh recordings can be used only once.
+After T6: freeze the configuration and test it once on the fresh recordings. The freeze needs the user's go-ahead, because those recordings can be used only once. No further work on the trajectory shape until the reference has been checked independently.
