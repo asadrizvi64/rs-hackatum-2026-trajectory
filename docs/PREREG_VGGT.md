@@ -339,7 +339,8 @@ Development is finished for the trajectory shape (`docs/RESEARCH_STATE.md`). Pro
 | F2 | the shared scene gives a better scale than one fixed factor | B3_scene vs B3_plain |
 | F3 | the new method is better than the present best | B3_scene vs C1 |
 
-- **Rule:** the rule of section 1 (4 of 5 fresh recordings, mean gain above the repeatability). Repeatability: 0.025 mm, the largest standard deviation of C0.
+- **Rule:** the rule of section 1 (4 of 5 fresh recordings, mean gain above the repeatability). Repeatability for F1 and F3: **0.08 mm**, the largest standard deviation of complete C0 runs (seq06, three runs). For F2: 0.025 mm, because both methods use the same B3 trajectory and complete B3 runs differ by at most 0.006 mm.
+- **Change of this rule on 2026-12-13, before any freeze:** the first proposal used 0.025 mm everywhere. That came from five mappings of one match database. The rehearsal on seq03 showed that complete runs vary more: 1.43, 1.492, 1.522 and 1.374 mm (seq01: 1.85 and 1.857, seq06: 1.73, 1.866 and 1.867 mm; the first value of each is from the README). The features are identical between runs, the random verification of the matches is not. This probably explains the failed reproduction of seq03 in section 2. That check stays recorded as failed.
 - **Expected from development:** F1 clear. F2 uncertain, its mean gain was 0.043 mm and the method was designed on the same three recordings.
 - **Also reported:** scale error of both factors against the recording's own best scale, RMSE with perfect scale, p95, orientation, coverage, runtime, number of recordings below 1 mm, and the score of frames 45 and later as a diagnostic.
 - **Fallback:** if fewer than 100 scene points agree with every anchor, or the factor is more than 2% from 1, the plain factor is used. Fixed in the code before the test.
