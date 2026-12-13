@@ -66,6 +66,17 @@
       "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "b3/registration_mask.csv": "ff9836ae78f9dfe03412e976e14e1a2828b0011cef8139fea19dc70b0635088f",
       "final_report.json": "e6455268d5280a0bce178535c14e1a5c6bd260a0e84b0ca5d42e20d4d4569e5f"
+    },
+    "seq10": {
+      "C0.txt": "a6c74a2d39787191bc5eea7a8bc7a7ec5122ae64f982811c59dc79da5e2e6997",
+      "C1.txt": "ec8aa2844adda3ce8780a529206cb58ac851625beba1d324836e3d171639d737",
+      "B3_start.txt": "9d237319b89307c6c91e1ec6d685fab61b036844db9193b86ed6f24f557fe0e9",
+      "B3.txt": "98cd0439c1d4b78aec77b23f72e630ddde13f44fe068fb8cfbe2f9bb83eec10b",
+      "B3_plain.txt": "51dcca81d098eff009dd90d63ebdb76aab73534a51e0eb51f35a11bb7903560b",
+      "B3_scene.txt": "e41c4a88028f6a02705768703a5bb0eed71645a1856a9484d518f32b82bc17fd",
+      "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "b3/registration_mask.csv": "c9c36bb08770c978450eab173fb0e842b13f8bd67d5c10011d9291f56e748e00",
+      "final_report.json": "00e02d7327d6774d04a39bfbb09d1752dcf3c00e8d591ea82eaa3449a45098d9"
     }
   }
 }
