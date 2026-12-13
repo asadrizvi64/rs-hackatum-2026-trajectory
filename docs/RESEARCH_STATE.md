@@ -22,7 +22,11 @@ B backend (stereo points, then bundle adjustment with the calibrated rig) plus a
 | B2 x fixed scale, leave one recording out (exploratory) | 1.685 | 1.005 | 1.109 |
 | B2 x one frozen scale 0.9947, IN-SAMPLE (exploratory) | 1.665 | 0.996 | 1.056 |
 | B2 x scale carried over through the shared scene, leave one recording out (exploratory) | **1.668** | **0.989** | **1.013** |
+| **B3 x scale through the shared scene, fixed settings, leave one recording out** | **1.651** | **0.991** | **1.012** |
 | B2 x its own best scale (limit, uses its reference) | 1.649 | 0.988 | 1.011 |
+| C0 x its own best scale (limit, uses its reference) | 1.751 | 1.081 | 1.455 |
+
+The scene scale raises the P95 error of seq01 from 2.76 to 3.33 mm. This comes from the first 45 frames: in the other frames P95 falls from 2.53 to 2.13 mm. On seq03 and seq06 P95 falls (2.09 to 1.85 and 2.27 to 1.57 mm). A complete repeat on seq06 from the video gave 1.017 mm.
 
 The scale factors come from reference trajectories. In the leave-one-out rows every recording gets a different factor (0.9940, 0.9942, 0.9959). A frozen method has one factor. The best factors differ by 0.0021 (sd) between recordings, so a new recording is expected to be off by about 0.0024, which adds 0.3 to 0.4 mm in quadrature (D).
 
@@ -102,7 +106,7 @@ From improving single recordings to using the scene that all recordings share.
 
 - Whether the recordings without a reference show the same scene has not been checked.
 - The camera software wrote a slightly different `calibration.json` for seq02, seq04 and seq06. seq01 and seq03 share one file. The correction may therefore belong to one session and not to the camera.
-- Runtimes in the log are too high, because several jobs shared the laptop. A clean comparison is still missing.
+- Clean runtimes exist for seq06 only (rows 104 and 105): 54.0 min for C0, 48.6 min for B3, 78% of it matching. All other runtimes in the log are too high, because several jobs shared the laptop.
 - One static start stopped with an unexplained ValueError. It did not return in six runs.
 - seq03 in the README (1.43 mm) is better than all five repeats of the same pipeline.
 - How the reference was measured, and how accurate it is, is unknown. This is a question for the organisers.

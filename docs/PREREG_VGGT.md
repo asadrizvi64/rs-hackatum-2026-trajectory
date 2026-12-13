@@ -321,6 +321,33 @@ Without an answer to OPEN-7, an error below the accuracy of the reference itself
 |---|---|---|---|
 | | | | |
 
+### Proposed final test (written 2026-12-13, NOT FROZEN, waits for the user)
+
+Development is finished for the trajectory shape (`docs/RESEARCH_STATE.md`). Proposal for the one-time test:
+
+| Method | Content |
+|---|---|
+| C0 | present pipeline |
+| C1 | C0 + outlier repair + frozen scale 0.99329 (the present v3) |
+| B3 | features and matches of C0, stereo odometry start, stereo-first BA |
+| B3_plain | B3 x 0.994094, the mean factor of seq01, 03 and 06 (frames 45 and later) |
+| **B3_scene** | B3 x factor through the shared scene, anchors seq01, 03 and 06. **Main method** |
+
+| ID | Claim tested | Compared |
+|---|---|---|
+| F1 | the new backend is more accurate than the present one | B3 vs C0 |
+| F2 | the shared scene gives a better scale than one fixed factor | B3_scene vs B3_plain |
+| F3 | the new method is better than the present best | B3_scene vs C1 |
+
+- **Rule:** the rule of section 1 (4 of 5 fresh recordings, mean gain above the repeatability). Repeatability: 0.025 mm, the largest standard deviation of C0.
+- **Expected from development:** F1 clear. F2 uncertain, its mean gain was 0.043 mm and the method was designed on the same three recordings.
+- **Also reported:** scale error of both factors against the recording's own best scale, RMSE with perfect scale, p95, orientation, coverage, runtime, number of recordings below 1 mm, and the score of frames 45 and later as a diagnostic.
+- **Fallback:** if fewer than 100 scene points agree with every anchor, or the factor is more than 2% from 1, the plain factor is used. Fixed in the code before the test.
+- **Order:** seq02 and seq04, then seq05, 07, 08, 09 and 10. No reference is opened before all seven have run. No change after the first one starts.
+- **Script:** `vggt_bench/final_test.py`, one run per recording. About 1 h each on the laptop, 7 to 8 h in total.
+- **Dropped from the final test:** A0 to A2, B0, B1, B2, C2 and C3. Development showed that the start poses, subpixel refinement and the right-camera correction do not change the result beyond scale. H3 to H5 are therefore answered on development data only. H6 is tested for the frozen scale (C1), not for C3.
+- **A lower score is not proof of better tracking.** Development tests assign most of the remaining slow error to the reference.
+
 ## 13. What is not claimed
 
 - Five fresh recordings from one camera are a small sample.

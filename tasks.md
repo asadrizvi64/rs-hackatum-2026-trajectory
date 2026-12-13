@@ -4,19 +4,14 @@ Decision on 2026-12-13 after T4: **STOP** work on the trajectory shape, **ESCALA
 
 ## T5. SCENE-SCALE: one scale for all recordings through the shared scene
 
-- **Problem:** the best scale differs by 0.4% between recordings, 0.1 to 0.4 mm in the score.
-- **Hypothesis:** the size of the shared scene shows each recording's scale relative to the others.
-- **For:** after scaling to the reference the scene has the same size in all recordings within 0.1%. With the scale carried over from the other two recordings: 1.668, 0.989 and 1.013 mm, mean 1.223, against 1.261 with a plain factor and 1.216 with a perfect scale. **Against:** three recordings only; the size ratio itself is uncertain by about 0.1%, more than its formal error of 0.03%.
-- **Accept:** on recordings not used so far, a smaller scale error than the plain factor. This can only be tested after the freeze.
-- **Now:** put the method into the repository with fixed settings. No tuning on scores.
+- **Status:** finished as far as development data allow. Fixed settings in `vggt_bench/scene_scale.py`. Leave one recording out, B3 start: 1.651, 0.991 and 1.012 mm, mean 1.218 (no scale 1.432, plain factor 1.261, perfect scale 1.215).
+- **Regression:** P95 of seq01 rises from 2.76 to 3.33 mm. It comes from the first 45 frames, where the reference looks faulty. In the other frames it falls from 2.53 to 2.13 mm.
+- **Open:** works on new recordings? Only the final test can show it.
 
-## T6. TIME: clean runtime and memory of each stage
+## T7. Final test
 
-- **Problem:** all runtimes in the log were measured while other jobs ran.
-- **Measure:** decoding, features, matching, mapping, start poses and refinement on one recording with nothing else running.
-- **Decision:** matching took 72% of the time on seq06. If that holds, only fewer image pairs make the method much faster.
-- **Cost:** about 2 h on the laptop.
+- **Status:** proposal written in section 12 of `docs/PREREG_VGGT.md`. Script `vggt_bench/final_test.py`, being rehearsed on seq03. **Waits for the user's go-ahead.**
 
 ## Next decision
 
-After T6: freeze the configuration and test it once on the fresh recordings. The freeze needs the user's go-ahead, because those recordings can be used only once. No further work on the trajectory shape until the reference has been checked independently.
+The user decides on the freeze. No further work on the trajectory shape until the reference has been checked independently.

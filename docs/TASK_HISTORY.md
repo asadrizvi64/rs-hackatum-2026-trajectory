@@ -48,3 +48,19 @@ Acceptance limits were written before the results.
 - **Cost:** about 30 min on the laptop, no new reconstruction.
 - **Status:** done on 2026-12-13, commit 4eddd8f. Slow share (below 0.5 Hz) that belongs to the reference, mean of four maps ± delete-one-segment sd: seq01 1.04 ± 0.05, seq03 0.95 ± 0.02, seq06 0.99 ± 0.03. Lowest single map 0.88. **Hypothesis accepted by its limit (above 0.8 on all three).** The start does not matter (at most 0.003 mm), and maps made from reference poses say the same as maps made from image poses. Synthetic test: 0.9 when the reference is wrong, about 0 when the images are wrong, 0.4 when both are.
 - **Not excluded:** a camera error shared by all recordings, and errors of the keypoints themselves, because the second opinion uses the same images and calibration.
+
+## T5. SCENE-SCALE: one scale for all recordings through the shared scene
+
+- **Problem:** the best scale differs by 0.4% between recordings, 0.1 to 0.4 mm in the score.
+- **Hypothesis:** the size of the shared scene shows each recording's scale relative to the others.
+- **For:** after scaling to the reference the scene has the same size in all recordings within 0.1%. With the scale carried over from the other two recordings: 1.668, 0.989 and 1.013 mm, mean 1.223, against 1.261 with a plain factor and 1.216 with a perfect scale. **Against:** three recordings only; the size ratio itself is uncertain by about 0.1%, more than its formal error of 0.03%.
+- **Accept:** on recordings not used so far, a smaller scale error than the plain factor. This can only be tested after the freeze.
+- **Now:** put the method into the repository with fixed settings. No tuning on scores.
+
+## T6. TIME: clean runtime and memory of each stage
+
+- **Problem:** all runtimes in the log were measured while other jobs ran.
+- **Measure:** decoding, features, matching, mapping, start poses and refinement on one recording with nothing else running.
+- **Decision:** matching took 72% of the time on seq06. If that holds, only fewer image pairs make the method much faster.
+- **Cost:** about 2 h on the laptop.
+- **Status:** done on seq06, commit 4eddd8f, `results/time_seq06.json`. C0 54.0 min, B3 48.6 min. Matching takes 70% and 78% of it, so the limit holds: only fewer image pairs would make it much faster. The stereo odometry start and the new backend need 294 s, the C0 mapping 611 s. Peak RAM 1.43 GB.
