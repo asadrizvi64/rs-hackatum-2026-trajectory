@@ -1,6 +1,6 @@
 # Pre-registration: what limits sub-millimetre trajectories from handheld stereo video?
 
-Status: **DRAFT — NOT FROZEN.** Rewritten 2026-12-12. Earlier versions are in the git history. Decisions and open items are in section 11. Nothing in this plan has been run unless section 2 says so.
+Status: **FROZEN on 2026-12-13 for the final test** (section 12), approved by the user. Sections 1 to 11 describe the plan before the freeze. Where they differ from section 12, section 12 counts. Rewritten 2026-12-12. Earlier versions are in the git history. Decisions and open items are in section 11. Nothing in this plan has been run unless section 2 says so.
 
 ## 1. Question
 
@@ -315,15 +315,15 @@ Settled by the user on 2026-12-12: the practical 4-of-5 rule with method-specifi
 
 Without an answer to OPEN-7, an error below the accuracy of the reference itself cannot be claimed.
 
-## 12. Configuration freeze (empty until development is finished)
+## 12. Configuration freeze: FROZEN on 2026-12-13
 
-| Method | Code commit | Configuration hash | Parameters fixed on development data |
-|---|---|---|---|
-| | | | |
+- **Code commit:** `3d71bd7bda51635525a3ac5f1b8d5c295bbfedc9`. The runs use the commit that adds this text. It changes only documents.
+- **Configuration hash (SHA256):** `195c687ed2a6277739a9a101b903f04cb450551111000b2410ab0fb2d508d422`
+- All parameters, the hash of every code file, anchor and input file and the library versions: `results/final_freeze.json`.
 
-### Proposed final test (written 2026-12-13, NOT FROZEN, waits for the user)
+### Final test
 
-Development is finished for the trajectory shape (`docs/RESEARCH_STATE.md`). Proposal for the one-time test:
+Development is finished for the trajectory shape (`docs/RESEARCH_STATE.md`).
 
 | Method | Content |
 |---|---|
@@ -346,6 +346,10 @@ Development is finished for the trajectory shape (`docs/RESEARCH_STATE.md`). Pro
 - **Fallback:** if fewer than 100 scene points agree with every anchor, or the factor is more than 2% from 1, the plain factor is used. Fixed in the code before the test.
 - **Order:** seq02 and seq04, then seq05, 07, 08, 09 and 10. No reference is opened before all seven have run. No change after the first one starts.
 - **Script:** `vggt_bench/final_test.py`, one run per recording. About 1 h each on the laptop, 7 to 8 h in total.
+- **Scoring:** `vggt_bench/final_score.py`, written and tested on development data before the freeze. It stops if a recording has not finished, and only then opens the references. H1, H2 and H6 (C1 vs C0, limit 0.08 mm) are computed by the same script.
+- **The 1 mm requirement is judged on its own,** not through F1 to F3. A method meets it only if its official score is below 1 mm on **all seven** recordings. The counts for the five fresh ones and for all seven are reported for every method. An improvement does not count as meeting the requirement, and meeting it is not proof of sub-millimetre physical accuracy: the score measures the difference to a reference whose own accuracy is unknown.
+- **Failures.** A step that fails because of the method (too few poses, no solution) is a result. It is not repeated, the method gets no score on that recording, and this counts as a loss. A technical failure (power, disk, memory, wrong import of the frames) is logged and the whole recording is run again once, with the same commit, in a new folder, before any reference is opened. If C0 fails after its match database is complete, the B3 steps are still run with the commands in the script.
+- **A new method that fails on one fresh recording** cannot be called supported.
 - **Dropped from the final test:** A0 to A2, B0, B1, B2, C2 and C3. Development showed that the start poses, subpixel refinement and the right-camera correction do not change the result beyond scale. H3 to H5 are therefore answered on development data only. H6 is tested for the frozen scale (C1), not for C3.
 - **A lower score is not proof of better tracking.** Development tests assign most of the remaining slow error to the reference.
 

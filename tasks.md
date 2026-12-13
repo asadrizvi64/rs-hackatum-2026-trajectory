@@ -10,8 +10,8 @@ Decision on 2026-12-13 after T4: **STOP** work on the trajectory shape, **ESCALA
 
 ## T7. Final test
 
-- **Status:** proposal written in section 12 of `docs/PREREG_VGGT.md`. Script `vggt_bench/final_test.py`, rehearsed on seq03 from the video without errors: C0 1.374, C1 1.040 (its scale was fitted on seq03 too), B3 1.128, B3_plain 1.037, B3_scene 0.986 mm, 51 min. **Waits for the user's go-ahead.**
+- **Status:** proposal written in section 12 of `docs/PREREG_VGGT.md`. Script `vggt_bench/final_test.py`, rehearsed on seq03 from the video without errors: C0 1.374, C1 1.040 (its scale was fitted on seq03 too), B3 1.128, B3_plain 1.037, B3_scene 0.986 mm, 51 min. The user approved the freeze and the final test on 2026-12-13. **Running.** Nothing is changed and no reference is opened until all seven recordings have finished.
 
 ## Next decision
 
-The user decides on the freeze. No further work on the trajectory shape until the reference has been checked independently.
+After the final test: the final engineering review. No further work on the trajectory shape until the reference has been checked independently.
