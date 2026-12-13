@@ -16,7 +16,9 @@ B backend (stereo points, then bundle adjustment with the calibrated rig) plus a
 
 | Position RMSE, mm (M) | seq01 | seq03 | seq06 |
 |---|---|---|---|
-| C0, five runs, mean ± sd | 1.856 ± 0.009 | 1.535 ± 0.025 | 1.856 ± 0.008 |
+| C0, five mappings of one match database, mean ± sd | 1.856 ± 0.009 | 1.535 ± 0.025 | 1.856 ± 0.008 |
+| C0, complete runs (first value: README) | 1.85, 1.857 | 1.43, 1.492, 1.522, 1.374 | 1.73, 1.866, 1.867 |
+| B3, complete runs | 1.761 | 1.126, 1.128 | 1.409, 1.415 |
 | B2 | 1.767 | 1.126 | 1.408 |
 | B2 + C3, leave one recording out | 1.654 | 1.041 | 1.311 |
 | B2 x fixed scale, leave one recording out (exploratory) | 1.685 | 1.005 | 1.109 |
@@ -104,6 +106,7 @@ From improving single recordings to using the scene that all recordings share.
 
 ## Known limitations
 
+- **The spread of C0 was underestimated until 2026-12-13.** Repeating only the mapping gives 0.01 to 0.03 mm. Complete runs differ by up to 0.15 mm, because the verification of the matches is random. B3 hardly reacts to this (at most 0.006 mm).
 - Whether the recordings without a reference show the same scene has not been checked.
 - The camera software wrote a slightly different `calibration.json` for seq02, seq04 and seq06. seq01 and seq03 share one file. The correction may therefore belong to one session and not to the camera.
 - Clean runtimes exist for seq06 only (rows 104 and 105): 54.0 min for C0, 48.6 min for B3, 78% of it matching. All other runtimes in the log are too high, because several jobs shared the laptop.

@@ -1,0 +1,68 @@
+{
+  "recording": "seq03",
+  "commit": "7cd1be8f7d9695cc272d1e67ca243419d2ae0712",
+  "uncommitted_changes": false,
+  "anchors": {
+    "seq01": "97fb418d16121288538976639d55a3b2f8fe4bf78f61361d7036e755203e3217",
+    "seq06": "55cf3cc41837d7aeb2158b51d60433386b25ac4088093caae1f159ec46768361"
+  },
+  "steps_s": {
+    "C0": 2425.6,
+    "C1": 1.2,
+    "B3_start": 1.8,
+    "B3": 390.0,
+    "scene_scale": 227.0
+  },
+  "status": "ok",
+  "c0": {
+    "recording": "data\\seq03",
+    "frames": 601,
+    "decode_note": null,
+    "db": {
+      "images": 1202,
+      "frames": 601,
+      "rigs": 1,
+      "cameras": 2
+    },
+    "mapper": "global",
+    "models": {
+      "0": 1202
+    },
+    "baseline_rec_mm": 49.95817691087723,
+    "baseline_cal_mm": 49.95817691087723,
+    "registered_frames": 601,
+    "registered_pct": 100.0,
+    "gaps": 0,
+    "longest_gap": null,
+    "timing_s": {
+      "decode": 30.6,
+      "features": 289.2,
+      "rig": 2.5,
+      "matching": 1274.7,
+      "mapping": 826.9
+    },
+    "total_s": 2423.9
+  },
+  "scene_scale": {
+    "factor": 0.99546,
+    "source": "scene",
+    "spread": 0.0002,
+    "plain_factor": 0.993026,
+    "anchors": [
+      {
+        "anchor": "seq01",
+        "points": 1160,
+        "anchor_factor": 0.99373,
+        "size_ratio": 0.998461,
+        "factor": 0.995261
+      },
+      {
+        "anchor": "seq06",
+        "points": 365,
+        "anchor_factor": 0.992323,
+        "size_ratio": 0.996648,
+        "factor": 0.99566
+      }
+    ]
+  }
+}
