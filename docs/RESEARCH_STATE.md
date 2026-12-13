@@ -1,5 +1,8 @@
 # Research state, camera trajectory (Task 1)
 
+> **Final test done on 2026-12-13: `docs/FINAL_REVIEW.md`.** The new backend B3 beats the old pipeline on all seven recordings (fresh: mean gain 0.309 mm). The scale through the shared scene and the fixed scale of v3 do **not** carry over. No method reaches 1 mm on any recording. Decision: **STOP** accuracy work, **ESCALATE** the reference, keep **B3 without a scale factor**.
+> Everything below is the state before the test. The statement that the recording-dependent scale is ours and that the reference keeps one scale is **refuted** by ten recordings.
+
 Updated 2026-12-13. Read this first in a new session and check the numbers against `results/vggt_runs.csv`.
 Labels: **M** measured, **D** derived, **E** estimate, **H** hypothesis.
 
@@ -8,7 +11,7 @@ Labels: **M** measured, **D** derived, **E** estimate, **H** hypothesis.
 - One 6-DOF left-camera pose per video frame. Output: timestamp in ms, position in m, quaternion x y z w. Any method is allowed.
 - Official score: position RMSE after one rigid SE(3) alignment per recording, no scale correction, missing poses carried forward. Two scorers agree to 1e-13 mm.
 - Target: below 1 mm. The final task is seq11 to seq20, without reference. The other ten recordings are for testing.
-- Development: seq01, 03, 06. Historical: seq02, 04. Fresh: seq05, 07, 08, 09, 10. The configuration was frozen on 2026-12-13 (`docs/PREREG_VGGT.md` section 12, `results/final_freeze.json`). The final test runs once on the last two groups.
+- Development: seq01, 03, 06. Historical: seq02, 04. Fresh: seq05, 07, 08, 09, 10. The configuration was frozen on 2026-12-13 (`docs/PREREG_VGGT.md` section 12, `results/final_freeze.json`). The final test ran once on the last two groups.
 
 ## Strongest reproducible result (development, not confirmatory)
 
@@ -61,7 +64,7 @@ On seq01 and seq03 the reference repeats its first pose, moves in uneven steps a
 - **These fast errors are a small part of the score:** about 0.14 to 0.25 mm2 of 1.1 to 2.7 mm2. They must not be extended to the whole trajectory.
 - **Slow errors, second opinion from another recording (T4, M):** each recording was located in a map made only from another recording. Share of the slow difference (below 0.5 Hz, frames 45 and later, scale removed) that belongs to the reference: seq01 1.04 ± 0.05, seq03 0.95 ± 0.02, seq06 0.99 ± 0.03, four maps each (`results/scene/t4_slow_share.json`). At the pessimistic end (mean minus two sd) our own slow error is 0.31, 0.21 and 0.24 mm, the slow difference is 1.16, 0.65 and 0.87 mm (D). This excludes errors that the second opinion shares with us: the same images and the same camera calibration. T2 limits a constant calibration error to about 11% of the squared error after frame 45 on seq01 and to almost nothing on seq03 and seq06.
 - **Slow errors, revisits inside a recording:** the reviewer's test agrees. It registers stereo frames directly that see the same place at least 100 frames apart: reference share 0.96 to 1.01 (±0.05). It uses the same images and calibration as B2, so it is not independent of a camera error.
-- **Recording-dependent scale: ours (M).** All three recordings show the same rigid scene. Our reconstructions give it sizes that differ by up to 0.42%: seq03/seq01 0.9983, seq06/seq01 1.0023, seq06/seq03 1.0042, uncertainty about 0.1% over several settings (`results/scene/scale.json`). After scaling each recording to its reference (frames 45 and later) the sizes agree within 0.1%. So the reference keeps one scale and we do not.
+- **REFUTED by the final test (ten recordings, `docs/FINAL_REVIEW.md`). Recording-dependent scale: ours (was M).** All three recordings show the same rigid scene. Our reconstructions give it sizes that differ by up to 0.42%: seq03/seq01 0.9983, seq06/seq01 1.0023, seq06/seq03 1.0042, uncertainty about 0.1% over several settings (`results/scene/scale.json`). After scaling each recording to its reference (frames 45 and later) the sizes agree within 0.1%. So the reference keeps one scale and we do not.
 - **The common part of the scale** (about 0.6% too large on average) is still not attributed. It can be our baseline or the reference.
 
 **Static calibration (T2, done).** Fitted to the reference itself, 27 calibration values bring the score to 1.562, 1.018 and 1.040 mm, no better on average (1.206 mm) than a perfect scale alone (1.216 mm). The values are not stable over time and do not transfer well. A constant calibration error is not the main cause.

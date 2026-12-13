@@ -64,3 +64,12 @@ Acceptance limits were written before the results.
 - **Decision:** matching took 72% of the time on seq06. If that holds, only fewer image pairs make the method much faster.
 - **Cost:** about 2 h on the laptop.
 - **Status:** done on seq06, commit 4eddd8f, `results/time_seq06.json`. C0 54.0 min, B3 48.6 min. Matching takes 70% and 78% of it, so the limit holds: only fewer image pairs would make it much faster. The stereo odometry start and the new backend need 294 s, the C0 mapping 611 s. Peak RAM 1.43 GB.
+
+## T7. FINAL: one frozen test on seven recordings
+
+- **Frozen:** commit `66166b1`, rules in section 12 of `docs/PREREG_VGGT.md`.
+- **Result (fresh recordings):** F1 (B3 vs C0) supported, 5 of 5, +0.309 mm. F2 (scene scale vs fixed factor) not supported, 0 of 5, -0.282 mm. F3 (B3_scene vs C1) not supported, 2 of 5, +0.009 mm. H6 (C1 vs C0) not supported, 2 of 5, -0.182 mm. H1 and H2 not supported.
+- **1 mm requirement:** not met by any method, 0 of 35 scores.
+- **Technical failure:** seq10 interrupted by a power-off, repeated once before scoring.
+- **T5 is therefore rejected on new data,** although it was within 0.003 mm of a perfect scale on the three development recordings.
+- **Review:** `docs/FINAL_REVIEW.md`. Decision: STOP and ESCALATE.
