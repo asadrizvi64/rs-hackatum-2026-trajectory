@@ -1,0 +1,19 @@
+experiment_id,sequence,method,commit,checkpoint_hash,seed,camera_frame,clock_unit,physical_baseline_m,scale_conversion,native_poses,requested_poses,filled_poses,failures,rmse_se3_mm,rotation_rmse_deg,p95_mm,rmse_sim3_mm,sim3_scale,path_length_m,runtime_s,peak_ram_gb,peak_vram_gb,notes
+E1-DROID-Left1Dil-1,Left1Dil,DROID,545f22d; DROID-SLAM 2dfd39f,46476ef6,,rectified left camera,ms,0.07489480299295105,0.7489480299295105,377,377,0,0,0.796,0.8438,1.636,0.7223,1.00866,1.106,20.6,,4.97,no fixed seed; peak RAM not measured
+E1-DROID-Left2Dil-1,Left2Dil,DROID,545f22d; DROID-SLAM 2dfd39f,46476ef6,,rectified left camera,ms,0.07489480299295105,0.7489480299295105,432,432,0,0,3.6307,5.4034,7.755,3.5181,1.0191,1.691,13.3,,4.97,no fixed seed; peak RAM not measured
+E1-DROID-Left1Dil-2,Left1Dil,DROID,545f22d; DROID-SLAM 2dfd39f,46476ef6,,rectified left camera,ms,0.07489480299295105,0.7489480299295105,377,377,0,0,0.7937,0.8401,1.637,0.7122,1.00908,1.106,10.9,,4.97,no fixed seed; peak RAM not measured
+E1-DROID-Left2Dil-2,Left2Dil,DROID,545f22d; DROID-SLAM 2dfd39f,46476ef6,,rectified left camera,ms,0.07489480299295105,0.7489480299295105,432,432,0,0,3.6804,5.3392,7.941,3.5598,1.0199,1.691,12.3,,4.97,no fixed seed; peak RAM not measured
+E1-DROID-Left1Dil-3,Left1Dil,DROID,545f22d; DROID-SLAM 2dfd39f,46476ef6,,rectified left camera,ms,0.07489480299295105,0.7489480299295105,377,377,0,0,0.7948,0.8432,1.65,0.7202,1.00871,1.106,10.4,,4.97,no fixed seed; peak RAM not measured
+E1-DROID-Left2Dil-3,Left2Dil,DROID,545f22d; DROID-SLAM 2dfd39f,46476ef6,,rectified left camera,ms,0.07489480299295105,0.7489480299295105,432,432,0,0,3.7959,5.3207,7.626,3.6165,1.02469,1.691,11.9,,4.97,no fixed seed; peak RAM not measured
+E1-C0-Left1Dil-1,Left1Dil,C0,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,377,377,0,0,1.3013,1.0805,1.842,1.2963,1.00294,1.106,3799.0,,,no fixed seed; peak RAM not measured
+E1-C0-Left2Dil-1,Left2Dil,C0,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,431,432,1,0,11.6932,4.9289,13.645,11.6297,0.97454,1.691,3584.0,,,no fixed seed; peak RAM not measured
+E1-C0-Left1Dil-2,Left1Dil,C0,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,377,377,0,0,1.1996,1.0692,1.784,1.1979,1.00162,1.106,3016.0,,,no fixed seed; peak RAM not measured
+E1-C0-Left2Dil-2,Left2Dil,C0,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,430,432,2,0,7.87,3.6357,11.854,7.8145,0.98068,1.691,3735.0,,,no fixed seed; peak RAM not measured
+E1-C0-Left1Dil-3,Left1Dil,C0,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,377,377,0,0,1.2214,1.1935,1.848,1.186,1.00755,1.106,3061.0,,,no fixed seed; peak RAM not measured
+E1-C0-Left2Dil-3,Left2Dil,C0,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,431,432,1,0,23.3355,2.8899,12.527,20.6321,0.79902,1.691,3675.0,,,no fixed seed; peak RAM not measured
+E1-B3-Left1Dil-1,Left1Dil,B3,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,377,377,0,0,1.3519,1.5792,1.709,1.3016,0.99071,1.106,4040.5,,,no fixed seed; peak RAM not measured
+E1-B3-Left2Dil-1,Left2Dil,B3,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,430,432,2,0,8.3036,4.3178,10.188,7.9744,0.95338,1.691,4129.7,,,no fixed seed; peak RAM not measured
+E1-B3-Left1Dil-2,Left1Dil,B3,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,377,377,0,0,1.3467,1.6582,1.652,1.325,0.99385,1.106,3277.3,,,no fixed seed; peak RAM not measured
+E1-B3-Left2Dil-2,Left2Dil,B3,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,429,432,3,0,13.8005,1.452,7.691,13.4657,0.93847,1.691,4149.1,,,no fixed seed; peak RAM not measured
+E1-B3-Left1Dil-3,Left1Dil,B3,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,377,377,0,0,1.2472,1.6006,1.681,1.2384,0.99621,1.106,3396.4,,,no fixed seed; peak RAM not measured
+E1-B3-Left2Dil-3,Left2Dil,B3,545f22d,,,rectified left camera,ms,0.07489480299295105,1.0,428,432,4,0,12.9235,5.8213,9.722,11.7709,0.89715,1.691,4111.5,,,no fixed seed; peak RAM not measured
