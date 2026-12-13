@@ -1,0 +1,47 @@
+{
+ "recording": "seq06",
+ "commit": "4eddd8f",
+ "machine": "laptop, 2 cores / 4 threads, CPU only",
+ "stages_s": {
+  "decode": 31.4,
+  "features": 321.8,
+  "rig": 3.6,
+  "matching": 2266.7,
+  "mapping": 611.0,
+  "start_B3": 2.0,
+  "backend_B3": 291.8
+ },
+ "total_C0_s": 3237.9,
+ "total_B3_s": 2917.3,
+ "matching_share_C0": 0.7,
+ "matching_share_B3": 0.777,
+ "steps": [
+  {
+   "step": "C0",
+   "exit": 0,
+   "wall_s": 3237.9,
+   "cpu_s": 9702.2,
+   "peak_ram_gb": 1.43,
+   "other_programs_cpu_percent_mean": 4.3,
+   "other_programs_cpu_percent_max": 51.7
+  },
+  {
+   "step": "start_B3",
+   "exit": 0,
+   "wall_s": 2.0,
+   "cpu_s": null,
+   "peak_ram_gb": 0.0,
+   "other_programs_cpu_percent_mean": null,
+   "other_programs_cpu_percent_max": null
+  },
+  {
+   "step": "backend_B3",
+   "exit": 0,
+   "wall_s": 291.8,
+   "cpu_s": 547.2,
+   "peak_ram_gb": 1.06,
+   "other_programs_cpu_percent_mean": 5.8,
+   "other_programs_cpu_percent_max": 63.5
+  }
+ ]
+}
