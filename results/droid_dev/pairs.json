@@ -1,0 +1,26 @@
+{
+ "seq01": {
+  "DROID_B3": 0.4289,
+  "C0_B3": 0.8349,
+  "DROID_C0": 1.0026,
+  "DROID_run1_run2": 0.041,
+  "DROID_run1_run3": 0.0308,
+  "correlation_of_DROID_and_B3_errors": 0.9718
+ },
+ "seq03": {
+  "DROID_B3": 0.3577,
+  "C0_B3": 0.835,
+  "DROID_C0": 0.7434,
+  "DROID_run1_run2": 0.0195,
+  "DROID_run1_run3": 0.0303,
+  "correlation_of_DROID_and_B3_errors": 0.9645
+ },
+ "seq06": {
+  "DROID_B3": 0.366,
+  "C0_B3": 0.9387,
+  "DROID_C0": 0.9735,
+  "DROID_run1_run2": 0.0181,
+  "DROID_run1_run3": 0.0221,
+  "correlation_of_DROID_and_B3_errors": 0.9688
+ }
+}

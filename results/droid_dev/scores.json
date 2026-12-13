@@ -1,0 +1,413 @@
+{
+ "runs": {
+  "seq01": {
+   "DROID": [
+    {
+     "rmse_mm": 1.819112540729842,
+     "p95_mm": 2.9601296450406536,
+     "rot_deg": 0.48986916999788427,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9966194227186421,
+     "diag_rmse_best_scale_mm": 1.734439338930431,
+     "diag_rmse_after_frame_45_mm": 1.664513941133605
+    },
+    {
+     "rmse_mm": 1.8200260276840177,
+     "p95_mm": 2.9508039175387295,
+     "rot_deg": 0.48626614651632183,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9966636393733771,
+     "diag_rmse_best_scale_mm": 1.7376564237882208,
+     "diag_rmse_after_frame_45_mm": 1.6628208022959314
+    },
+    {
+     "rmse_mm": 1.8227735290462543,
+     "p95_mm": 2.9744062401469855,
+     "rot_deg": 0.4907254050613201,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9966376583176879,
+     "diag_rmse_best_scale_mm": 1.7392128083570368,
+     "diag_rmse_after_frame_45_mm": 1.6658156074639723
+    }
+   ],
+   "B3": [
+    {
+     "rmse_mm": 1.7608456291916015,
+     "p95_mm": 2.7616490118247055,
+     "rot_deg": 0.4766085082886938,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9961546313919961,
+     "diag_rmse_best_scale_mm": 1.6464789617301294,
+     "diag_rmse_after_frame_45_mm": 1.612970581792812
+    }
+   ],
+   "C0": [
+    {
+     "rmse_mm": 1.8547809949569367,
+     "p95_mm": 2.8498046190173834,
+     "rot_deg": 0.4617438157163133,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9962671670266365,
+     "diag_rmse_best_scale_mm": 1.7530233553889871,
+     "diag_rmse_after_frame_45_mm": 1.73899747678624
+    },
+    {
+     "rmse_mm": 1.8505330772536897,
+     "p95_mm": 2.8724247590759124,
+     "rot_deg": 0.46110290351887956,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9961982583516581,
+     "diag_rmse_best_scale_mm": 1.7445969594737498,
+     "diag_rmse_after_frame_45_mm": 1.7392898367244543
+    },
+    {
+     "rmse_mm": 1.863589206242629,
+     "p95_mm": 2.899382926927871,
+     "rot_deg": 0.4609256790133979,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.996161073666213,
+     "diag_rmse_best_scale_mm": 1.7563016691710098,
+     "diag_rmse_after_frame_45_mm": 1.7564794179000127
+    },
+    {
+     "rmse_mm": 1.8663607209127488,
+     "p95_mm": 2.8990083993641353,
+     "rot_deg": 0.4674437322748976,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9961958282822562,
+     "diag_rmse_best_scale_mm": 1.7612382499635575,
+     "diag_rmse_after_frame_45_mm": 1.755217474290189
+    },
+    {
+     "rmse_mm": 1.8444895160102566,
+     "p95_mm": 2.8818127641514906,
+     "rot_deg": 0.46567949267348935,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9962189710201503,
+     "diag_rmse_best_scale_mm": 1.7393796297381512,
+     "diag_rmse_after_frame_45_mm": 1.7238618431306403
+    }
+   ]
+  },
+  "seq03": {
+   "DROID": [
+    {
+     "rmse_mm": 1.2846664330808557,
+     "p95_mm": 2.2332467129404563,
+     "rot_deg": 0.5278958785354467,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9937179435901246,
+     "diag_rmse_best_scale_mm": 1.018464928086093,
+     "diag_rmse_after_frame_45_mm": 1.0691403387658907
+    },
+    {
+     "rmse_mm": 1.2965812673348012,
+     "p95_mm": 2.246798758284468,
+     "rot_deg": 0.5275096136186864,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9935836664570745,
+     "diag_rmse_best_scale_mm": 1.0204722343994683,
+     "diag_rmse_after_frame_45_mm": 1.0817615426134497
+    },
+    {
+     "rmse_mm": 1.3043585097617614,
+     "p95_mm": 2.263842560838777,
+     "rot_deg": 0.5274600578794263,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9934922898184876,
+     "diag_rmse_best_scale_mm": 1.0213319860637466,
+     "diag_rmse_after_frame_45_mm": 1.0887862484599493
+    }
+   ],
+   "B3": [
+    {
+     "rmse_mm": 1.1258211470204798,
+     "p95_mm": 2.0875925851209853,
+     "rot_deg": 0.4983437294943311,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9956719350750183,
+     "diag_rmse_best_scale_mm": 0.9887364460954842,
+     "diag_rmse_after_frame_45_mm": 0.8991211689875929
+    },
+    {
+     "rmse_mm": 1.1278843487780177,
+     "p95_mm": 2.1131268132466783,
+     "rot_deg": 0.4977684775793179,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9956008958526453,
+     "diag_rmse_best_scale_mm": 0.9862114034228256,
+     "diag_rmse_after_frame_45_mm": 0.8999585559536089
+    }
+   ],
+   "C0": [
+    {
+     "rmse_mm": 1.5039038442238852,
+     "p95_mm": 2.297657301082438,
+     "rot_deg": 0.4888819543946231,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9915433913139987,
+     "diag_rmse_best_scale_mm": 1.0704420023176213,
+     "diag_rmse_after_frame_45_mm": 1.3999025247825072
+    },
+    {
+     "rmse_mm": 1.5321974562985932,
+     "p95_mm": 2.3373868337006805,
+     "rot_deg": 0.48901032748883394,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9912533292563782,
+     "diag_rmse_best_scale_mm": 1.0738658439214168,
+     "diag_rmse_after_frame_45_mm": 1.4349502365387505
+    },
+    {
+     "rmse_mm": 1.5354769394409935,
+     "p95_mm": 2.3371574879635126,
+     "rot_deg": 0.48828747182491994,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9912389662844557,
+     "diag_rmse_best_scale_mm": 1.0767023557836932,
+     "diag_rmse_after_frame_45_mm": 1.4358154267407215
+    },
+    {
+     "rmse_mm": 1.529232915825827,
+     "p95_mm": 2.3535591130995024,
+     "rot_deg": 0.4886325991154946,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9912596615961592,
+     "diag_rmse_best_scale_mm": 1.0704464682882309,
+     "diag_rmse_after_frame_45_mm": 1.4320355650015977
+    },
+    {
+     "rmse_mm": 1.5738975978662653,
+     "p95_mm": 2.3492367900337823,
+     "rot_deg": 0.4897701051933269,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9910954306780719,
+     "diag_rmse_best_scale_mm": 1.1130186491929284,
+     "diag_rmse_after_frame_45_mm": 1.4853808717009158
+    }
+   ]
+  },
+  "seq06": {
+   "DROID": [
+    {
+     "rmse_mm": 1.4751508713049908,
+     "p95_mm": 2.3003501967485875,
+     "rot_deg": 0.20917158548476245,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.991682444308119,
+     "diag_rmse_best_scale_mm": 1.027887447368057,
+     "diag_rmse_after_frame_45_mm": 1.4938099908453786
+    },
+    {
+     "rmse_mm": 1.4704381366622714,
+     "p95_mm": 2.2959782090960488,
+     "rot_deg": 0.20859077274918056,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9917266365427129,
+     "diag_rmse_best_scale_mm": 1.026953787021115,
+     "diag_rmse_after_frame_45_mm": 1.4902475406513476
+    },
+    {
+     "rmse_mm": 1.4702352355019868,
+     "p95_mm": 2.292546796389373,
+     "rot_deg": 0.2091955013976657,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.991736320046307,
+     "diag_rmse_best_scale_mm": 1.0279349563321787,
+     "diag_rmse_after_frame_45_mm": 1.4877148669134217
+    }
+   ],
+   "B3": [
+    {
+     "rmse_mm": 1.4090656840282503,
+     "p95_mm": 2.266025735609684,
+     "rot_deg": 0.3135351320115067,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9922737314549915,
+     "diag_rmse_best_scale_mm": 1.010252729789952,
+     "diag_rmse_after_frame_45_mm": 1.4356350396963897
+    },
+    {
+     "rmse_mm": 1.4149984147033068,
+     "p95_mm": 2.2676759481865116,
+     "rot_deg": 0.3152182964255536,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9922519676943549,
+     "diag_rmse_best_scale_mm": 1.0158148179059234,
+     "diag_rmse_after_frame_45_mm": 1.4422165638210138
+    }
+   ],
+   "C0": [
+    {
+     "rmse_mm": 1.8530334274857203,
+     "p95_mm": 2.8799095183992582,
+     "rot_deg": 0.37710482617630536,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9909245484738883,
+     "diag_rmse_best_scale_mm": 1.4487743594730125,
+     "diag_rmse_after_frame_45_mm": 1.900441886194547
+    },
+    {
+     "rmse_mm": 1.8443762524848752,
+     "p95_mm": 2.889923622462352,
+     "rot_deg": 0.37349917913725034,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9909693795110002,
+     "diag_rmse_best_scale_mm": 1.442293540601917,
+     "diag_rmse_after_frame_45_mm": 1.8841867679228266
+    },
+    {
+     "rmse_mm": 1.8590357805146025,
+     "p95_mm": 2.9145698334555674,
+     "rot_deg": 0.3847731957729048,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9911460933581544,
+     "diag_rmse_best_scale_mm": 1.4785722168319788,
+     "diag_rmse_after_frame_45_mm": 1.9002376559771441
+    },
+    {
+     "rmse_mm": 1.856088678618975,
+     "p95_mm": 2.908690566627111,
+     "rot_deg": 0.3783250540365089,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9909364790638016,
+     "diag_rmse_best_scale_mm": 1.4538981590664986,
+     "diag_rmse_after_frame_45_mm": 1.903282830225791
+    },
+    {
+     "rmse_mm": 1.865517592253652,
+     "p95_mm": 2.876722760498392,
+     "rot_deg": 0.3678418770756684,
+     "native_poses": 601,
+     "requested_poses": 601,
+     "filled_by_scorer": 0,
+     "diag_scale": 0.9908134426489904,
+     "diag_rmse_best_scale_mm": 1.4533349134573246,
+     "diag_rmse_after_frame_45_mm": 1.9107195930419918
+    }
+   ]
+  }
+ },
+ "diag_common_error_DROID_B3": {
+  "seq01": {
+   "rigid": {
+    "common_mm": 1.7643427751169114,
+    "own_first_mm": 0.4430180670506988,
+    "own_second_mm": -0.11103196955867006,
+    "between_the_two_mm": 0.42887866520644247
+   },
+   "best_scale_each": {
+    "common_mm": 1.6646909325131436,
+    "own_first_mm": 0.486912640663549,
+    "own_second_mm": -0.24556654774531986,
+    "between_the_two_mm": 0.42045331520443024
+   }
+  },
+  "seq03": {
+   "rigid": {
+    "common_mm": 1.1810856187738312,
+    "own_first_mm": 0.5053757071826117,
+    "own_second_mm": -0.3570573956604949,
+    "between_the_two_mm": 0.35765153657501564
+   },
+   "best_scale_each": {
+    "common_mm": 0.9867603602286775,
+    "own_first_mm": 0.2521404394831998,
+    "own_second_mm": 0.0624800073535436,
+    "between_the_two_mm": 0.25976634220329564
+   }
+  },
+  "seq06": {
+   "rigid": {
+    "common_mm": 1.4190749057429162,
+    "own_first_mm": 0.4028604038654164,
+    "own_second_mm": -0.16824828737097364,
+    "between_the_two_mm": 0.3660451048700692
+   },
+   "best_scale_each": {
+    "common_mm": 0.9876609017496532,
+    "own_first_mm": 0.2847429500652863,
+    "own_second_mm": 0.21245357423002262,
+    "between_the_two_mm": 0.3552676016962338
+   }
+  }
+ },
+ "verdicts": {
+  "E2a": {
+   "seq01": false,
+   "seq03": false,
+   "seq06": false
+  },
+  "E2b": {
+   "seq01": {
+    "verdict": "no difference",
+    "gain_mm": -0.059180398492416186
+   },
+   "seq03": {
+    "verdict": "worse",
+    "gain_mm": -0.16972851943555245
+   },
+   "seq06": {
+    "verdict": "no difference",
+    "gain_mm": -0.05840608729649288
+   }
+  },
+  "E2c": "not better"
+ }
+}
