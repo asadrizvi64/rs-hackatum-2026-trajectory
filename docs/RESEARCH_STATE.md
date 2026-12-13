@@ -53,7 +53,8 @@ On seq01 and seq03 the reference repeats its first pose, moves in uneven steps a
 | 1.0 s | 1.93 | -0.52 to 4.77 | 1.27 | not decided |
 
 - **These fast errors are a small part of the score:** about 0.14 to 0.25 mm2 of 1.1 to 2.7 mm2. They must not be extended to the whole trajectory.
-- **Slow errors:** only the reviewer's revisit test speaks. It registers stereo frames directly that see the same place at least 100 frames apart: reference share 0.96 to 1.01 (±0.05). It uses the same images and calibration as B2, so it is not independent of a camera error.
+- **Slow errors, second opinion from another recording (T4, M):** each recording was located in a map made only from another recording. Share of the slow difference (below 0.5 Hz, frames 45 and later, scale removed) that belongs to the reference: seq01 1.04 ± 0.05, seq03 0.95 ± 0.02, seq06 0.99 ± 0.03, four maps each (`results/scene/t4_slow_share.json`). At the pessimistic end (mean minus two sd) our own slow error is 0.31, 0.21 and 0.24 mm, the slow difference is 1.16, 0.65 and 0.87 mm (D). This excludes errors that the second opinion shares with us: the same images and the same camera calibration. T2 limits a constant calibration error to about 11% of the squared error after frame 45 on seq01 and to almost nothing on seq03 and seq06.
+- **Slow errors, revisits inside a recording:** the reviewer's test agrees. It registers stereo frames directly that see the same place at least 100 frames apart: reference share 0.96 to 1.01 (±0.05). It uses the same images and calibration as B2, so it is not independent of a camera error.
 - **Recording-dependent scale: ours (M).** All three recordings show the same rigid scene. Our reconstructions give it sizes that differ by up to 0.42%: seq03/seq01 0.9983, seq06/seq01 1.0023, seq06/seq03 1.0042, uncertainty about 0.1% over several settings (`results/scene/scale.json`). After scaling each recording to its reference (frames 45 and later) the sizes agree within 0.1%. So the reference keeps one scale and we do not.
 - **The common part of the scale** (about 0.6% too large on average) is still not attributed. It can be our baseline or the reference.
 
@@ -61,7 +62,7 @@ On seq01 and seq03 the reference repeats its first pose, moves in uneven steps a
 
 **Subpixel refinement (T3, done).** 1.747 and 1.127 mm on seq01 and seq03: no change beyond the spread between start poses.
 
-**What can still be gained (D, mean of three recordings).** B2 1.434 mm. With the scene scale 1.223 mm. With a perfect scale 1.216 mm. With a start-up as good as the rest 1.03 mm, but that part is a fault of the reference. The rest is the slow error, whose owner is the open question.
+**What can still be gained (D, mean of three recordings).** B2 1.434 mm. With the scene scale 1.223 mm. With a perfect scale 1.216 mm. With a start-up as good as the rest 1.03 mm, but that part is a fault of the reference. The rest is mostly slow error, and T4 assigns it to the reference. If T4 is right, 1.65, 0.99 and 1.01 mm are close to what a perfect tracker would score on these three recordings, and a lower score would no longer mean better tracking (D, conditional).
 
 **Corrections (2026-12-12)**
 
@@ -71,7 +72,14 @@ On seq01 and seq03 the reference repeats its first pose, moves in uneven steps a
 - The same end point from every start shows one stable solution. It does not show that the solution is right.
 - The gyroscope test fixed rotations hard and ignored the accelerometer. It does not rule out a joint visual-inertial solution.
 
-## Decision on 2026-12-13: PIVOT
+## Decision on 2026-12-13, after T4: STOP and ESCALATE
+
+- **STOP** work on the trajectory shape. Its remaining difference to the reference is 0.95 to 1.04 parts reference error, above the limit of 0.8 set before the test.
+- **ESCALATE** the accuracy of the reference. The development data cannot settle it: every test so far uses the same cameras. Needed: how the reference was measured, its accuracy and scale, why it jumps in the first 1.5 s, or one recording with an independent measurement.
+- **What stays:** the scale through the shared scene (T5), clean runtimes (T6), then one frozen test on the fresh recordings.
+- **Would reverse it:** an independent measurement that contradicts the images, or a camera error that changes during a recording.
+
+## Earlier decision on 2026-12-13: PIVOT
 
 From improving single recordings to using the scene that all recordings share.
 

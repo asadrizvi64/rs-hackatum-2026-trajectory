@@ -35,3 +35,16 @@ Acceptance limits were written before the results.
 - **Synthetic check:** passed, 0.25 px becomes 0.03 to 0.08 px with known shifts, mean error below 0.015 px.
 - **Cost:** about 10 min alignment and 12 min backend per recording.
 - **Status:** seq01 1.767 to 1.747 mm. Only 12% of the observations were changed. The trajectory moved by 0.077 mm, as much as from another start (0.066 mm), and agrees no better with the accelerometer. seq03 1.126 to 1.127 mm, moved by 0.050 mm (another start: 0.048 mm). **Done, rejected by its rule:** a mean gain above 0.05 mm would now need 0.13 mm on seq06, so seq06 was not run. The test covers this implementation only, which changes 12 to 13% of the observations.
+
+## T4. MAP-LOC: who owns the slow error? (diagnostic, uses the reference)
+
+- **Problem:** with scale removed, 75 to 83% of the squared error after frame 45 is slower than 0.5 Hz, and the inertial sensors cannot judge it.
+- **Hypothesis:** the slow error belongs mostly to the reference.
+- **For:** revisits inside a recording; a fitted calibration does not remove it. **Against:** the recording-dependent scale turned out to be ours.
+- **Test:** all recordings show the same rigid scene. Locate each recording in a map made only from another recording. This gives a trajectory that does not use the recording's own 3D points. Two maps per recording, each built once from image poses and once from reference poses. Scale removed, frames 45 and later.
+- **Measure:** share of the slow image-reference difference that belongs to the reference, as in `results/diag_attribution_heldout.json`.
+- **Decision limits:** share above 0.8 on all three recordings: our shape is not the limit, accuracy work stops and the reference question goes to the organisers. Below 0.5 on any recording: our slow error can be reduced, and a joint adjustment of several recordings is tested next. In between: not decided.
+- **Weakness:** a camera error that is the same in all recordings counts as a reference error. T2 limits its size.
+- **Cost:** about 30 min on the laptop, no new reconstruction.
+- **Status:** done on 2026-12-13, commit 4eddd8f. Slow share (below 0.5 Hz) that belongs to the reference, mean of four maps ± delete-one-segment sd: seq01 1.04 ± 0.05, seq03 0.95 ± 0.02, seq06 0.99 ± 0.03. Lowest single map 0.88. **Hypothesis accepted by its limit (above 0.8 on all three).** The start does not matter (at most 0.003 mm), and maps made from reference poses say the same as maps made from image poses. Synthetic test: 0.9 when the reference is wrong, about 0 when the images are wrong, 0.4 when both are.
+- **Not excluded:** a camera error shared by all recordings, and errors of the keypoints themselves, because the second opinion uses the same images and calibration.
