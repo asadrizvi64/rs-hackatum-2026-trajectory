@@ -4,6 +4,7 @@ Rules: docs/E3_SEQ10.md, written before DROID-SLAM was run on seq10.
 
     python vggt_bench/method_disagreement.py --rec data/seq10 --db database.db --b3 B3.txt --c0 C0.txt --droid run1.txt run2.txt run3.txt --out results/seq10/compare
 
+Without --reference-free it needs the reference of the recording. With it, parts 3 and 4 are left out (docs/E4_SEQ19.md).
 Nothing here changes a trajectory or a headline score. Everything that opens the reference is a diagnostic.
 """
 import argparse
@@ -96,6 +97,7 @@ def main():
     for k in ("rec", "db", "b3", "c0", "out"):
         ap.add_argument(f"--{k}", type=Path, required=True)
     ap.add_argument("--droid", type=Path, nargs="+", required=True)
+    ap.add_argument("--reference-free", action="store_true", help="recordings without a reference: distances and disagreement only")
     a = ap.parse_args()
     ref = a.rec / "trajectory.txt"
     P = dict(B3=a.b3, C0=a.c0, **{f"DROID_{k + 1}": p for k, p in enumerate(a.droid)})
@@ -129,6 +131,12 @@ def main():
     out["recording_statistics"] = {k: dict(median=float(np.median(v)), minimum=float(v.min()), at=int(v.argmin())) for k, v in dict(sharpness=sharp, keypoints=kp, stereo_matches=st).items()}
     out["recording_statistics"]["speed_m_s"] = dict(median=float(np.median(speed)), maximum=float(speed.max()))
 
+    if not a.reference_free:
+        with_reference(out, ref, P, T, D)
+    write(a.out, out, n, far, local, flag, sharp, kp, st, speed, rate)
+
+
+def with_reference(out, ref, P, T, D):
     # 3. DIAGNOSTIC WITH THE REFERENCE: single-frame jumps that neither method sees
     G = path(ref)
     move = {k: np.diff(to(G, T[k])[:, :3, 3], axis=0) * 1000 for k in T}
@@ -155,9 +163,11 @@ def main():
         cut[k] = float(1000 * np.sqrt(((to(G2, T[k])[:, :3, 3] - G2[:, :3, 3]) ** 2).sum(1).mean()))
     out["diag_rmse_without_the_confirmed_jumps_mm"] = cut
 
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.with_suffix(".json").write_text(json.dumps(out, indent=1) + "\n")
-    with open(a.out.with_suffix(".csv"), "w", newline="\n") as f:
+
+def write(dst, out, n, far, local, flag, sharp, kp, st, speed, rate):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.with_suffix(".json").write_text(json.dumps(out, indent=1) + "\n")
+    with open(dst.with_suffix(".csv"), "w", newline="\n") as f:
         f.write("frame,far_mm,local_mm,flagged,sharpness,keypoints,stereo_matches,speed_m_s,turn_deg_s\n")
         for k in range(n):
             f.write(f"{k},{far[k]:.3f},{local[k]:.3f},{int(flag[k])},{sharp[k]:.1f},{int(kp[k])},{int(st[k])},{speed[k]:.4f},{rate[k]:.2f}\n")

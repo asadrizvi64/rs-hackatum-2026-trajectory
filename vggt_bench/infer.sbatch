@@ -14,7 +14,7 @@
 #   sbatch code/vggt_bench/infer.sbatch seq01 128 2      (recording, window in stereo pairs, passes)
 set -eo pipefail
 SEQ=$1; W=${2:-128}; PASSES=${3:-1}
-WS=/data/horse/ws/syas272h-vggt
+WS=${WS:?set WS to the workspace folder}
 module purge
 module load release/24.04 GCCcore/12.3.0 Python/3.11.3
 source "$WS/venv/bin/activate"

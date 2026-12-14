@@ -9,6 +9,7 @@ estimate the full 6DOF camera pose for every frame, using vision only.
 - **Final test, rules fixed beforehand, seven recordings:** 1.0–1.9 mm position RMSE on six of them, **7.9 mm on the fastest one** (seq10). Every frame has a pose.
 - **Better than our first pipeline (v1)** on all seven, by 0.31 mm on average over the five recordings that were new to all methods.
 - **The 1 mm goal is not reached** on any recording. The best result is 1.03 mm.
+- **Recordings without a reference (seq11–20):** B3 gives a path for every frame of all ten. How accurate they are is unknown. One (seq19) has a warning.
 - All numbers are differences to the reference path of the dataset. Its own accuracy is unknown, and it has visible faults (see below).
 
 ## Why millimetres
@@ -77,7 +78,7 @@ This simulation was made during the hackathon with the v3 poses of seq02 and was
 ![Radar stitching simulation](docs/img/radar_stitching.png)
 
 - **The radar only feels error along its line of sight.** A range error dr shifts the echo phase by 4π·dr/λ.
-  The v3 error was 1.26 mm in 3D in that run but only **0.65 mm along the line of sight**, under λ/4 = 0.99 mm.
+  In that run v3 differed from the reference by 1.26 mm in 3D and by **0.65 mm along the line of sight**. λ/4 is 0.99 mm.
 - **Focus falls steadily as pose error grows.** With v3 poses the image keeps 74% of perfect focus, and the
   objects are visible but smeared. With 5 mm of smooth (VIO-like) error the focus is 57%, and the objects are gone.
 - **λ/4 is where the image falls apart, not where it becomes perfect** (about 58% focus on this curve).
@@ -89,7 +90,7 @@ This simulation was made during the hackathon with the v3 poses of seq02 and was
 
 ![Trajectory replay](docs/img/replay_seq02.gif)
 
-The error stays under 1 mm for the first 9 s, then jumps to about 2.7 mm at 9.3 s. That one event drives most of the RMSE.
+In this run of v3 the difference to the reference is small for the first 9 s and then jumps to about 2.7 mm at 9.3 s. That one event drives most of the RMSE.
 
 ```bash
 python sims/radar_stitching_sim.py --gt data/seq02/trajectory.txt --v1 work/seq02/v1.txt --v3 work/seq02/v3.txt --out sims/out

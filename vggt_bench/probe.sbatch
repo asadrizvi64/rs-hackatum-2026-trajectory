@@ -13,7 +13,7 @@
 # Queue item 1: VGGT API probe on random images. No recording is read.
 # Submit from the workspace folder: sbatch code/vggt_bench/probe.sbatch
 set -eo pipefail
-WS=/data/horse/ws/syas272h-vggt
+WS=${WS:?set WS to the workspace folder}
 module purge
 module load release/24.04 GCCcore/12.3.0 Python/3.11.3
 source "$WS/venv/bin/activate"
