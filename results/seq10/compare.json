@@ -1,0 +1,318 @@
+{
+ "recording": "seq10",
+ "frames": 601,
+ "distance_mm": {
+  "C0_B3": 3.7585689103743527,
+  "DROID_B3": [
+   1.3552817006993108,
+   1.3502198635744866,
+   1.331366372269231
+  ],
+  "DROID_C0": [
+   3.9977080663444564,
+   3.989946559049325,
+   3.987065290956686
+  ],
+  "DROID_run1_others": [
+   0.071401162876679,
+   0.09062307926409392
+  ]
+ },
+ "rotation_distance_deg": {
+  "C0_B3": 0.3370135935859213,
+  "DROID_B3": [
+   0.14182175252673795,
+   0.13714171262238778,
+   0.13691796498998218
+  ]
+ },
+ "scale_to_B3": {
+  "C0": 0.9989438418851503,
+  "DROID_1": 0.9981133524967828,
+  "DROID_2": 0.99810134993541,
+  "DROID_3": 0.9982222300379668
+ },
+ "disagreement": {
+  "local_median_mm": 0.5816686570047701,
+  "local_limit_mm": 1.2117944881471197,
+  "local_max_mm": 5.745808413797019,
+  "local_max_frame": 445,
+  "blocks": [
+   [
+    7,
+    14
+   ],
+   [
+    20,
+    20
+   ],
+   [
+    27,
+    27
+   ],
+   [
+    38,
+    38
+   ],
+   [
+    43,
+    43
+   ],
+   [
+    107,
+    107
+   ],
+   [
+    116,
+    116
+   ],
+   [
+    136,
+    141
+   ],
+   [
+    145,
+    148
+   ],
+   [
+    153,
+    154
+   ],
+   [
+    176,
+    176
+   ],
+   [
+    183,
+    186
+   ],
+   [
+    197,
+    198
+   ],
+   [
+    330,
+    330
+   ],
+   [
+    349,
+    354
+   ],
+   [
+    363,
+    364
+   ],
+   [
+    368,
+    368
+   ],
+   [
+    380,
+    382
+   ],
+   [
+    389,
+    392
+   ],
+   [
+    402,
+    405
+   ],
+   [
+    438,
+    450
+   ],
+   [
+    455,
+    456
+   ],
+   [
+    468,
+    468
+   ],
+   [
+    475,
+    476
+   ],
+   [
+    480,
+    480
+   ],
+   [
+    489,
+    489
+   ]
+  ],
+  "far_median_mm": 1.1617001009803636,
+  "far_max_mm": 3.501456910260688,
+  "far_max_frame": 443,
+  "tests": {
+   "sharpness": {
+    "median_rank": 0.6666666666666666,
+    "mean_rank": 0.5630054644808743,
+    "p": 0.8618881118881119
+   },
+   "keypoints": {
+    "median_rank": 0.665,
+    "mean_rank": 0.6147814207650273,
+    "p": 0.9562937062937062
+   },
+   "stereo_matches": {
+    "median_rank": 0.7133333333333334,
+    "mean_rank": 0.6034426229508196,
+    "p": 0.9195804195804196
+   },
+   "slowness": {
+    "median_rank": 0.38666666666666666,
+    "mean_rank": 0.44549180327868854,
+    "p": 0.32342657342657344
+   },
+   "slow_turning": {
+    "median_rank": 0.25166666666666665,
+    "mean_rank": 0.34073770491803274,
+    "p": 0.0017482517482517483
+   }
+  }
+ },
+ "recording_statistics": {
+  "sharpness": {
+   "median": 91.78566993825955,
+   "minimum": 35.15772500577498,
+   "at": 434
+  },
+  "keypoints": {
+   "median": 2126.0,
+   "minimum": 909.0,
+   "at": 435
+  },
+  "stereo_matches": {
+   "median": 159.0,
+   "minimum": 45.0,
+   "at": 600
+  },
+  "speed_m_s": {
+   "median": 0.2095400613247988,
+   "maximum": 0.4731439545212436
+  }
+ },
+ "reference_jumps": {
+  "confirmed": [
+   {
+    "step": 185,
+    "to_frame": 186,
+    "against_B3_mm": 6.165679759547702,
+    "against_DROID_mm": 7.403081595628938,
+    "between_methods_mm": 1.36664490560818
+   },
+   {
+    "step": 187,
+    "to_frame": 188,
+    "against_B3_mm": 9.690064823344295,
+    "against_DROID_mm": 9.674393833958275,
+    "between_methods_mm": 0.2301043176279556
+   },
+   {
+    "step": 448,
+    "to_frame": 449,
+    "against_B3_mm": 11.39832936357815,
+    "against_DROID_mm": 11.971180059349866,
+    "between_methods_mm": 0.7676593502529251
+   }
+  ],
+  "large_against_one_method_only": [
+   {
+    "step": 143,
+    "against_B3_mm": 5.044496285779095,
+    "against_DROID_mm": 5.039573448612868,
+    "between_methods_mm": 1.8096033324824268
+   },
+   {
+    "step": 447,
+    "against_B3_mm": 5.224173519347485,
+    "against_DROID_mm": 6.771056988813027,
+    "between_methods_mm": 1.7569969081766983
+   },
+   {
+    "step": 458,
+    "against_B3_mm": 5.002316024289321,
+    "against_DROID_mm": 4.522114531713105,
+    "between_methods_mm": 0.4959556600085429
+   }
+  ],
+  "median_step_difference_mm": {
+   "B3": 0.6569367219316482,
+   "DROID": 0.666780413192116,
+   "between_methods": 0.4262792693385149
+  }
+ },
+ "scores": {
+  "B3": {
+   "rmse_mm": 7.90477195495444,
+   "p95_mm": 12.826262078137564,
+   "rot_deg": 2.1700210290689794,
+   "native_poses": 601,
+   "requested_poses": 601,
+   "filled_by_scorer": 0,
+   "diag_scale": 0.998993475167768,
+   "diag_rmse_best_scale_mm": 7.894975438973634,
+   "diag_rmse_after_frame_45_mm": 8.168606941958329
+  },
+  "C0": {
+   "rmse_mm": 8.128293585569432,
+   "p95_mm": 12.410835696125405,
+   "rot_deg": 1.9383415089862002,
+   "native_poses": 601,
+   "requested_poses": 601,
+   "filled_by_scorer": 0,
+   "diag_scale": 0.9979737842728323,
+   "diag_rmse_best_scale_mm": 8.089538423945346,
+   "diag_rmse_after_frame_45_mm": 8.439583626324806
+  },
+  "DROID_1": {
+   "rmse_mm": 8.181230759388347,
+   "p95_mm": 13.398212471856743,
+   "rot_deg": 2.276064585641703,
+   "native_poses": 601,
+   "requested_poses": 601,
+   "filled_by_scorer": 0,
+   "diag_scale": 0.9971021030107222,
+   "diag_rmse_best_scale_mm": 8.102139041663175,
+   "diag_rmse_after_frame_45_mm": 8.455982579038379
+  },
+  "DROID_2": {
+   "rmse_mm": 8.177162439349614,
+   "p95_mm": 13.394441162332043,
+   "rot_deg": 2.2694808868609915,
+   "native_poses": 601,
+   "requested_poses": 601,
+   "filled_by_scorer": 0,
+   "diag_scale": 0.9970902972317649,
+   "diag_rmse_best_scale_mm": 8.097379803069574,
+   "diag_rmse_after_frame_45_mm": 8.453290842122215
+  },
+  "DROID_3": {
+   "rmse_mm": 8.16638466174458,
+   "p95_mm": 13.364328337722634,
+   "rot_deg": 2.2707347192311595,
+   "native_poses": 601,
+   "requested_poses": 601,
+   "filled_by_scorer": 0,
+   "diag_scale": 0.997211341857733,
+   "diag_rmse_best_scale_mm": 8.093051612604924,
+   "diag_rmse_after_frame_45_mm": 8.445322145466587
+  }
+ },
+ "common_error_mm": {
+  "common_mm": 7.98689932446004,
+  "own_first_mm": 1.772561964869433,
+  "own_second_mm": -1.1424277479236973,
+  "between_the_two_mm": 1.3552987715171063
+ },
+ "diag_rmse_without_the_confirmed_jumps_mm": {
+  "B3": 9.647091556289302,
+  "C0": 9.963696800362108,
+  "DROID_1": 9.895198464111001,
+  "DROID_2": 9.890584233985496,
+  "DROID_3": 9.880481446624112
+ }
+}

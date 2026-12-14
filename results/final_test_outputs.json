@@ -1,0 +1,82 @@
+{
+  "frozen_commit": "66166b1b765400e6309e212dbd2f0f6ea38277f2",
+  "sha256": {
+    "seq02": {
+      "C0.txt": "f180f18b05059b3af59f4b24b5f5ab66ce66ab1d3f0e550c552a336d6ad47153",
+      "C1.txt": "70d079f55b8510085556cb06ca5af8ab9d9f1de1d0dd6f99cc646ec9451404c0",
+      "B3_start.txt": "ed8c98f06ddabaa4940c4379f0affb9151300214e416357ce4f55738bc78d055",
+      "B3.txt": "10d91f70765eece5bc75d8df13f6d419d048fe58613dfbbe5ff0350a38065f62",
+      "B3_plain.txt": "39b5eadff259f068369f5c3fa5f8959c334968072ed90ee3b437846e174192f4",
+      "B3_scene.txt": "d5e3a07e511bb7c8255d42b97ca826626530fa7dafc58faed7df2d8ef1fd90eb",
+      "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "b3/registration_mask.csv": "981c5228e57b66fa71c23af9b6b29bbde80e67fe176489ef6ee8838be0c2adec",
+      "final_report.json": "a2c41abb460bd128f57c47acdb6c4c2ad89c0a9471e24b225c1fe6bbcbeb5c0b"
+    },
+    "seq04": {
+      "C0.txt": "7f55726fea6f451a590fa24b32119b9b01debea9e92bb3bb0c3cb4999e1dadc3",
+      "C1.txt": "4fe04b71c73632ca563a4ce57e6e0c47bb75d00a574eca37bff17b8b80cce4cc",
+      "B3_start.txt": "a26972fdfb3a117ef2f75e01f7756a7362dd99d8c63da8724b790e2f6181809b",
+      "B3.txt": "52a7d639852fd9930719e45a592e37a44bdb3344eaa5d7e7cf4ee240f4ba433b",
+      "B3_plain.txt": "049a15d86a865c1c35f89a353122ac49e08a6be99fafec18ba6b085eb288119e",
+      "B3_scene.txt": "83a8208805556e192d7cd287265dc98ac0b6cd92cf47a6c7703fcdca449b0717",
+      "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "b3/registration_mask.csv": "9844c50f3dac4d56dea3650b8b9a73f8a9128166215afdc4e52f573bd19ffe07",
+      "final_report.json": "cd2e77fcf74c96c47984f1e87b7cc18ab3db9e26fd694b8b042804021e603f1e"
+    },
+    "seq05": {
+      "C0.txt": "b86f07955507d9cfe242cb15fd9278eb838b11943cef905275adcc5166701c00",
+      "C1.txt": "892de9773170d70c4ac25319383e73af5bf7c9893ea0b2774e18b7bb50c87e47",
+      "B3_start.txt": "bb5a9235fc601666ee5c9b059f19bb547c5cc0ac526471125c074b503a3bb32d",
+      "B3.txt": "9895f83ec0181e0f55da92f4d4969c2dffeec2d4583a031fc4b8f581b41017c1",
+      "B3_plain.txt": "2c943cb5e84ee67f8b83ad1d80fad9d2d85a9d6cddb4f84d8c7c60da3f3dd16f",
+      "B3_scene.txt": "a06d297aa85c9741fad05392fde491b9609b4cf6e4343fd4ce928c5fcc3a1158",
+      "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "b3/registration_mask.csv": "811d8727c8689cb19cd5fb6119ece5949ce0c571e8a245ffcad001f658767bf2",
+      "final_report.json": "04b33b34c958a2f65caae8aea777bfe71d758d6c722e268cdbe1b504979bedf0"
+    },
+    "seq07": {
+      "C0.txt": "fe9faf4fbd0cee126199b9536584e693c7b9fbec455718e780ca8a3aa2c95022",
+      "C1.txt": "d2dd4f6e45308086da6c139abf33f1a730478e35291d06f22692a4b280fa1f43",
+      "B3_start.txt": "bda085b43b2d851245ee4bf15e338d0b68face3da09f2614ecb8bc7e31d5e4c4",
+      "B3.txt": "bfa0565befb406c17c63cdccbc033c0777271dbbc851b51f515f263486806d19",
+      "B3_plain.txt": "3709a4e6f30b4c6d6f9dc2a9200e398be0e1500734deaf9742c454bb4d494f00",
+      "B3_scene.txt": "eed48b5a87eca0fdd44d2e3d4104ed3036d26cfcb00bc84d8296748e20d5abaf",
+      "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "b3/registration_mask.csv": "f82d272e3459b6d0c0515a1ca8f3bff7efb1d1375bf3472025975a919c68f471",
+      "final_report.json": "576e739610684ee7dbf3a1c6dfc201bbc1b28fd359f1544229544c1a2221b4dc"
+    },
+    "seq08": {
+      "C0.txt": "ba0eb5be753d53c12cba23852b24147c6b9cdfc599fde33588ced3ab8bca93e5",
+      "C1.txt": "d828549ef5837d4f85666d031b2ac6baa19f1eab558b1c82fabf77bdf492d2ad",
+      "B3_start.txt": "2d7666347b5ac99f150349f85763962fd539655abe296c415b1d115a5c029b8b",
+      "B3.txt": "4110af9317554c1df9be0793ec203201051d13a889d2de39ea37dbaf188adb71",
+      "B3_plain.txt": "a20db645e9e0fadc05c5ab30860078054d12a0a9403cab09c823886401802364",
+      "B3_scene.txt": "3795ae72e7fa46daba26e32b83f41a2b5cbc07c1cc32700db9bf700116670e24",
+      "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "b3/registration_mask.csv": "5b1601c9121e00faa0067cb6097b552693d0db5d67ced07e3d4ec28f9139625f",
+      "final_report.json": "6a44f50dc1871970c16a4df5ead9f3dcb889489af0d64ff51792ce11591f354c"
+    },
+    "seq09": {
+      "C0.txt": "a222f7d20acd6a72466748e7766b2b7fadb50e4fbada0c9699f288064439594f",
+      "C1.txt": "1866c5492d961a6c40a4fa86ab2b6c4bda9066db384070a0994293ee6fac8913",
+      "B3_start.txt": "aaf96ec1cf1e5822bddb8acaf4dd0154d549bcb67d88901e18fab009bfb4771d",
+      "B3.txt": "8f92980809d0c7819e9a087acc443b16438f95b218cb335881e4a5f45c581f82",
+      "B3_plain.txt": "3410f0bf9580d16502ab3a4ccca695a7d4b3ad4b3a6679f1e39892c0fe265a8f",
+      "B3_scene.txt": "b397bc75af9e76519d8864c2f57f45b3f76eb775dcbf16a92e62aa1138640ce7",
+      "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "b3/registration_mask.csv": "ff9836ae78f9dfe03412e976e14e1a2828b0011cef8139fea19dc70b0635088f",
+      "final_report.json": "e6455268d5280a0bce178535c14e1a5c6bd260a0e84b0ca5d42e20d4d4569e5f"
+    },
+    "seq10": {
+      "C0.txt": "a6c74a2d39787191bc5eea7a8bc7a7ec5122ae64f982811c59dc79da5e2e6997",
+      "C1.txt": "ec8aa2844adda3ce8780a529206cb58ac851625beba1d324836e3d171639d737",
+      "B3_start.txt": "9d237319b89307c6c91e1ec6d685fab61b036844db9193b86ed6f24f557fe0e9",
+      "B3.txt": "98cd0439c1d4b78aec77b23f72e630ddde13f44fe068fb8cfbe2f9bb83eec10b",
+      "B3_plain.txt": "51dcca81d098eff009dd90d63ebdb76aab73534a51e0eb51f35a11bb7903560b",
+      "B3_scene.txt": "e41c4a88028f6a02705768703a5bb0eed71645a1856a9484d518f32b82bc17fd",
+      "interpolated_frames.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "b3/registration_mask.csv": "c9c36bb08770c978450eab173fb0e842b13f8bd67d5c10011d9291f56e748e00",
+      "final_report.json": "00e02d7327d6774d04a39bfbb09d1752dcf3c00e8d591ea82eaa3449a45098d9"
+    }
+  }
+}

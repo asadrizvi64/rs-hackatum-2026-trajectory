@@ -1,0 +1,298 @@
+{
+  "D0 A2": {
+    "se3_rmse_mm": 9.093,
+    "sim3_rmse_mm": 8.975,
+    "rot_rmse_deg": 3.767
+  },
+  "D1 every window on truth, SE(3)": {
+    "se3_rmse_mm": 3.218,
+    "sim3_rmse_mm": 3.159,
+    "rot_rmse_deg": 4.135
+  },
+  "D2 every window on truth, Sim(3)": {
+    "se3_rmse_mm": 2.712,
+    "sim3_rmse_mm": 2.709,
+    "rot_rmse_deg": 4.094
+  },
+  "D3 A2 with true window rotations": {
+    "se3_rmse_mm": 7.928,
+    "sim3_rmse_mm": 7.779,
+    "rot_rmse_deg": 4.613
+  },
+  "D4 A2 with true window positions": {
+    "se3_rmse_mm": 4.56,
+    "sim3_rmse_mm": 4.458,
+    "rot_rmse_deg": 3.182
+  },
+  "share of squared A2 error removed by perfect window placement": 0.875,
+  "windows": [
+    {
+      "window": 0,
+      "focal_px": 235.5,
+      "focal_error_percent": 17.9,
+      "focal_spread_px": 2.25,
+      "baseline_direction_error_deg": 3.92,
+      "left_right_rotation_deg": 0.208,
+      "local_scale": 1.0553,
+      "se3_rmse_mm": 4.11,
+      "sim3_rmse_mm": 2.53,
+      "rot_rmse_deg": 0.357,
+      "tilt_position_vs_rotation_deg": 7.26,
+      "motion_error_xyz_mm_per_10_frames": [
+        1.86,
+        1.89,
+        1.96
+      ],
+      "a2_rotation_error_deg": 4.74,
+      "a2_position_error_mm": 11.01
+    },
+    {
+      "window": 64,
+      "focal_px": 244.6,
+      "focal_error_percent": 22.4,
+      "focal_spread_px": 2.23,
+      "baseline_direction_error_deg": 2.66,
+      "left_right_rotation_deg": 0.167,
+      "local_scale": 1.0531,
+      "se3_rmse_mm": 7.24,
+      "sim3_rmse_mm": 3.23,
+      "rot_rmse_deg": 0.477,
+      "tilt_position_vs_rotation_deg": 3.69,
+      "motion_error_xyz_mm_per_10_frames": [
+        2.27,
+        1.75,
+        2.01
+      ],
+      "a2_rotation_error_deg": 1.26,
+      "a2_position_error_mm": 8.1
+    },
+    {
+      "window": 128,
+      "focal_px": 244.9,
+      "focal_error_percent": 22.6,
+      "focal_spread_px": 1.23,
+      "baseline_direction_error_deg": 4.0,
+      "left_right_rotation_deg": 0.101,
+      "local_scale": 0.9942,
+      "se3_rmse_mm": 3.78,
+      "sim3_rmse_mm": 3.72,
+      "rot_rmse_deg": 0.229,
+      "tilt_position_vs_rotation_deg": 3.77,
+      "motion_error_xyz_mm_per_10_frames": [
+        1.89,
+        1.74,
+        2.26
+      ],
+      "a2_rotation_error_deg": 1.79,
+      "a2_position_error_mm": 6.44
+    },
+    {
+      "window": 192,
+      "focal_px": 241.2,
+      "focal_error_percent": 20.7,
+      "focal_spread_px": 1.46,
+      "baseline_direction_error_deg": 2.72,
+      "left_right_rotation_deg": 0.1,
+      "local_scale": 1.0228,
+      "se3_rmse_mm": 4.11,
+      "sim3_rmse_mm": 2.8,
+      "rot_rmse_deg": 0.186,
+      "tilt_position_vs_rotation_deg": 1.78,
+      "motion_error_xyz_mm_per_10_frames": [
+        1.8,
+        1.61,
+        2.3
+      ],
+      "a2_rotation_error_deg": 3.55,
+      "a2_position_error_mm": 5.63
+    },
+    {
+      "window": 256,
+      "focal_px": 239.2,
+      "focal_error_percent": 19.7,
+      "focal_spread_px": 1.13,
+      "baseline_direction_error_deg": 1.57,
+      "left_right_rotation_deg": 0.186,
+      "local_scale": 0.9874,
+      "se3_rmse_mm": 3.47,
+      "sim3_rmse_mm": 3.18,
+      "rot_rmse_deg": 0.449,
+      "tilt_position_vs_rotation_deg": 1.24,
+      "motion_error_xyz_mm_per_10_frames": [
+        1.78,
+        1.33,
+        2.08
+      ],
+      "a2_rotation_error_deg": 2.55,
+      "a2_position_error_mm": 9.34
+    },
+    {
+      "window": 320,
+      "focal_px": 247.7,
+      "focal_error_percent": 23.9,
+      "focal_spread_px": 0.78,
+      "baseline_direction_error_deg": 1.58,
+      "left_right_rotation_deg": 0.136,
+      "local_scale": 1.0311,
+      "se3_rmse_mm": 3.74,
+      "sim3_rmse_mm": 2.43,
+      "rot_rmse_deg": 0.222,
+      "tilt_position_vs_rotation_deg": 3.35,
+      "motion_error_xyz_mm_per_10_frames": [
+        1.4,
+        1.45,
+        1.89
+      ],
+      "a2_rotation_error_deg": 1.98,
+      "a2_position_error_mm": 5.37
+    },
+    {
+      "window": 384,
+      "focal_px": 239.9,
+      "focal_error_percent": 20.1,
+      "focal_spread_px": 1.41,
+      "baseline_direction_error_deg": 2.46,
+      "left_right_rotation_deg": 0.166,
+      "local_scale": 0.9862,
+      "se3_rmse_mm": 3.87,
+      "sim3_rmse_mm": 3.5,
+      "rot_rmse_deg": 0.354,
+      "tilt_position_vs_rotation_deg": 3.88,
+      "motion_error_xyz_mm_per_10_frames": [
+        2.34,
+        1.26,
+        2.36
+      ],
+      "a2_rotation_error_deg": 0.96,
+      "a2_position_error_mm": 3.94
+    },
+    {
+      "window": 448,
+      "focal_px": 232.0,
+      "focal_error_percent": 16.1,
+      "focal_spread_px": 1.11,
+      "baseline_direction_error_deg": 2.53,
+      "left_right_rotation_deg": 0.171,
+      "local_scale": 0.9985,
+      "se3_rmse_mm": 4.07,
+      "sim3_rmse_mm": 4.06,
+      "rot_rmse_deg": 0.355,
+      "tilt_position_vs_rotation_deg": 3.41,
+      "motion_error_xyz_mm_per_10_frames": [
+        1.96,
+        1.94,
+        2.76
+      ],
+      "a2_rotation_error_deg": 1.48,
+      "a2_position_error_mm": 3.44
+    },
+    {
+      "window": 473,
+      "focal_px": 236.1,
+      "focal_error_percent": 18.1,
+      "focal_spread_px": 1.13,
+      "baseline_direction_error_deg": 2.04,
+      "left_right_rotation_deg": 0.206,
+      "local_scale": 0.9892,
+      "se3_rmse_mm": 4.15,
+      "sim3_rmse_mm": 3.98,
+      "rot_rmse_deg": 0.399,
+      "tilt_position_vs_rotation_deg": 4.13,
+      "motion_error_xyz_mm_per_10_frames": [
+        1.43,
+        2.16,
+        2.65
+      ],
+      "a2_rotation_error_deg": 2.76,
+      "a2_position_error_mm": 2.17
+    }
+  ],
+  "rank correlation with window SE(3) error (9 windows, exploratory)": {
+    "focal_error_percent": -0.25,
+    "focal_spread_px": 0.56,
+    "baseline_direction_error_deg": 0.39,
+    "left_right_rotation_deg": 0.23
+  },
+  "A2 optimisation": {
+    "sigma_position_mm": 1.1553094843988327,
+    "sigma_rotation_deg": 0.9397236370417541,
+    "sigma_baseline_mm": 1.1168612959924569,
+    "overlap_pairs": 9,
+    "converged": true,
+    "evaluations": 14,
+    "graph_edges": [
+      [
+        0,
+        64
+      ],
+      [
+        64,
+        128
+      ],
+      [
+        128,
+        192
+      ],
+      [
+        192,
+        256
+      ],
+      [
+        256,
+        320
+      ],
+      [
+        320,
+        384
+      ],
+      [
+        384,
+        448
+      ],
+      [
+        384,
+        473
+      ],
+      [
+        448,
+        473
+      ]
+    ],
+    "independent_cycles": 1,
+    "huber_cost_before": 5109.0546058305645,
+    "huber_cost_after": 2780.0025846384524,
+    "rotation_change_deg": [
+      0.0,
+      2.794,
+      3.662,
+      3.429,
+      3.739,
+      5.969,
+      7.793,
+      7.931,
+      8.256
+    ],
+    "shift_mm": [
+      0.0,
+      3.21,
+      8.744,
+      9.787,
+      8.055,
+      10.373,
+      8.116,
+      2.236,
+      1.243
+    ],
+    "scale_change_percent": [
+      0.636,
+      -0.496,
+      -1.868,
+      -0.086,
+      -0.798,
+      0.67,
+      0.071,
+      -0.063,
+      -0.563
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "pair": [
+   "seq01",
+   "seq03"
+  ],
+  "matches": 2084,
+  "consistent": 1140,
+  "ratio_ours": 0.9983075088120773,
+  "sd": 0.00016895798457374641,
+  "ratio_after_scaling_to_reference": 0.9978738351200671,
+  "ratio_after_scaling_to_reference_45plus": 1.0008566000542054
+ },
+ {
+  "pair": [
+   "seq01",
+   "seq06"
+  ],
+  "matches": 859,
+  "consistent": 419,
+  "ratio_ours": 1.0023013266875715,
+  "sd": 0.0002453835157651187,
+  "ratio_after_scaling_to_reference": 0.998463202862039,
+  "ratio_after_scaling_to_reference_45plus": 1.000937897485798
+ },
+ {
+  "pair": [
+   "seq03",
+   "seq06"
+  ],
+  "matches": 712,
+  "consistent": 325,
+  "ratio_ours": 1.00414539221237,
+  "sd": 0.0002755268529889123,
+  "ratio_after_scaling_to_reference": 1.0007349350734753,
+  "ratio_after_scaling_to_reference_45plus": 1.0002254659520666
+ }
+]

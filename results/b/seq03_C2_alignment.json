@@ -1,0 +1,50 @@
+{
+  "model": "affine",
+  "observations": 1048716,
+  "share": {
+    "refined": 0.1321,
+    "reference": 0.0374,
+    "border": 0.0515,
+    "flat texture": 0.371,
+    "not converged": 0.107,
+    "moved too far": 0.0837,
+    "low similarity": 0.0238,
+    "forward-backward": 0.1936
+  },
+  "undone_by_two_view_geometry": 1884,
+  "matches_checked": 4712196,
+  "median_two_view_error_before_px": 0.3204,
+  "moved_px_p5_p50_p95": [
+    0.0628,
+    0.3158,
+    0.8493
+  ],
+  "mean_move_xy_left_px": [
+    0.0003,
+    0.0007
+  ],
+  "mean_move_xy_right_px": [
+    -0.0018,
+    -0.0029
+  ],
+  "sd_move_xy_px": [
+    0.3124,
+    0.3103
+  ],
+  "texture_p5_p50_p95": [
+    2.7837,
+    40.3244,
+    216.0936
+  ],
+  "correlation_p5_p50_p95": [
+    0.0067,
+    0.9678,
+    0.9941
+  ],
+  "forward_backward_p5_p50_p95": [
+    0.0193,
+    0.1287,
+    0.7884
+  ],
+  "runtime_s": 1189.9
+}

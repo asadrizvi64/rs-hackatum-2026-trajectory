@@ -1,0 +1,489 @@
+{
+  "size": [
+    {
+      "pair": [
+        "seq01",
+        "seq03"
+      ],
+      "points": 1139,
+      "ratio": 0.99829,
+      "formal_sd": 0.00017
+    },
+    {
+      "pair": [
+        "seq01",
+        "seq06"
+      ],
+      "points": 418,
+      "ratio": 1.00225,
+      "formal_sd": 0.00025
+    },
+    {
+      "pair": [
+        "seq03",
+        "seq06"
+      ],
+      "points": 322,
+      "ratio": 1.00388,
+      "formal_sd": 0.00028
+    }
+  ],
+  "locate": [
+    {
+      "recording": "seq01",
+      "map": "seq03",
+      "map_poses": "image",
+      "matched_points": 1395,
+      "median_observations": 305,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 0.981,
+          "chance_sd": 0.057,
+          "second_vs_image_mm": 0.29,
+          "second_vs_reference_mm": 1.3,
+          "image_vs_reference_mm": 1.292
+        },
+        "below 0.15 Hz": {
+          "reference_share": 0.996,
+          "chance_sd": 0.123,
+          "second_vs_image_mm": 0.097,
+          "second_vs_reference_mm": 0.908,
+          "image_vs_reference_mm": 0.906
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 0.984,
+          "chance_sd": 0.259,
+          "second_vs_image_mm": 0.114,
+          "second_vs_reference_mm": 0.666,
+          "image_vs_reference_mm": 0.667
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.965,
+          "chance_sd": 0.053,
+          "second_vs_image_mm": 0.133,
+          "second_vs_reference_mm": 0.414,
+          "image_vs_reference_mm": 0.407
+        }
+      }
+    },
+    {
+      "recording": "seq01",
+      "map": "seq03",
+      "map_poses": "reference",
+      "matched_points": 1171,
+      "median_observations": 232,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 1.061,
+          "chance_sd": 0.075,
+          "second_vs_image_mm": 0.549,
+          "second_vs_reference_mm": 1.475,
+          "image_vs_reference_mm": 1.292
+        },
+        "below 0.15 Hz": {
+          "reference_share": 1.177,
+          "chance_sd": 0.203,
+          "second_vs_image_mm": 0.35,
+          "second_vs_reference_mm": 1.111,
+          "image_vs_reference_mm": 0.906
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 0.912,
+          "chance_sd": 0.23,
+          "second_vs_image_mm": 0.227,
+          "second_vs_reference_mm": 0.646,
+          "image_vs_reference_mm": 0.667
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.996,
+          "chance_sd": 0.06,
+          "second_vs_image_mm": 0.196,
+          "second_vs_reference_mm": 0.45,
+          "image_vs_reference_mm": 0.407
+        }
+      }
+    },
+    {
+      "recording": "seq01",
+      "map": "seq06",
+      "map_poses": "image",
+      "matched_points": 496,
+      "median_observations": 162,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 0.997,
+          "chance_sd": 0.107,
+          "second_vs_image_mm": 0.866,
+          "second_vs_reference_mm": 1.553,
+          "image_vs_reference_mm": 1.292
+        },
+        "below 0.15 Hz": {
+          "reference_share": 1.111,
+          "chance_sd": 0.225,
+          "second_vs_image_mm": 0.392,
+          "second_vs_reference_mm": 1.076,
+          "image_vs_reference_mm": 0.906
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 0.763,
+          "chance_sd": 0.233,
+          "second_vs_image_mm": 0.466,
+          "second_vs_reference_mm": 0.672,
+          "image_vs_reference_mm": 0.667
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.97,
+          "chance_sd": 0.073,
+          "second_vs_image_mm": 0.333,
+          "second_vs_reference_mm": 0.516,
+          "image_vs_reference_mm": 0.407
+        }
+      }
+    },
+    {
+      "recording": "seq01",
+      "map": "seq06",
+      "map_poses": "reference",
+      "matched_points": 447,
+      "median_observations": 143,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 1.044,
+          "chance_sd": 0.118,
+          "second_vs_image_mm": 1.076,
+          "second_vs_reference_mm": 1.725,
+          "image_vs_reference_mm": 1.292
+        },
+        "below 0.15 Hz": {
+          "reference_share": 1.154,
+          "chance_sd": 0.239,
+          "second_vs_image_mm": 0.379,
+          "second_vs_reference_mm": 1.104,
+          "image_vs_reference_mm": 0.906
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 0.786,
+          "chance_sd": 0.267,
+          "second_vs_image_mm": 0.601,
+          "second_vs_reference_mm": 0.785,
+          "image_vs_reference_mm": 0.667
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 1.03,
+          "chance_sd": 0.092,
+          "second_vs_image_mm": 0.489,
+          "second_vs_reference_mm": 0.643,
+          "image_vs_reference_mm": 0.407
+        }
+      }
+    },
+    {
+      "recording": "seq03",
+      "map": "seq01",
+      "map_poses": "image",
+      "matched_points": 1373,
+      "median_observations": 411,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 0.997,
+          "chance_sd": 0.075,
+          "second_vs_image_mm": 0.191,
+          "second_vs_reference_mm": 0.791,
+          "image_vs_reference_mm": 0.77
+        },
+        "below 0.15 Hz": {
+          "reference_share": 1.107,
+          "chance_sd": 0.164,
+          "second_vs_image_mm": 0.092,
+          "second_vs_reference_mm": 0.473,
+          "image_vs_reference_mm": 0.421
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 0.976,
+          "chance_sd": 0.29,
+          "second_vs_image_mm": 0.11,
+          "second_vs_reference_mm": 0.443,
+          "image_vs_reference_mm": 0.44
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.979,
+          "chance_sd": 0.044,
+          "second_vs_image_mm": 0.085,
+          "second_vs_reference_mm": 0.33,
+          "image_vs_reference_mm": 0.326
+        }
+      }
+    },
+    {
+      "recording": "seq03",
+      "map": "seq01",
+      "map_poses": "reference",
+      "matched_points": 1242,
+      "median_observations": 334,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 0.984,
+          "chance_sd": 0.076,
+          "second_vs_image_mm": 0.333,
+          "second_vs_reference_mm": 0.827,
+          "image_vs_reference_mm": 0.77
+        },
+        "below 0.15 Hz": {
+          "reference_share": 1.196,
+          "chance_sd": 0.194,
+          "second_vs_image_mm": 0.232,
+          "second_vs_reference_mm": 0.548,
+          "image_vs_reference_mm": 0.421
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 0.88,
+          "chance_sd": 0.263,
+          "second_vs_image_mm": 0.149,
+          "second_vs_reference_mm": 0.411,
+          "image_vs_reference_mm": 0.44
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.978,
+          "chance_sd": 0.045,
+          "second_vs_image_mm": 0.103,
+          "second_vs_reference_mm": 0.335,
+          "image_vs_reference_mm": 0.326
+        }
+      }
+    },
+    {
+      "recording": "seq03",
+      "map": "seq06",
+      "map_poses": "image",
+      "matched_points": 393,
+      "median_observations": 155,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 0.924,
+          "chance_sd": 0.117,
+          "second_vs_image_mm": 0.575,
+          "second_vs_reference_mm": 0.913,
+          "image_vs_reference_mm": 0.77
+        },
+        "below 0.15 Hz": {
+          "reference_share": 0.696,
+          "chance_sd": 0.121,
+          "second_vs_image_mm": 0.316,
+          "second_vs_reference_mm": 0.411,
+          "image_vs_reference_mm": 0.421
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 1.031,
+          "chance_sd": 0.35,
+          "second_vs_image_mm": 0.288,
+          "second_vs_reference_mm": 0.537,
+          "image_vs_reference_mm": 0.44
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 1.001,
+          "chance_sd": 0.055,
+          "second_vs_image_mm": 0.226,
+          "second_vs_reference_mm": 0.396,
+          "image_vs_reference_mm": 0.326
+        }
+      }
+    },
+    {
+      "recording": "seq03",
+      "map": "seq06",
+      "map_poses": "reference",
+      "matched_points": 375,
+      "median_observations": 148,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 0.906,
+          "chance_sd": 0.116,
+          "second_vs_image_mm": 0.676,
+          "second_vs_reference_mm": 0.969,
+          "image_vs_reference_mm": 0.77
+        },
+        "below 0.15 Hz": {
+          "reference_share": 0.751,
+          "chance_sd": 0.173,
+          "second_vs_image_mm": 0.334,
+          "second_vs_reference_mm": 0.448,
+          "image_vs_reference_mm": 0.421
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 0.932,
+          "chance_sd": 0.351,
+          "second_vs_image_mm": 0.329,
+          "second_vs_reference_mm": 0.524,
+          "image_vs_reference_mm": 0.44
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.918,
+          "chance_sd": 0.057,
+          "second_vs_image_mm": 0.297,
+          "second_vs_reference_mm": 0.421,
+          "image_vs_reference_mm": 0.326
+        }
+      }
+    },
+    {
+      "recording": "seq06",
+      "map": "seq01",
+      "map_poses": "image",
+      "matched_points": 494,
+      "median_observations": 153,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 0.965,
+          "chance_sd": 0.161,
+          "second_vs_image_mm": 0.759,
+          "second_vs_reference_mm": 1.245,
+          "image_vs_reference_mm": 1.024
+        },
+        "below 0.15 Hz": {
+          "reference_share": 0.997,
+          "chance_sd": 0.377,
+          "second_vs_image_mm": 0.36,
+          "second_vs_reference_mm": 0.71,
+          "image_vs_reference_mm": 0.615
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 1.067,
+          "chance_sd": 0.21,
+          "second_vs_image_mm": 0.309,
+          "second_vs_reference_mm": 0.749,
+          "image_vs_reference_mm": 0.641
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.934,
+          "chance_sd": 0.066,
+          "second_vs_image_mm": 0.388,
+          "second_vs_reference_mm": 0.515,
+          "image_vs_reference_mm": 0.363
+        }
+      }
+    },
+    {
+      "recording": "seq06",
+      "map": "seq01",
+      "map_poses": "reference",
+      "matched_points": 443,
+      "median_observations": 131,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 1.002,
+          "chance_sd": 0.207,
+          "second_vs_image_mm": 1.014,
+          "second_vs_reference_mm": 1.443,
+          "image_vs_reference_mm": 1.024
+        },
+        "below 0.15 Hz": {
+          "reference_share": 1.174,
+          "chance_sd": 0.483,
+          "second_vs_image_mm": 0.435,
+          "second_vs_reference_mm": 0.836,
+          "image_vs_reference_mm": 0.615
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 1.039,
+          "chance_sd": 0.238,
+          "second_vs_image_mm": 0.614,
+          "second_vs_reference_mm": 0.905,
+          "image_vs_reference_mm": 0.641
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.852,
+          "chance_sd": 0.073,
+          "second_vs_image_mm": 0.48,
+          "second_vs_reference_mm": 0.569,
+          "image_vs_reference_mm": 0.363
+        }
+      }
+    },
+    {
+      "recording": "seq06",
+      "map": "seq03",
+      "map_poses": "image",
+      "matched_points": 451,
+      "median_observations": 133,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 0.975,
+          "chance_sd": 0.203,
+          "second_vs_image_mm": 0.985,
+          "second_vs_reference_mm": 1.402,
+          "image_vs_reference_mm": 1.024
+        },
+        "below 0.15 Hz": {
+          "reference_share": 1.064,
+          "chance_sd": 0.461,
+          "second_vs_image_mm": 0.421,
+          "second_vs_reference_mm": 0.777,
+          "image_vs_reference_mm": 0.615
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 0.967,
+          "chance_sd": 0.286,
+          "second_vs_image_mm": 0.57,
+          "second_vs_reference_mm": 0.842,
+          "image_vs_reference_mm": 0.641
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 0.966,
+          "chance_sd": 0.072,
+          "second_vs_image_mm": 0.346,
+          "second_vs_reference_mm": 0.492,
+          "image_vs_reference_mm": 0.363
+        }
+      }
+    },
+    {
+      "recording": "seq06",
+      "map": "seq03",
+      "map_poses": "reference",
+      "matched_points": 349,
+      "median_observations": 91,
+      "frames_without_pose": 0,
+      "bands": {
+        "all": {
+          "reference_share": 1.007,
+          "chance_sd": 0.221,
+          "second_vs_image_mm": 1.962,
+          "second_vs_reference_mm": 2.217,
+          "image_vs_reference_mm": 1.024
+        },
+        "below 0.15 Hz": {
+          "reference_share": 1.081,
+          "chance_sd": 0.343,
+          "second_vs_image_mm": 0.612,
+          "second_vs_reference_mm": 0.902,
+          "image_vs_reference_mm": 0.615
+        },
+        "0.15 to 0.5 Hz": {
+          "reference_share": 1.041,
+          "chance_sd": 0.391,
+          "second_vs_image_mm": 0.863,
+          "second_vs_reference_mm": 1.09,
+          "image_vs_reference_mm": 0.641
+        },
+        "0.5 to 5 Hz": {
+          "reference_share": 1.079,
+          "chance_sd": 0.138,
+          "second_vs_image_mm": 1.013,
+          "second_vs_reference_mm": 1.086,
+          "image_vs_reference_mm": 0.363
+        }
+      }
+    }
+  ]
+}

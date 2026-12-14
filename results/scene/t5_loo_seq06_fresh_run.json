@@ -1,0 +1,22 @@
+{
+  "factor": 0.99183,
+  "source": "scene",
+  "spread": 0.000947,
+  "plain_factor": 0.99498,
+  "anchors": [
+    {
+      "anchor": "seq01",
+      "points": 395,
+      "anchor_factor": 0.99373,
+      "size_ratio": 1.002872,
+      "factor": 0.990883
+    },
+    {
+      "anchor": "seq03",
+      "points": 329,
+      "anchor_factor": 0.99623,
+      "size_ratio": 1.003479,
+      "factor": 0.992777
+    }
+  ]
+}

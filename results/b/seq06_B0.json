@@ -1,0 +1,59 @@
+{
+  "method": "fixed_pose",
+  "start": "trajectory_registered.txt",
+  "registered": 601,
+  "frames": 601,
+  "pycolmap": "4.2.1",
+  "stages": [
+    {
+      "stage": "triangulated",
+      "t_s": 167.1,
+      "points": 58897,
+      "points_seen_in_stereo": 24969,
+      "observations": 849049,
+      "mean_track_length": 14.42,
+      "median_point_reproj_px": 1.5435,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 861
+    },
+    {
+      "stage": "final BA 1",
+      "t_s": 285.5,
+      "termination": "CONVERGENCE",
+      "points": 58897,
+      "points_seen_in_stereo": 24969,
+      "observations": 849049,
+      "mean_track_length": 14.42,
+      "median_point_reproj_px": 0.9179,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 861
+    },
+    {
+      "stage": "outliers removed",
+      "t_s": 295.1,
+      "observations": 771851,
+      "points": 55728,
+      "points_seen_in_stereo": 23368,
+      "mean_track_length": 13.85,
+      "median_point_reproj_px": 0.825,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 821
+    },
+    {
+      "stage": "final BA 2",
+      "t_s": 362.6,
+      "termination": "CONVERGENCE",
+      "points": 55728,
+      "points_seen_in_stereo": 23368,
+      "observations": 771851,
+      "mean_track_length": 13.85,
+      "median_point_reproj_px": 0.8209,
+      "share_in_front": 1.0,
+      "frames_below_50_observations": 0,
+      "min_observations_in_a_frame": 821
+    }
+  ]
+}
