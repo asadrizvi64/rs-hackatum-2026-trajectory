@@ -229,7 +229,8 @@ data/seqNN/
 - **Motion blur.** A few blurred frames can throw B3 off by centimetres (seen on public clips).
 - **The pipeline runs offline,** more than 100× slower than real time on 2 cores. A product would need a causal front end,
   with this pipeline as an offline refinement.
-- **Recordings without a reference** (seq11–20) cannot be scored. The hackathon submission for them used v3.
+- **Recordings without a reference** (seq11–20) cannot be scored. The hackathon submission for them used v3. B3 has since been run on all ten:
+  every frame has a pose, and one recording (seq19) has a warning ([`docs/HIDDEN_SEQ11_20.md`](docs/HIDDEN_SEQ11_20.md)).
 
 ## Acknowledgements
 

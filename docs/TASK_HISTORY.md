@@ -79,3 +79,9 @@ Acceptance limits were written before the results.
 - **Question:** is our path wrong on seq10, or the reference? Where do B3 and DROID-SLAM disagree, and is it blur?
 - **Result:** DROID-SLAM ends 1.35 mm from B3 and 4.0 mm from C0, so it supports B3. Blur does not explain where they disagree. Three one-frame jumps belong to the reference (frames 186, 188, 449), but they do not explain the 8 mm. A map from other recordings sides with B3 and DROID against the reference in 11 of 11 variants, on the frames it covers.
 - **Decision:** B3 stays. The questions for the organisers are the only open task. `docs/E3_SEQ10.md`.
+
+## HIDDEN. B3 on seq11 to seq20
+
+- **Task:** one path per recording with the frozen method, and warnings by limits set beforehand. No reference exists.
+- **Result:** ten runs, no failure, every frame posed. One warning: seq19, 2.07 mm between B3 and C0 (limit 2 mm). The gyroscope limit of 0.5 deg was too loose to find anything but gross errors.
+- **Decision:** nothing was tuned or repaired. `docs/HIDDEN_SEQ11_20.md`.
