@@ -160,6 +160,7 @@ No method failed. Every method has a pose for every frame. All seven recordings 
 - The camera moves over 0.7 x 1.1 x 0.5 m, about three times more than in the others, at twice the speed, and the scene is further away (1.73 m against 0.4 to 0.9 m) (M).
 - **The reference jumps (M).** At frame 449 it would need an acceleration of 13.4 m/s². The accelerometer saw 0.3 m/s² and the images give 0.1. The difference to B3 changes by 11.4 mm in that one frame, and by 9.7 mm near frame 188. The reference also turns differently from the gyroscope at steps 143, 373 and 447.
 - **The jumps do not explain everything.** Split at steps 143, 373 and 447 and aligned part by part, 2.0 to 6.1 mm remain (the part with 6.1 mm contains the jump near frame 188). Here our own methods are also less certain: C0 and B3 differ by 3.74 mm on seq10, against 0.6 to 1.3 mm on the others. How much of the rest is ours is unknown.
+- **Added on 2026-12-14 (E3, `docs/E3_SEQ10.md`):** DROID-SLAM scores 8.18 mm here and ends 1.35 mm from B3, but 4.0 mm from C0. Taking the jumps out of the reference makes the scores worse, so the slow deviation between them matters more. On the frames that a map from other recordings covers, most of the difference belongs to the reference.
 
 ## The accelerometer cannot judge the scale
 
@@ -170,7 +171,7 @@ It was tried as an independent referee. It did not find scales planted in synthe
 - **STOP** accuracy work. No method meets 1 mm, also not with a perfect scale for every recording (B3: 1 of 7). The idea that promised the most on development data failed on fresh data.
 - **ESCALATE** the reference to the organisers. The questions now have concrete cases:
   1. How was the reference measured, and how accurate is it, including scale?
-  2. Why does it move by about 10 mm in one frame in seq10 (frames 188 and 449), when accelerometer and images show nothing?
+  2. Why does it move by about 10 mm in one frame in seq10 (frames 188 and 449), when accelerometer and images show nothing? (Added 2026-12-14: also into frame 186, and why does it deviate slowly by about 10 mm in frames 100 to 149, 200 to 299 and 350 to 399?)
   3. Why does the same room come out up to 2.4% different in size when the recordings are scaled to their references (seq02 against seq09)?
   4. Why does its rotation jump between frames 34 and 41 in seq01, seq02, seq03, seq07, seq08 and seq09, when the gyroscope shows nothing?
   5. Is there one recording with an independent measurement?

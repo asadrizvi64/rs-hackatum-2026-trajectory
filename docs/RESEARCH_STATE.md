@@ -1,6 +1,7 @@
 # Research state, camera trajectory (Task 1)
 
 > **Final test done on 2026-12-13: `docs/FINAL_REVIEW.md`.** The new backend B3 beats the old pipeline on all seven recordings (fresh: mean gain 0.309 mm). The scale through the shared scene and the fixed scale of v3 do **not** carry over. No method reaches 1 mm on any recording. Decision: **STOP** accuracy work, **ESCALATE** the reference, keep **B3 without a scale factor**.
+> **Afterwards, exploratory:** DROID-SLAM is better than B3 on two public clips with blur (`docs/E1_ESSIO.md`), not better on seq01, 03, 06 (`docs/E2_DROID_DEV.md`), and supports B3 against C0 on seq10, where, on the frames that can be checked, most of the 8 mm seems to belong to the reference (`docs/E3_SEQ10.md`).
 > Everything below is the state before the test. The statement that the recording-dependent scale is ours and that the reference keeps one scale is **refuted** by ten recordings.
 
 Updated 2026-12-13. Read this first in a new session and check the numbers against `results/vggt_runs.csv`.
