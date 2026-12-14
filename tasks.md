@@ -16,7 +16,7 @@ Decision on 2026-12-13: **STOP** accuracy work. The second half of the decision,
 
 ## E4. DROID-SLAM on seq19
 
-- **Status (2026-12-14):** rules and script ready, not run yet. The cluster refuses the login. `docs/E4_SEQ19.md`.
+- **Status (2026-12-14):** rules and script ready, not run yet, waiting for the GPU cluster. `docs/E4_SEQ19.md`.
 - **Output:** does a third program support the path of B3 on the recording with the warning? The path itself stays unchanged.
 
 No other task is active. The experiments with DROID-SLAM are finished: `docs/E1_ESSIO.md`, `docs/E2_DROID_DEV.md`, `docs/E3_SEQ10.md`.
