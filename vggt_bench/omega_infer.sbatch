@@ -10,11 +10,11 @@
 #SBATCH --time=00:40:00
 #SBATCH --output=logs/%x_%j.out
 
-# VGGT-Omega on seq01 (development only). Submit from /data/horse/ws/syas272h-vggt/omega:
+# VGGT-Omega on seq01 (development only). Submit from $WS/omega:
 #   sbatch scripts/omega_infer.sbatch CHECKPOINT [EXPECTED_SHA256] [PASSES=2] [RESOLUTION=512]
 set -eo pipefail
 CKPT=$1; SHA=${2:-}; PASSES=${3:-2}; RES=${4:-512}
-WS=/data/horse/ws/syas272h-vggt; OM=$WS/omega
+WS=${WS:?set WS to the workspace folder}; OM=$WS/omega
 [ -f "$CKPT" ] || { echo "no checkpoint: $CKPT"; exit 1; }
 module purge
 module load release/24.04 GCCcore/12.3.0 Python/3.11.3
