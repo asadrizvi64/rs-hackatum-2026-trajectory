@@ -1,0 +1,107 @@
+{
+  "configuration_sha256": "195c687ed2a6277739a9a101b903f04cb450551111000b2410ab0fb2d508d422",
+  "configuration_hash_covers": "json.dumps({k: this[k] for k in ['code_commit', 'code_sha256', 'anchors_sha256', 'anchor_factors', 'plain_factor', 'parameters', 'versions', 'recordings']}, sort_keys=True)",
+  "frozen_on": "2026-12-13",
+  "code_commit": "3d71bd7bda51635525a3ac5f1b8d5c295bbfedc9",
+  "code_sha256": {
+    "colmap_pipeline.py": "9439fc034f13d4e0e06f5f0726f69c21f1484d0236aa05c94931744589547e6f",
+    "common.py": "de7571b52ddf96e8d5e24f2875676af0dff072e4cb5b21a729863fbd5ba887af",
+    "repair_outliers.py": "de97cb9116c1595ed96e1cd31a5c997a5a8289c2b3de90ee704ddeb0be69445e",
+    "evaluate.py": "260c39697ddeb6fc7ef4e43d8a0df59c4029849ae84c00391a2ca31d12d70f15",
+    "tests/ref_scorer.py": "effa0f4670cd315b8aed8e086464c7e2159dbe41b36d60c94cff1731a2229dce",
+    "vggt_bench/vo_start.py": "ceb41b12a04c7337441a8ecbfbc1fd6e21d39d79a97a4be15110f7d6e4df3a5d",
+    "vggt_bench/refine_from_poses.py": "31723d3fb3fa2e9fd0afd98c7cb87704a2792accba6bea275bc4bd9626d3e644",
+    "vggt_bench/scene_map.py": "e1ab7576046ed805b8270d25d73dec2df8270d73392dd574d43f46bb72a09422",
+    "vggt_bench/scene_scale.py": "5b23fa7e6e685832e57b3885024a7113692a308dc4a160f06d533be96ac934f3",
+    "vggt_bench/gyro_rotation.py": "2fca707a13738237a948212ee0511ddbc33229b0a0a802314b0b30b6215bc81e",
+    "vggt_bench/final_test.py": "5ec17ecab744a87d0e251561690eb3bfb758bf0635d50c5db0936de263fef68f",
+    "vggt_bench/final_score.py": "e7811cd9b75dbec874ec71a49a7d21288ab889717186261a71da8fb2065180cb"
+  },
+  "anchors_sha256": {
+    "seq01": "97fb418d16121288538976639d55a3b2f8fe4bf78f61361d7036e755203e3217",
+    "seq03": "b969c66ab38c04cf7de92f4da0962c422f1cba09d49eeebf8c46b6f33f83f90a",
+    "seq06": "55cf3cc41837d7aeb2158b51d60433386b25ac4088093caae1f159ec46768361"
+  },
+  "anchor_factors": {
+    "seq01": 0.9937296,
+    "seq03": 0.9962302,
+    "seq06": 0.9923227
+  },
+  "plain_factor": 0.994094,
+  "parameters": {
+    "C0": "max features 4096, overlap 8, global mapper, no retriangulation; calibration and rig fixed",
+    "C1": "C0 + repair (1.5 mm or 6 x median, 0.3 deg, 3 rounds) x 0.99329",
+    "B3 start": "row difference 2 px, disparity 1 px, RANSAC 2 px, 12 inliers, frame steps 1, 2, 4",
+    "B3": "stereo_first; reprojection limit 3.7 px, angle 1 deg, row difference 2 px, disparity 1 px, 15 observations per frame, loss scales 16, 4, 1 px",
+    "B3_plain": "B3 x plain_factor",
+    "B3_scene": "at least 8 views and 4 deg per point, descriptor cosine 0.88, ratio 0.85, limits 30 and 12 mm, frames 45 and later; fallback to plain_factor below 100 points with every anchor or above 2% change"
+  },
+  "versions": {
+    "python": "3.11.7",
+    "system": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pycolmap": "4.2.1",
+    "opencv-python": "5.1.0.95"
+  },
+  "recordings": [
+    "seq02",
+    "seq04",
+    "seq05",
+    "seq07",
+    "seq08",
+    "seq09",
+    "seq10"
+  ],
+  "inputs_sha256": {
+    "seq02": {
+      "left.mp4": "7719ba7135f8dec0e7a585ea366eb254a2edef192f91b9818799c19be25ce0bf",
+      "right.mp4": "b7b76dbb35717ab1ec77b2a1ece7315d622cbc28969e77bf0e9af9824cf633ec",
+      "calibration.json": "993eeba7822341141be2bd2eafb2b88da8e25442d8cea832598ffdd1ef734fb0",
+      "timestamps.csv": "324d9eec43f678016658ff0cb978964582ae127099c4fa9677d7900f6acad2c2",
+      "imu.csv": "636bd4c3d69bf23319756afdff1a429778b32e7e4a82eca8a5906403e5431ad6"
+    },
+    "seq04": {
+      "left.mp4": "8581898068b3ab8a105a2301bc5f8d5c0b31ba20b5d816b9fc1f5893af2d8bd6",
+      "right.mp4": "372f2596ecad46e078726729a882227a34e438655a1722d03e238383acbb936d",
+      "calibration.json": "b179e2b8fc40f8116b4c7331317e74cba1cf9bb2645b5b1e62266faf89d5d496",
+      "timestamps.csv": "4e8a2c1fa2b523406f2abf868a61af7cf50293136e0b5f824970a46c0cf9380b",
+      "imu.csv": "78af0fc453903b54731cb95fb924d1006cdfec8eda6dd79c9a4334fd426aa35f"
+    },
+    "seq05": {
+      "left.mp4": "72bf3cdf3767a2d682d64eb73c204a7a320d5d95f320d584bdc3ff1996a47e42",
+      "right.mp4": "f98d13ba7b33f2bacbaf8ea25a253c5df45df25ce3f3d592553a2937261d4625",
+      "calibration.json": "5b649ef65292fe9462126e8d3a9b57bde48c54cac6950213dff1028b4e8a8b10",
+      "timestamps.csv": "759995288b0c0b5db8eb2b0a20aa81568180dafe099827fcc2bef144021035d7",
+      "imu.csv": "d848416aa7865e0479c450c825d4959743aaf68a03a5e8f48699aa1f591ff162"
+    },
+    "seq07": {
+      "left.mp4": "24d4520fa4eb74f2ba239561d6937f5a955b93e668ed78cffa7bf7fc9d13d07e",
+      "right.mp4": "4ddd0e010ed7dfc47e19f4c1410aecee2c559b7a30b02d6246c5fdc61761a05b",
+      "calibration.json": "e80f8c9d9429045538b972f195423961534ab30876aa07422e09ffcd7460197c",
+      "timestamps.csv": "7cbf3339bd6befb65f28cb13e6fa74623268eab27e56224f5b76e5fcf43b1272",
+      "imu.csv": "0dad1e68596ac8e6f9edb237c4e95bab720eaa1b8d93a1100df98ec3715a4fdb"
+    },
+    "seq08": {
+      "left.mp4": "761c476ec74f697531828cebe85868d361e0330e6985187c6a3ec1fe0a409ec2",
+      "right.mp4": "e97d478ee5f8e90327d7cf39e215b364dbb055b7b137356bb7b8cc3b2fc4d6ac",
+      "calibration.json": "0e3c153f0b41cf336b44ef0cd7b3956fffc0c63eca1ecfbd952f2ed3b9f27703",
+      "timestamps.csv": "1ddd257f4f5d10a1a187fd65d5103be015d2f02bbcd52c26ce3b9954e431cefe",
+      "imu.csv": "c596b583fadf6b00b831c8550180640c9795be0aa68f180a85be4e663176b532"
+    },
+    "seq09": {
+      "left.mp4": "7fb626555cc5c064cfdf7b3610ebc16eae0137a1cd1c6297fc1b391578290c57",
+      "right.mp4": "727ca1b2ee539f11a5cde31e0880e8870757d7e67768685be670675400722f93",
+      "calibration.json": "5ec34c4ddff5e9be25056217ae5bc1b6a19368973489e5589ecd19e78778c5b6",
+      "timestamps.csv": "f8a627a54cdb117ff8e34d66b7d7ad973ce25e00fcb069ffc1e333b279cc2242",
+      "imu.csv": "259dac7fbcc95d4a284171669453f13600fd894d3f5d8ca21fb280da6cd0640b"
+    },
+    "seq10": {
+      "left.mp4": "89f8d9ed74bc8c3aac4b758cf57eba4d5def4bde083716d030b2b18523755554",
+      "right.mp4": "45809d0ef09ae46abb990a6dfd1d26a4debe7e8488183c0ce9c37300cb8a1b09",
+      "calibration.json": "f53bb56811a3115c6c8173db102213c1de2c27fdb5e240baad726cd582d970f5",
+      "timestamps.csv": "c723adc059308a38d513e172e49e37586133e068088602893740c53e8b182e85",
+      "imu.csv": "ac9126695d2a1b26652e308197a4ba5761e7ad160ac8d0093da4b3141e82014e"
+    }
+  }
+}

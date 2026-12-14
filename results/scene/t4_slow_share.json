@@ -1,0 +1,59 @@
+{
+ "seq01": {
+  "slow_share_per_map": {
+   "seq03_image": 0.987,
+   "seq03_reference": 1.087,
+   "seq06_image": 1.019,
+   "seq06_reference": 1.062
+  },
+  "slow_share_mean": 1.039,
+  "jackknife_sd": 0.054,
+  "per_segment": [
+   0.979,
+   0.982,
+   1.232,
+   1.166,
+   0.999
+  ],
+  "slow_difference_mm": 1.162,
+  "largest_change_from_other_start_mm": 0.00011
+ },
+ "seq03": {
+  "slow_share_per_map": {
+   "seq01_image": 1.017,
+   "seq01_reference": 1.0,
+   "seq06_image": 0.898,
+   "seq06_reference": 0.88
+  },
+  "slow_share_mean": 0.949,
+  "jackknife_sd": 0.025,
+  "per_segment": [
+   0.918,
+   1.066,
+   0.993,
+   0.921,
+   0.933
+  ],
+  "slow_difference_mm": 0.647,
+  "largest_change_from_other_start_mm": 2e-05
+ },
+ "seq06": {
+  "slow_share_per_map": {
+   "seq01_image": 0.96,
+   "seq01_reference": 1.034,
+   "seq03_image": 0.978,
+   "seq03_reference": 0.981
+  },
+  "slow_share_mean": 0.988,
+  "jackknife_sd": 0.032,
+  "per_segment": [
+   0.9,
+   1.042,
+   1.003,
+   1.003,
+   1.004
+  ],
+  "slow_difference_mm": 0.874,
+  "largest_change_from_other_start_mm": 0.00308
+ }
+}
