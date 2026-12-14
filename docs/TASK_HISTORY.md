@@ -73,3 +73,9 @@ Acceptance limits were written before the results.
 - **Technical failure:** seq10 interrupted by a power-off, repeated once before scoring.
 - **T5 is therefore rejected on new data,** although it was within 0.003 mm of a perfect scale on the three development recordings.
 - **Review:** `docs/FINAL_REVIEW.md`. Decision: STOP and ESCALATE.
+
+## E3. DROID-SLAM on seq10 (exploratory)
+
+- **Question:** is our path wrong on seq10, or the reference? Where do B3 and DROID-SLAM disagree, and is it blur?
+- **Result:** DROID-SLAM ends 1.35 mm from B3 and 4.0 mm from C0, so it supports B3. Blur does not explain where they disagree. Three one-frame jumps belong to the reference (frames 186, 188, 449), but they do not explain the 8 mm. A map from other recordings sides with B3 and DROID against the reference in 11 of 11 variants, on the frames it covers.
+- **Decision:** B3 stays. The questions for the organisers are the only open task. `docs/E3_SEQ10.md`.
