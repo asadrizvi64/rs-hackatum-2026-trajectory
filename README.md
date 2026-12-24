@@ -222,6 +222,7 @@ data/seqNN/
 | `docs/RESEARCH_STATE.md`, `tasks.md` | research log and present status |
 | `docs/PITCH_NOTES.md` | write-up presented to the jury (describes v3) |
 | `docs/DEVELOPMENT_NOTES.md` | working notes from the hackathon |
+| `docs/COMMIT_IDS.md` | old and new commit IDs: the IDs quoted in `docs/` and `results/` predate a history rewrite on 2026-12-24 |
 
 ## Limitations
 
